@@ -4,6 +4,8 @@
 
 ## Что удалось установить
 
+**Геометрия и булевы схемы.** В [v18](experiments/v18/README.md) проверили точность двух компактных схем и битового вычисления на 25 067 520 произведениях длины 32. Для всех 401 матриц расчёт даёт 3,887 млрд сложений при пике таблиц 104 992 байта или 4,089 млрд при 26 264 байтах. Простые переходы между строками по расстоянию Хэмминга проигрывают v17 уже по нижней границе на трёх MLP. Скорость v18 пока не измерялась. [Сводка](experiments/v18/out/summary.txt)
+
 **Полная сеть на CPU.** В [v17](experiments/v17/README.md) запустили Ternary Bonsai 2.5 27B целиком. Компиляция 401 тернарной проекции во всех 64 блоках и выходе на словарь уменьшила число сложений внутри групп с 17,01 до 4,06 млрд на токен. По времени табличный граф проиграл штатному PTQ1_0. На полной модели VNNI и PQ2 поменялись местами при повторной загрузке. В парном тесте на равных половинах проекций VNNI выиграло 4 716 из 4 812 сравнений и затратило суммарно в 2,56 раза меньше времени. [Парный тест](experiments/v17/out/paired.txt) · [Первый замер и контроль с обратным порядком](experiments/v17/out/summary.txt) · [Методика](experiments/v17/METHOD.md)
 
 **Отправная точка.** На один токен в MLP блока 0 приходится 267 386 880 позиций весов. Если пропустить нули и независимо сложить ненулевые слагаемые в каждой группе из 128 входов, получим **177 647 013** сложений и вычитаний. Совместное вычисление уменьшило этот счётчик в 4,99 раза при глубине 7 и в 5,08 раза при глубине 8. [Сравнение в одних единицах](experiments/v16/README.md)
@@ -63,6 +65,7 @@
 | [v15 · Многоступенчатая факторизация](experiments/v15/README.md) | Проверили 1 056 произведений, сравнили арифметику и число обращений к операндам при двух ограничениях глубины. | [18363b0](https://github.com/levkovalenko/TernaryCircuits/commit/18363b06c02d8dc0bf24897ee393bfbf81bfba43) |
 | [v16 · Нижние границы и сжатие графа](experiments/v16/README.md) | Оценили достижимость 20–25 млн операций и проверили три способа записи программы. | [8ee5458](https://github.com/levkovalenko/TernaryCircuits/commit/8ee5458d6d64358ce6bd451ca802a155614cae68) · [e48e31a](https://github.com/levkovalenko/TernaryCircuits/commit/e48e31ac501ac00ce4f92e53dd8ddbbc47cd3991) |
 | [v17 · Вся сеть на CPU](experiments/v17/README.md) | Сравнили два пути Prism, табличный граф и VNNI на 401 проекции, выполнили парный контроль. | [ac62cca](https://github.com/levkovalenko/TernaryCircuits/commit/ac62cca1b51438410e01135a422daaf7bfd0571d) · [f9cb867](https://github.com/levkovalenko/TernaryCircuits/commit/f9cb867ed9c1f43d8fe8da12bef4ea1cf5e00e01) · [f619dde](https://github.com/levkovalenko/TernaryCircuits/commit/f619dde77d0f5242a14a9577b0e78a60d573642a) · [7c1cd09](https://github.com/levkovalenko/TernaryCircuits/commit/7c1cd095fcf3ce6948efe702cbddb8bcf89922c4) |
+| [v18 · Геометрия и кодирование](experiments/v18/README.md) | Проверили предел переходов между строками, симметрию знаков, упаковку индексов и битовые плоскости. | [b2ff49a](https://github.com/levkovalenko/TernaryCircuits/commit/b2ff49ae3b7efb9c55116552e36c767087e2f2dc) · [6438569](https://github.com/levkovalenko/TernaryCircuits/commit/6438569244b1a85ba2361a9167bf87c564a73103) |
 
 Отдельно зафиксированы [библиотека v3](https://github.com/levkovalenko/TernaryCircuits/commit/3313065c3d7204589e2f5d1417c5fe0949eb5c4b), [данные для тестов](https://github.com/levkovalenko/TernaryCircuits/commit/e9815bd75ffb96e5dd1be8bb88ab92f0af5062ee) и [восстановление с проверками](https://github.com/levkovalenko/TernaryCircuits/commit/6d859721f4c5e3e1f245992340ce997fdd554a56). Для запуска берите текущую ветку `master`. Исходные README описывают раскладку файлов внутри архивов.
 
@@ -71,6 +74,7 @@
 Для сводок по сохранённым CSV достаточно Python 3.11+ и стандартной библиотеки. Команды выполняются из корня репозитория.
 
 ```bash
+python3 experiments/v18/plans.py
 python3 experiments/v17/report.py
 python3 experiments/v17/partition.py
 python3 experiments/v17/paired.py
@@ -126,6 +130,7 @@ bash tools/check.sh
 | Построить и проверить разреженные множители v15 | `HOLDOUT=1 JOBS=3 bash experiments/v15/run.sh` |
 | Пересчитать границы и сжатие v16 после v15 | `HOLDOUT=1 JOBS=3 bash experiments/v16/run.sh` с [зависимостями v16](experiments/v16/README.md) |
 | Скомпилировать полную сеть и сравнить CPU-ядра v17 | [Сборка, загрузка GGUF и запуск](experiments/v17/README.md#воспроизведение) |
+| Проверить трёхблочный эксперимент v18 | [Данные и пересчёт](experiments/v18/README.md#проверка) |
 | Заново проверить блоки 31 и 63 в v6 | `HOLDOUT=1 JOBS=2 bash experiments/v6/run.sh` скачает шесть дополнительных диапазонов GGUF. [Результаты уже доступны](experiments/v6/out/holdout.csv). |
 
 ## Что считается операцией

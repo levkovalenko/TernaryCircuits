@@ -1,0 +1,16 @@
+Unbundled one-bit evaluations, slices 363136 sum of output bounds 2018047340
+bdd    full=3349929600 live=3035099594 excess_over_bound=50.398%
+aig    full=4466209664 live=3868750051 excess_over_bound=91.708%
+xag    full=3388422016 live=2941138708 excess_over_bound=45.742%
+lut3   full=2410859904 live=2128349424 excess_over_bound=5.466%
+16 octets x 3281 partial sums, microseconds, median [min, max]
+arith8 busy_s 4.272 [3.662, 4.578]
+arith8 wall_s 4.279 [3.946, 4.521]
+bdd    busy_s 26.855 [26.550, 28.687]
+bdd    wall_s 27.674 [27.067, 30.785]
+aig    busy_s 30.823 [29.602, 35.095]
+aig    wall_s 34.330 [29.810, 43.455]
+xag    busy_s 27.466 [27.161, 30.518]
+xag    wall_s 31.660 [27.950, 36.632]
+lut3   busy_s 24.719 [23.804, 28.076]
+lut3   wall_s 25.900 [25.749, 34.635]

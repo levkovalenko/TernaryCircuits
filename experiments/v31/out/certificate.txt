@@ -1,0 +1,1 @@
+3281 counters, 13124 output wires, 6639 required functions, 6639 gates

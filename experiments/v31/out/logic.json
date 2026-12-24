@@ -1,0 +1,8 @@
+{
+  "gates": 6639,
+  "depth": 10,
+  "distinct_outputs": 6639,
+  "internal": 0,
+  "sum_cones": 36288,
+  "shared_pct": 81.705
+}

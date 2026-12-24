@@ -1,0 +1,25 @@
+int8 n 180 wins 108
+baseline p10/p50/p90 3.24536 4.04353 6.07105
+v4 p10/p50/p90 3.19529 3.97723 5.77275
+ratio 1.0167 time_saved 1.64 bootstrap95 0.9807 1.0562
+seeds [(3.9565, 3.9932, 0.9908), (4.1142, 3.9172, 1.0503), (4.0271, 4.0935, 0.9838)]
+pair n 180 wins 173
+baseline p10/p50/p90 5.87288 7.08535 9.34547
+v4 p10/p50/p90 3.23591 4.17306 5.82635
+ratio 1.6979 time_saved 41.1 bootstrap95 1.5736 1.778
+seeds [(7.3807, 4.6812, 1.5767), (7.0846, 4.0222, 1.7614), (6.8265, 3.8806, 1.7591)]
+gate_l2 median 2.57262e-07 max 2.65406e-07
+up_l2 median 2.57337e-07 max 2.64361e-07
+out_l2 median 0.0 max 0.0
+ffn n 180 wins 177
+baseline p10/p50/p90 9.82113 12.41885 16.34368
+v4 p10/p50/p90 4.89311 6.2469 8.4984
+ratio 1.988 time_saved 49.7 bootstrap95 1.9151 2.0599
+seeds [(11.2813, 5.7676, 1.956), (13.465, 6.8001, 1.9801), (11.6189, 6.0822, 1.9103)]
+gate_l2 median 2.5701299999999997e-07 max 2.64021e-07
+up_l2 median 2.5715049999999996e-07 max 2.63796e-07
+out_l2 median 3.034685e-07 max 7.22903e-05
+changed inputs 59 sum changed bytes 68 max 3
+shift n 90 medians 4.21781 4.06478 ratio 1.0376 wins 55 max_l2 0.0
+fusion n 90 medians 4.48888 4.58141 ratio 0.9798 wins 36 max_l2 0.0
+down n 90 medians 6.37443 1.98118 ratio 3.2175 wins 88 max_l2 5.09289e-07

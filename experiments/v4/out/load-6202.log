@@ -1,0 +1,6 @@
+repack: repack tensor  with pq2_0_4x8
+pack 0 49.6964 ms
+repack: repack tensor  with pq2_0_4x8
+pack 1 43.9404 ms
+repack: repack tensor  with pq2_0_4x8
+pack 2 33.1734 ms

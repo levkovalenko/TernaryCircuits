@@ -4,6 +4,18 @@
 
 ## Что удалось установить
 
+**Что изменилось в v38–v40.** На полной Ternary Bonsai 2.5 27B с 401 упакованной матрицей проверили [совместный синтез для троек](experiments/v38/README.md), [раскрытие компактных кодов перед VNNI](experiments/v39/README.md) и [выбор ядра по форме матрицы](experiments/v40/README.md). На одном потоке EPYC 9V74 сравнили пять входных токенов и шесть фиксированных шагов генерации. Медианы трёх проходов для каждого режима, токенов/с по занятому CPU. Последняя колонка — медиана времени всего сценария по часам, без загрузки и прогрева.
+
+| Режим | ГБ весов | Prefill CPU | Decode CPU | Время по часам, с |
+|---|---:|---:|---:|---:|
+| Ядро v25 на всех матрицах без кэша проекций | 6,800 | 3,226 | 2,353 | 5,401 |
+| v40 free | 6,800 | 2,778 | 2,290 | 5,405 |
+| v40 auto40 | 5,993 | 2,778 | 1,392 | 9,043 |
+| v40 compact | 5,600 | 3,030 | 1,299 | 8,766 |
+| v39, повтор | 5,600 | 3,356 | 1,282 | 8,254 |
+
+Блочное ядро v25 и free завершили сценарий практически за одно время. На одиночном токене оба используют одно ядро v17. В двух загрузках v39 получили 3,289 и 3,356 токена/с на prefill по занятому CPU. Компактный код экономит 1,20 ГБ весов, но дороже на decode. В v38 устойчивого выигрыша от синтеза таблиц не обнаружено. Все 27 хешей логитов совпали с VNNI v23. [Полная сводка с ожиданиями и страничными ошибками](experiments/v40/out/comparison.txt). Серии между раскладками непарные. Длинные промпты не проверялись.
+
 **Память и скорость полной сети.** В [v37](experiments/v37/README.md) сравнили три формата 401 матрицы на одном потоке EPYC 9V74. В сериях без страничных ошибок с вводом-выводом получили следующие медианы токенов/с за три прохода. Каждая строка относится к отдельной загрузке. Измеряли пять токенов prefill и шесть фиксированных шагов decode.
 
 | Вариант | Веса с масштабами, ГБ | Prefill CPU | Decode CPU | Prefill по часам | Decode по часам |
@@ -110,6 +122,9 @@
 | [v30 · XOR и AND](experiments/v30/README.md) | Повторили синтез со свободным выбором между XOR и AND. | [7691a36](https://github.com/levkovalenko/TernaryCircuits/commit/7691a362f1164cff808bf6b1475ebdf00e322ce2) |
 | [v31 · Точный минимум LUT3](experiments/v31/README.md) | Доказали минимум для счётчиков полного словаря, проверили машинный код и скорость полной модели. | [ea47a8a](https://github.com/levkovalenko/TernaryCircuits/commit/ea47a8aaae75a372c5febdde6dddf71c3befcbe8) |
 | [v32 · Время жизни узлов](experiments/v32/README.md) | Проверили освобождение ячеек после последнего чтения и обход с пересчётом. | [dc8e672](https://github.com/levkovalenko/TernaryCircuits/commit/dc8e6720de5a88a4a7c84032e673bd6f62dc4a31) |
+| [v40 · План под бюджет памяти](experiments/v40/README.md) | Калибровка пяти ядер на восьми формах, независимая проверка планов и прогоны полной сети при трёх бюджетах. | [ecea9b3](https://github.com/levkovalenko/TernaryCircuits/commit/ecea9b3d688425426c4e3550b4708f7c15f7d3e2) |
+| [v39 · Компактные веса и VNNI](experiments/v39/README.md) | Раскрыли 13-битные восьмёрки в регистры VNNI. На prefill одна распаковка обслуживает пять токенов. | [3de0ee6](https://github.com/levkovalenko/TernaryCircuits/commit/3de0ee64718afec0d623baebd210f31d1de8bb8e) |
+| [v38 · Совместный синтез для троек](experiments/v38/README.md) | Получили 14 трёхвходовых функций для построения таблиц v35. Устойчивого ускорения в трёх парах нет. | [c838004](https://github.com/levkovalenko/TernaryCircuits/commit/c83800413371ac2d32858df47955437da8c95fae) |
 | [v37 · VNNI и компактные FFN](experiments/v37/README.md) | В 5,997 ГБ объединили 209 матриц VNNI и 192 fast35. Проверили полную сеть и повторили контроль VNNI. | [e1e3aaa](https://github.com/levkovalenko/TernaryCircuits/commit/e1e3aaa59d6cdabf96b2b07e3ff79c39fdbcdf02) |
 | [v36 · Частоты восьмёрок](experiments/v36/README.md) | Пересчитали 3,20 млрд восьмёрок. Оценили длину кодов и охват частых комбинаций. | [aeae43f](https://github.com/levkovalenko/TernaryCircuits/commit/aeae43fbd6155c460f47f4f297f851fa427338b3) |
 | [v35 · Адреса 3+2+3](experiments/v35/README.md) | Заменили большой словарь тремя короткими при 13 битах на восьмёрку. Проверили полную сеть и отдельный FFN. | [655f426](https://github.com/levkovalenko/TernaryCircuits/commit/655f426eb36df8fc7455285084428f7952c09fbe) |
@@ -123,6 +138,14 @@
 Для сводок по сохранённым CSV достаточно Python 3.11+ и стандартной библиотеки. Команды выполняются из корня репозитория.
 
 ```bash
+python3 experiments/v40/solve.py
+python3 experiments/v40/stability.py
+python3 experiments/v40/report.py
+python3 experiments/v40/report.py --controls
+python3 experiments/v40/compare.py
+python3 experiments/v39/report.py
+python3 experiments/v38/synth.py
+python3 experiments/v38/report.py
 python3 experiments/v37/report.py
 python3 experiments/v37/report.py repeat
 python3 experiments/v37/diagnostics.py

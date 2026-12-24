@@ -1,0 +1,23 @@
+stride multiplier shift correction maxcode vector_ops instructions
+81 6473 3 175 6560 4 vpbroadcastw,vpbroadcastw,vpmulhuw,vpsrlw,vpmullw,vpaddw
+82 3197 2 174 6640 4 vpbroadcastw,vpbroadcastw,vpmulhuw,vpsrlw,vpmullw,vpaddw
+83 3159 2 173 6720 4 vpbroadcastw,vpbroadcastw,vpmulhuw,vpsrlw,vpmullw,vpaddw
+84 1561 1 172 6800 4 vpbroadcastw,vpbroadcastw,vpmulhuw,vpsrlw,vpmullw,vpaddw
+85 1543 1 171 6880 4 vpbroadcastw,vpbroadcastw,vpmulhuw,vpsrlw,vpmullw,vpaddw
+86 1525 1 170 6960 4 vpbroadcastw,vpbroadcastw,vpmulhuw,vpsrlw,vpmullw,vpaddw
+87 754 0 169 7040 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+88 745 0 168 7120 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+89 737 0 167 7200 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+90 729 0 166 7280 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+91 721 0 165 7360 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+92 713 0 164 7440 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+93 705 0 163 7520 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+94 698 0 162 7600 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+95 690 0 161 7680 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+96 683 0 160 7760 5 vpbroadcastw,vpmulhuw,vpsllw,vpaddw,vpsllw,vpaddw
+97 676 0 159 7840 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+98 669 0 158 7920 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+99 662 0 157 8000 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+100 656 0 156 8080 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+101 649 0 155 8160 3 vpbroadcastw,vpbroadcastw,vpmulhuw,vpmullw,vpaddw
+selected 87 754 0

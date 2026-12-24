@@ -1,0 +1,1 @@
+6561 exact quotients, 4096 exact tiles, 448 bytes/tile

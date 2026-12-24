@@ -1,0 +1,7 @@
+repack: repack tensor  with pq2_0_4x8
+repack: repack tensor  with pq2_0_4x8
+CPU_REPACK work_size 5504 nthreads 1
+5.94934 6.27256 6.89206
+3.19875 3.45985 3.92844
+3.80627 4.12053 4.37024
+errors 2.9972e-08 2.9972e-08

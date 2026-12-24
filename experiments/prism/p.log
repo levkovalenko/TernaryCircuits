@@ -1,0 +1,14 @@
+In file included from prism_test.cpp:1:
+../v3/kernels.hpp:218:42: warning: use of ‘auto’ in parameter declaration only available with ‘-std=c++20’ or ‘-fconcepts’
+  218 | template <int k> inline auto codes(const auto &d) {
+      |                                          ^~~~
+../v3/kernels.hpp:256:46: warning: use of ‘auto’ in parameter declaration only available with ‘-std=c++20’ or ‘-fconcepts’
+  256 | inline __m512i combine(const Block *t, const auto *idx) {
+      |                                              ^~~~
+repack: repack tensor  with pq2_0_4x8
+repack: repack tensor  with pq2_0_4x8
+CPU_REPACK work_size 5504 nthreads 1
+6.09814 6.40347 7.09061
+3.28969 3.65159 4.15871
+3.72139 4.09276 4.8769
+errors 2.9972e-08 2.9972e-08

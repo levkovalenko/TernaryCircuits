@@ -1,0 +1,1 @@
+mode stock load_seconds 1.814287 peak_rss_KiB 6157096 checked_passes 0

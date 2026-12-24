@@ -1,0 +1,5 @@
+mode steps decode_s sampled_s steal_s steal_fraction user_s system_s
+repeat-v19 6 4.945 4.966 1.26 25.4% 3.68 0.03
+repeat-stock 6 11.812 11.830 2.32 19.6% 9.50 0.03
+repeat-vnni 6 3.443 3.448 0.77 22.3% 2.67 0.01
+circuit 6 20.779 20.794 5.77 27.7% 15.00 0.04

@@ -1,0 +1,17 @@
+old joint 22849135 max live 283527
+all [('ops', 22849018), ('saving', 132766), ('dictionary', 2094002), ('naive', 118434279)] peak bound 54266 depths {'7'}
+q32 [('ops', 18776037), ('saving', 27827), ('dictionary', 2094002), ('naive', 114256359)] peak bound 52883 depths {'5'}
+largest component 6
+down 8 17563723 0 splits
+down mixed 14839100 273 splits
+saved 2724623 0.15512787351519952
+pruned 8 16240856 0 splits
+pruned mixed 14823063 273 splits
+saved 1417793 0.08729792321291441
+joint + down 37672081
+gate 38074 0.05467888327205883
+up 39617 0.0568948184742647
+down 111796 0.1605526194852941
+weight scales 2088960 1899473 0.09070877374387254
+scale products including activations 10444800 1922001 0.8159848920036765
+max relative fp32 difference 1.295639957760443e-07

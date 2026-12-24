@@ -1,0 +1,4 @@
+gate+up DAG additions 22849018 exact_equal True vs FP32 same input 7.480951101604683e-08
+down DAG additions 14823063 exact_equal True vs FP32 same input 2.9537605720392558e-08
+MLP versus dense FP32 relative L2 2.958319993948479e-08 2.9487813676175413e-08
+output shape (2, 5120)

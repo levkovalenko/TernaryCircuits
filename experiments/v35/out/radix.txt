@@ -1,0 +1,13 @@
+prefill active_tps split33 1.1211 [1.0060, 1.1312]
+prefill active_tps radix34 1.1312 [1.1038, 1.1682]
+radix34 vs split33 paired median +0.90% wins 2/3
+prefill wall_tps split33 0.8022 [0.7209, 0.8081]
+prefill wall_tps radix34 0.8396 [0.8054, 0.8618]
+radix34 vs split33 paired median +4.66% wins 2/3
+decode active_tps split33 0.9950 [0.9464, 1.0292]
+decode active_tps radix34 1.0545 [1.0471, 1.0772]
+radix34 vs split33 paired median +5.24% wins 3/3
+decode wall_tps split33 0.7008 [0.6134, 0.7396]
+decode wall_tps radix34 0.7845 [0.7361, 0.8212]
+radix34 vs split33 paired median +6.06% wins 3/3
+6 passes match v23 VNNI 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7

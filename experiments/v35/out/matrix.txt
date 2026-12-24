@@ -1,0 +1,30 @@
+busy_s ms per matrix, median [min, max]
+vnni17      1.667 [1.250, 3.333]
+split33     3.333 [2.917, 3.333]
+radix34     2.917 [2.917, 3.333]
+wide34      3.333 [3.333, 3.750]
+natural323  3.333 [2.917, 12.500]
+old35       2.917 [2.917, 8.333]
+fast35      3.333 [2.917, 4.167]
+direct35    2.917 [2.500, 13.750]
+fast35 vs split33: 1.000x 1/8 wins
+radix34 vs split33: 1.071x 4/8 wins
+old35 vs natural323: 1.000x 3/8 wins
+fast35 vs old35: 0.938x 3/8 wins
+fast35 vs vnni17: 0.536x 0/8 wins
+fast35 vs direct35: 0.875x 1/8 wins
+wall_s ms per matrix, median [min, max]
+vnni17      2.044 [1.756, 6.021]
+split33     3.960 [3.385, 4.792]
+radix34     4.049 [3.232, 4.559]
+wide34      4.229 [3.671, 5.211]
+natural323  3.993 [3.546, 29.057]
+old35       4.252 [3.411, 11.544]
+fast35      4.400 [3.627, 5.675]
+direct35    3.682 [3.342, 18.724]
+fast35 vs split33: 0.980x 4/8 wins
+radix34 vs split33: 1.003x 5/8 wins
+old35 vs natural323: 1.018x 5/8 wins
+fast35 vs old35: 1.052x 4/8 wins
+fast35 vs vnni17: 0.500x 1/8 wins
+fast35 vs direct35: 0.923x 2/8 wins

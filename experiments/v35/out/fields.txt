@@ -1,0 +1,13 @@
+prefill active_tps fast35 1.5924 [1.5244, 1.7301]
+prefill active_tps direct35 1.1933 [1.1364, 1.2255]
+direct35 vs fast35 paired median -25.45% wins 0/3
+prefill wall_tps fast35 1.0273 [0.9137, 1.1849]
+prefill wall_tps direct35 0.7345 [0.6266, 0.8097]
+direct35 vs fast35 paired median -31.42% wins 0/3
+decode active_tps fast35 1.3514 [1.2848, 1.4286]
+decode active_tps direct35 1.0084 [0.9917, 1.0256]
+direct35 vs fast35 paired median -26.61% wins 0/3
+decode wall_tps fast35 0.8717 [0.7191, 0.8882]
+decode wall_tps direct35 0.6349 [0.5725, 0.7279]
+direct35 vs fast35 paired median -27.16% wins 1/3
+6 passes match v23 VNNI 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7

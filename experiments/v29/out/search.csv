@@ -1,0 +1,4 @@
+order,gates,depth,distinct_outputs,internal,sum_cones,shared_pct
+fifo,14638,11,6639,7999,72764,79.883
+stack,12299,17,6639,5660,71932,82.902
+split,12748,15,6639,6109,72988,82.534

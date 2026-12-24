@@ -1,0 +1,14 @@
+rows groups matrices vnni17 block25 fast35 joint38 hybrid39 (median active ms per trace per matrix)
+1024 40 32 0.5 0.5 1.0 1.0 1.0
+5120 48 64 2.0 3.0 5.0 5.0 7.0
+5120 136 64 16.667 13.333 33.333 33.333 26.667
+6144 40 48 2.0 3.0 5.0 4.0 7.0
+10240 40 48 5.0 6.667 15.0 15.0 13.333
+12288 40 16 8.0 10.0 22.0 18.0 18.0
+17408 40 128 13.333 13.333 33.333 33.333 23.333
+248320 40 1 150.0 140.0 330.0 330.0 330.0
+major faults 0
+compact bytes 5599641600 predicted kernel seconds 6.49533 {'fast35': 97, 'joint38': 64, 'hybrid39': 240}
+auto40 bytes 5992857600 predicted kernel seconds 5.226 {'vnni17': 80, 'block25': 64, 'fast35': 65, 'joint38': 64, 'hybrid39': 128}
+free bytes 6799564800 predicted kernel seconds 3.308 {'vnni17': 336, 'block25': 65}
+V37 layout without grouping, predicted kernel seconds and bytes 7.158 5997404160

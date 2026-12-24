@@ -1,0 +1,12 @@
+block 6799564800 bytes 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7
+prefill active_tps 3.2258 [3.1847, 3.2895]
+prefill wall_tps 2.4833 [2.4421, 2.7126]
+decode active_tps 2.3529 [2.1583, 2.4291]
+decode wall_tps 1.7890 [1.6664, 1.9608]
+major faults 3 2 0 0 0 0
+again 5599641600 bytes 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7
+prefill active_tps 3.3557 [3.3113, 3.4247]
+prefill wall_tps 2.5944 [2.2706, 2.7459]
+decode active_tps 1.2821 [1.2766, 1.2959]
+decode wall_tps 0.9327 [0.9281, 1.0094]
+major faults 0 0 0 0 0 0

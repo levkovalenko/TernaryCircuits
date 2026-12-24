@@ -1,0 +1,18 @@
+auto40 5992857600 bytes 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7
+prefill active_tps 2.7778 [2.7027, 2.8902]
+prefill wall_tps 1.9212 [1.8471, 2.0172]
+decode active_tps 1.3921 [1.3043, 1.5075]
+decode wall_tps 0.9316 [0.8865, 1.1190]
+major faults 0 1 0 0 0 0
+compact 5599641600 bytes 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7
+prefill active_tps 3.0303 [2.9070, 3.1056]
+prefill wall_tps 2.3798 [1.7160, 2.5059]
+decode active_tps 1.2987 [1.2903, 1.3158]
+decode wall_tps 0.9575 [0.8861, 0.9827]
+major faults 0 0 0 0 0 0
+free 6799564800 bytes 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7
+prefill active_tps 2.7778 [2.6596, 3.0120]
+prefill wall_tps 2.2791 [2.2572, 2.2906]
+decode active_tps 2.2901 [2.1818, 2.4000]
+decode wall_tps 1.8813 [1.8425, 1.9000]
+major faults 3 2 0 0 0 0

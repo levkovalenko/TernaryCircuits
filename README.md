@@ -4,6 +4,8 @@
 
 ## Что удалось установить
 
+**Повторы для v20 и v21.** В [v24](experiments/v24/README.md) проверили четыре табличных варианта на полной модели. Из 24 проходов лучшие медианы по занятому CPU у большой v20 — 0,503 токена/с на prefill и 0,482 при генерации. По часам обе v20 дали около 0,344 токена/с генерации. Упаковка в 11 бит в большой v21 уменьшила готовые таблицы на 31%, но снизила скорость генерации по занятому CPU на 20,6%. Все 24 прохода воспроизвели логиты VNNI v17 на семи позициях. [Общая таблица для v23 и v24](experiments/v24/out/comparison.txt)
+
 **Повторные измерения на одном потоке.** В [v23](experiments/v23/README.md) VNNI v17 лидирует по медиане шести проходов. Фактически это 1,911 токена/с на prefill и 1,559 на генерации. По занятому времени виртуального процессора получаем 2,440 и 2,045 соответственно. У v19 фактическая генерация составила 1,391 токена/с, у исходной модели 0,495. В разнице между быстрым и медленным проходами генерации VNNI на долю ожидания гипервизора приходится около 58%. [Сводка и диапазоны](experiments/v23/out/summary.txt) · [Счётчики](experiments/v23/out/phases.csv)
 
 Для новых замеров скорости используем [протокол v23](experiments/v23/METHOD.md). Меняем порядок режимов, повторяем загрузки, разделяем prefill и decode, показываем медиану и размах по прошедшему времени и по занятому времени CPU. Прогрев и загрузку весов учитываем отдельно от обработки токенов.
@@ -79,6 +81,7 @@
 | [v21 · Порядок вычисления](experiments/v21/README.md) | Проверили 11-битные таблицы и оценили объём записи промежуточных результатов при нескольких проходах. | [fcf3c8a](https://github.com/levkovalenko/TernaryCircuits/commit/fcf3c8a1b62579e66325e14734e14fc013320227) |
 | [v22 · Скорость полной сети](experiments/v22/README.md) | Измерили v19–v21, повторили контрольные режимы v17 и сравнили VNNI с битовыми плоскостями внутри одних проходов. | [4b1ad29](https://github.com/levkovalenko/TernaryCircuits/commit/4b1ad29f7e58ac4b05e98d17feb7bc24c06b1418) · [906f7f7](https://github.com/levkovalenko/TernaryCircuits/commit/906f7f760fff88827d8ca55ad1d8ea343f5c6834) · [c33be53](https://github.com/levkovalenko/TernaryCircuits/commit/c33be531eb2a4a66daea9ef682c03a51aef2a6d6) · [a551f99](https://github.com/levkovalenko/TernaryCircuits/commit/a551f991840d2828658ad38a5c294d4aab2d7e11) |
 | [v23 · Повторные замеры](experiments/v23/README.md) | Три загрузки на вариант, по два прохода. Разделили prefill, генерацию и ожидание vCPU. | [31166bb](https://github.com/levkovalenko/TernaryCircuits/commit/31166bb92e2547f80fec16eff353ecc00417776d) · [268c4df](https://github.com/levkovalenko/TernaryCircuits/commit/268c4dfea6c0b1a157787f572d806dce87666420) · [3274803](https://github.com/levkovalenko/TernaryCircuits/commit/3274803fefc069e24f3412148ecdf7a581c9e585) |
+| [v24 · Табличные варианты](experiments/v24/README.md) | Сравнили v20 и v21 с большими и компактными таблицами по протоколу v23. | [9ce8d71](https://github.com/levkovalenko/TernaryCircuits/commit/9ce8d7145ae1af8326ef67d01288429b0b4079b9) · [b8e7958](https://github.com/levkovalenko/TernaryCircuits/commit/b8e7958777cedfe3d1da98ab827f59080039db16) · [3ffccfb](https://github.com/levkovalenko/TernaryCircuits/commit/3ffccfbb32535c73a1a3bb342bd1cc1ae787b115) |
 
 Отдельно зафиксированы [библиотека v3](https://github.com/levkovalenko/TernaryCircuits/commit/3313065c3d7204589e2f5d1417c5fe0949eb5c4b), [данные для тестов](https://github.com/levkovalenko/TernaryCircuits/commit/e9815bd75ffb96e5dd1be8bb88ab92f0af5062ee) и [восстановление с проверками](https://github.com/levkovalenko/TernaryCircuits/commit/6d859721f4c5e3e1f245992340ce997fdd554a56). Для запуска берите текущую ветку `master`. Исходные README описывают раскладку файлов внутри архивов.
 
@@ -87,6 +90,7 @@
 Для сводок по сохранённым CSV достаточно Python 3.11+ и стандартной библиотеки. Команды выполняются из корня репозитория.
 
 ```bash
+python3 experiments/v24/analyze.py
 python3 experiments/v23/report.py
 python3 experiments/v23/extremes.py
 python3 experiments/v23/diagnostics.py

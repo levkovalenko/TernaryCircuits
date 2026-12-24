@@ -1,0 +1,12 @@
+all          401 matrices 363136 slices 3199795200 symbols  988571716 unique repeated=69.10516% density=82.97221%
+1024          32 matrices  20480 slices   20971520 symbols   17956799 unique repeated=14.37531% density=26.72346%
+5120         128 matrices 188416 slices  964689920 symbols  487310174 unique repeated=49.48530% density=78.82817%
+6144          48 matrices  30720 slices  188743680 symbols   84992753 unique repeated=54.96922% density=84.32463%
+10240         48 matrices  30720 slices  314572800 symbols   96185716 unique repeated=69.42338% density=95.42961%
+12288         16 matrices  10240 slices  125829120 symbols   32708944 unique repeated=74.00527% density=97.35547%
+17408        128 matrices  81920 slices 1426063360 symbols  267317490 unique repeated=81.25487% density=99.45605%
+248320         1 matrices    640 slices  158924800 symbols    2099840 unique repeated=98.67872% density=100.00000%
+v19            9 matrices  10368 slices  100270080 symbols   29419171 unique repeated=70.66007% density=86.48269%
+zero symbols 261961
+full slices 640
+13-bit references 5199667200 scales 399974400 bytes together 5599641600

@@ -1,0 +1,13 @@
+64 bilinear coefficients agree over Z
+2x2 products 7 input additions 10 output additions 8
+last FFN 267386880 single-token weights 1538785280 multi-token weights 24059576320
+tokens 1 direct 25598361600 rank7 25598361600 saving 0 percent 0.0
+tokens 2 direct 49657937920 rank7 49657937920 saving 0 percent 0.0
+tokens 5 direct 121836666880 rank7 109806878720 saving 12029788160 percent 9.8737
+paired VPMADDWD equivalents 3007447040 2631516160
+5+6 trace saving percent 4.3677
+tokens 8 direct 194015395840 rank7 181985607680 saving 12029788160 percent 6.2004
+tokens 16 direct 386492006400 rank7 350402641920 saving 36089364480 percent 9.3377
+tokens 32 direct 771445227520 rank7 699266498560 saving 72178728960 percent 9.3563
+tokens 64 direct 1541351669760 rank7 1396994211840 saving 144357457920 percent 9.3656
+tokens 128 direct 3081164554240 rank7 2780419850240 saving 300744704000 percent 9.7607

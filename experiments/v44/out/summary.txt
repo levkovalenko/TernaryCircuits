@@ -1,0 +1,18 @@
+small 5999616000 bytes 3 passes 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7
+mode prefill_CPU decode_CPU prefill_wall decode_wall faults
+seven42 3.876 2.4896 3.007 1.7149 1
+eligible 908 / 7956224 0.011412 % including repeated inputs
+joint 6799564800 bytes 16 passes 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7
+mode prefill_CPU decode_CPU prefill_wall decode_wall faults
+direct43 2.9695 2.151 2.4011 1.709 0
+prefix43 2.6247 1.9816 2.0566 1.5348 0
+eight44 1.6341 2.21 1.2657 1.6995 0
+seven44 1.4351 2.2901 1.1199 1.8868 0
+prefix43 direct43 prefill active_tps -14.957 % 0 / 4
+prefix43 direct43 prefill wall_tps -17.405 % 0 / 4
+prefix43 direct43 decode active_tps -7.09 % 1 / 4
+prefix43 direct43 decode wall_tps -8.362 % 0 / 4
+seven44 eight44 prefill active_tps -11.404 % 0 / 4
+seven44 eight44 prefill wall_tps -11.785 % 0 / 4
+seven44 eight44 decode active_tps 2.863 % 3 / 4
+seven44 eight44 decode wall_tps 6.228 % 3 / 4

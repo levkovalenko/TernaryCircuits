@@ -1,0 +1,16 @@
+72 vectors equal v45 401 matrices 5599641600 bytes, peak KiB 6246372
+v49 median [min, max]
+prefill active_tps 5.9397 [5.8807, 5.9615]
+prefill wall_tps 4.9550 [4.9000, 5.2897]
+prefill busy 172.4000 [171.7700, 174.1300]
+prefill wall 206.6589 [193.5834, 208.9815]
+prefill steal 34.3400 [21.8900, 34.8800]
+prefill major faults 2
+decode active_tps 2.0075 [1.9560, 2.0888]
+decode wall_tps 1.7237 [1.5747, 1.7332]
+decode busy 7.9700 [7.6600, 8.1800]
+decode wall 9.2822 [9.2315, 10.1605]
+decode steal 1.5700 [1.2800, 1.9500]
+decode major faults 0
+scenario busy 180.3700
+scenario wall 215.9412

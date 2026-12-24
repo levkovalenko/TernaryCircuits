@@ -1,0 +1,26 @@
+steps 64 transitions 63
+whole equal%,zero%,Qequal%,scale_equal%,equal_index%,equal_32%,equal_128%,direct_zero128% 0.0079747 0.7119339 1.0683882 0.0959401 0.0 0.0 0.0 0.0
+attn_gate equal%,zero%,Qequal%,scale_equal%,equal_index%,equal_32%,equal_128%,direct_zero128% 0.009714 0.6987008 1.1981427 0.1111938 0.0 0.0 0.0 0.0
+attn_k equal%,zero%,Qequal%,scale_equal%,equal_index%,equal_32%,equal_128%,direct_zero128% 0.0080411 0.6482127 1.2299068 0.1240079 0.0 0.0 0.0 0.0
+attn_output equal%,zero%,Qequal%,scale_equal%,equal_index%,equal_32%,equal_128%,direct_zero128% 0.0090745 0.7235734 1.4982032 0.0682044 0.0 0.0 0.0 0.0
+attn_q equal%,zero%,Qequal%,scale_equal%,equal_index%,equal_32%,equal_128%,direct_zero128% 0.0080411 0.6482127 1.2299068 0.1240079 0.0 0.0 0.0 0.0
+attn_qkv equal%,zero%,Qequal%,scale_equal%,equal_index%,equal_32%,equal_128%,direct_zero128% 0.009714 0.6987008 1.1981427 0.1111938 0.0 0.0 0.0 0.0
+attn_v equal%,zero%,Qequal%,scale_equal%,equal_index%,equal_32%,equal_128%,direct_zero128% 0.0080411 0.6482127 1.2299068 0.1240079 0.0 0.0 0.0 0.0
+ffn_down equal%,zero%,Qequal%,scale_equal%,equal_index%,equal_32%,equal_128%,direct_zero128% 0.00688 0.7012247 0.8326369 0.0703471 0.0 0.0 0.0 0.0
+ffn_gate equal%,zero%,Qequal%,scale_equal%,equal_index%,equal_32%,equal_128%,direct_zero128% 0.0082155 0.7288324 1.0927134 0.1050967 0.0 0.0 0.0 0.0
+ffn_up equal%,zero%,Qequal%,scale_equal%,equal_index%,equal_32%,equal_128%,direct_zero128% 0.0082155 0.7288324 1.0927134 0.1050967 0.0 0.0 0.0 0.0
+output equal%,zero%,Qequal%,scale_equal%,equal_index%,equal_32%,equal_128%,direct_zero128% 0.0049603 0.7235863 1.1467634 0.0892857 0.0 0.0 0.0 0.0
+ssm_out equal%,zero%,Qequal%,scale_equal%,equal_index%,equal_32%,equal_128%,direct_zero128% 0.007772 0.6958708 1.0943108 0.0757826 0.0 0.0 0.0 0.0
+unweighted coordinates 183020544
+unweighted zeros 1286256
+unweighted equal 14496
+unweighted indices 0
+unweighted zeroindices 0
+unweighted eq32 0
+unweighted qeq32 0
+unweighted zero32 0
+unweighted eq128 0
+unweighted zero128 0
+unweighted vectors 0
+eq128 logical weight bytes per step (v42) 0.0
+zero128 logical weight bytes per step (v42) 0.0

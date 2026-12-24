@@ -1,0 +1,23 @@
+Block 0 (176 groups)
+v6    36,083,980 saved 0 (0.0000%)  improved 0  peak pairs 22,993  with inputs and dictionary 75,472
+late  36,068,355 saved 15,625 (0.0433%)  improved 176  peak pairs 23,141  with inputs and dictionary 75,620
+early 36,063,429 saved 20,551 (0.0570%)  improved 176  peak pairs 23,115  with inputs and dictionary 75,595
+early beats late 175
+max donor readers 4
+additional plan bytes 246612
+Block 31 (176 groups)
+v6    36,098,369 saved 0 (0.0000%)  improved 0  peak pairs 22,860  with inputs and dictionary 75,340
+late  36,082,948 saved 15,421 (0.0427%)  improved 176  peak pairs 23,018  with inputs and dictionary 75,498
+early 36,078,202 saved 20,167 (0.0559%)  improved 176  peak pairs 22,973  with inputs and dictionary 75,452
+early beats late 172
+max donor readers 4
+additional plan bytes 242004
+Block 63 (176 groups)
+v6    36,075,566 saved 0 (0.0000%)  improved 0  peak pairs 23,052  with inputs and dictionary 75,530
+late  36,059,924 saved 15,642 (0.0434%)  improved 176  peak pairs 23,232  with inputs and dictionary 75,710
+early 36,055,031 saved 20,535 (0.0569%)  improved 176  peak pairs 23,274  with inputs and dictionary 75,752
+early beats late 174
+max donor readers 6
+additional plan bytes 246420
+Depth pilot pair: 2,200,687 -> 2,190,125 (0.4799%)
+Depth pilot down: 413,996 -> 410,198 (0.9174%)

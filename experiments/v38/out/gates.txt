@@ -1,0 +1,16 @@
+nontrivial outputs 20 unique LUT3 14 up to complement 14
+LUT3 immediates [195, 12, 192, 150, 43, 153, 34, 178, 165, 10, 160, 142, 136, 232]
+address parity carry bias
+14 x zero 0
+15 g0 g1 1
+16 y zero 0
+17 -g0 g2 0
+18 g3 g4 2
+19 g5 g6 1
+20 -g3 g7 1
+21 g8 g9 1
+22 z zero 0
+23 -g8 g10 0
+24 -g3 g11 1
+25 -g5 g12 0
+26 g3 g13 0

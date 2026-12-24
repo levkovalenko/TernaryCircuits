@@ -1,0 +1,9 @@
+order,gates,peak_slots,bytes,mean_live_slots
+separate,6639,6648,106368,3356.88
+eager,6639,705,11280,446.36
+address,6639,137,2192,64.97
+reverse,6639,137,2192,64.97
+support,6639,705,11280,446.36
+mask,6639,2121,33936,1071.07
+low_first,6639,2249,35984,1373.46
+tree_bound,9664,30,480,

@@ -1,0 +1,10 @@
+busy_s microseconds, median [min, max], paired speedup vs V31
+lut31      16.479 [14.648, 24.414] 1.000x
+recycle32  17.853 [16.785, 21.667] 0.882x
+stream32   9.155 [8.240, 11.902] 1.829x
+arith8     2.747 [2.747, 3.662] 5.683x
+wall_s microseconds, median [min, max], paired speedup vs V31
+lut31      24.395 [19.367, 29.881] 1.000x
+recycle32  24.268 [20.797, 33.740] 0.976x
+stream32   12.290 [10.426, 15.972] 2.028x
+arith8     4.336 [3.288, 5.821] 5.784x

@@ -1,0 +1,10 @@
+matrices=401 bundles=257
+compact=True before=4089106624 after=4019653824 peak=26264 reads=3999744000 saved=1.698483%
+{'ffn': 33239040, 'linear': 24929280, 'qkv': 11284480}
+MLP=41975424
+compact=False before=3886680064 after=3664016384 peak=104992 reads=3440967680 saved=5.728891%
+{'ffn': 134021120, 'linear': 72115200, 'qkv': 16527360}
+MLP=37979584
+block=0 steiner_floor=41036139 with_scale_adds=47303019
+block=31 steiner_floor=41049047 with_scale_adds=47315927
+block=63 steiner_floor=40934435 with_scale_adds=47201315

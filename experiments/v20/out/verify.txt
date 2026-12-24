@@ -1,0 +1,4 @@
+verified_header=True hadamard_names=401 sign_widths=5120,6144,17408
+block=0 weights_per_plan=267386880 dots_per_plan=8355840 both_exact=True
+block=31 weights_per_plan=267386880 dots_per_plan=8355840 both_exact=True
+block=63 weights_per_plan=267386880 dots_per_plan=8355840 both_exact=True

@@ -4,6 +4,10 @@
 
 ## Что удалось установить
 
+**Повторные измерения на одном потоке.** В [v23](experiments/v23/README.md) VNNI v17 лидирует по медиане шести проходов. Фактически это 1,911 токена/с на prefill и 1,559 на генерации. По занятому времени виртуального процессора получаем 2,440 и 2,045 соответственно. У v19 фактическая генерация составила 1,391 токена/с, у исходной модели 0,495. В разнице между быстрым и медленным проходами генерации VNNI на долю ожидания гипервизора приходится около 58%. [Сводка и диапазоны](experiments/v23/out/summary.txt) · [Счётчики](experiments/v23/out/phases.csv)
+
+Для новых замеров скорости используем [протокол v23](experiments/v23/METHOD.md). Меняем порядок режимов, повторяем загрузки, разделяем prefill и decode, показываем медиану и размах по прошедшему времени и по занятому времени CPU. Прогрев и загрузку весов учитываем отдельно от обработки токенов.
+
 **Замеры v19–v21 на полной сети.** В [v22](experiments/v22/README.md) самый быстрый новый вариант v19 дал 0,533 и 1,213 токена/с. VNNI v17 на тех же входах показала 0,478 и 1,743, исходная модель — 0,485 и 0,508. После повторной загрузки лидер сменился. В [парном тесте](experiments/v22/out/paired.txt) на половинах матриц VNNI выиграла у v19 в 4 012 из 4 812 пар. Суммарное время проекций у v19 в 1,39 раза больше. Среди табличных схем быстрее остальных в этой серии была v20 с int16, 0,364 токена/с. Все новые варианты воспроизвели логиты VNNI побитово на семи проверенных позициях. [Сырые данные и сводка](experiments/v22/out) · [Методика](experiments/v22/METHOD.md)
 
 **Общие входы и память таблиц.** В [v20](experiments/v20/README.md) совместное вычисление проекций с общим входом снижает расчёт для 401 матрицы до **3 664 016 384 сложений и вычитаний на токен**. Это на 9,73% меньше v17. В [v21](experiments/v21/README.md) этот план требует 72 184 байта упакованных таблиц. При бюджете 32 КиБ и одном проходе получаем 3 930 744 464 операции. В [v19](experiments/v19/README.md) с точностью до знака повторяются 70,66% отрезков длины 8 и лишь 8 из 25 067 520 направлений длины 32. Проверки целых сумм охватывают MLP блоков 0, 31 и 63. Скорость полной сети приведена в [v22](experiments/v22/README.md).
@@ -74,6 +78,7 @@
 | [v20 · Деревья и общие входы](experiments/v20/README.md) | Получили нижнюю границу для деревьев со скрытыми вершинами и объединили 401 проекцию в 257 наборов. | [22bd360](https://github.com/levkovalenko/TernaryCircuits/commit/22bd360088166014c5465fafe1e78dd4e85ffcf7) |
 | [v21 · Порядок вычисления](experiments/v21/README.md) | Проверили 11-битные таблицы и оценили объём записи промежуточных результатов при нескольких проходах. | [fcf3c8a](https://github.com/levkovalenko/TernaryCircuits/commit/fcf3c8a1b62579e66325e14734e14fc013320227) |
 | [v22 · Скорость полной сети](experiments/v22/README.md) | Измерили v19–v21, повторили контрольные режимы v17 и сравнили VNNI с битовыми плоскостями внутри одних проходов. | [4b1ad29](https://github.com/levkovalenko/TernaryCircuits/commit/4b1ad29f7e58ac4b05e98d17feb7bc24c06b1418) · [906f7f7](https://github.com/levkovalenko/TernaryCircuits/commit/906f7f760fff88827d8ca55ad1d8ea343f5c6834) · [c33be53](https://github.com/levkovalenko/TernaryCircuits/commit/c33be531eb2a4a66daea9ef682c03a51aef2a6d6) · [a551f99](https://github.com/levkovalenko/TernaryCircuits/commit/a551f991840d2828658ad38a5c294d4aab2d7e11) |
+| [v23 · Повторные замеры](experiments/v23/README.md) | Три загрузки на вариант, по два прохода. Разделили prefill, генерацию и ожидание vCPU. | [31166bb](https://github.com/levkovalenko/TernaryCircuits/commit/31166bb92e2547f80fec16eff353ecc00417776d) · [268c4df](https://github.com/levkovalenko/TernaryCircuits/commit/268c4dfea6c0b1a157787f572d806dce87666420) · [3274803](https://github.com/levkovalenko/TernaryCircuits/commit/3274803fefc069e24f3412148ecdf7a581c9e585) |
 
 Отдельно зафиксированы [библиотека v3](https://github.com/levkovalenko/TernaryCircuits/commit/3313065c3d7204589e2f5d1417c5fe0949eb5c4b), [данные для тестов](https://github.com/levkovalenko/TernaryCircuits/commit/e9815bd75ffb96e5dd1be8bb88ab92f0af5062ee) и [восстановление с проверками](https://github.com/levkovalenko/TernaryCircuits/commit/6d859721f4c5e3e1f245992340ce997fdd554a56). Для запуска берите текущую ветку `master`. Исходные README описывают раскладку файлов внутри архивов.
 
@@ -82,6 +87,9 @@
 Для сводок по сохранённым CSV достаточно Python 3.11+ и стандартной библиотеки. Команды выполняются из корня репозитория.
 
 ```bash
+python3 experiments/v23/report.py
+python3 experiments/v23/extremes.py
+python3 experiments/v23/diagnostics.py
 python3 experiments/v22/report.py
 python3 experiments/v22/pressure.py
 python3 experiments/v22/paired.py

@@ -4,10 +4,10 @@
 #include <array>
 #include <cstdlib>
 #include <numeric>
-#include <atomic>
+#include <chrono>
 
 namespace tc17 {
-enum Mode { STOCK, PQ, CIRCUIT, VNNI };
+enum Mode { STOCK, PQ, CIRCUIT, VNNI, PAIR };
 static Mode mode() {
     static const Mode selected = [] {
         const char * s = std::getenv("TC17");
@@ -15,6 +15,7 @@ static Mode mode() {
         if (!strcmp(s,"pq")) return PQ;
         if (!strcmp(s,"circuit")) return CIRCUIT;
         if (!strcmp(s,"vnni")) return VNNI;
+        if (!strcmp(s,"pair")) return PAIR;
         GGML_ABORT("Unknown TC17 mode");
     }();
     return selected;
@@ -153,12 +154,35 @@ struct Trait final : ggml::cpu::repack::tensor_traits_base {
         size=ggml_row_size(GGML_TYPE_Q8_0,ggml_nelements(op->src[1]));
         return true;
     }
+    // In the diagnostic model the two halves share an activation and CPU.
+    // Balance the half assigned to each kernel, then alternate execution order.
+    static int pq_half(const ggml_tensor * w) {
+        uint32_t v=0;
+        for(const char * p=w->name;*p;++p) v=33*v+uint8_t(*p);
+        return (v^(v>>5))&1;
+    }
+    static ggml_tensor half(const ggml_tensor * t, int which) {
+        GGML_ASSERT(t->ne[1]%32==0);
+        auto part=*t;
+        part.ne[1]/=2;
+        part.nb[2]=part.nb[3]=part.nb[1]*part.ne[1];
+        part.data=static_cast<uint8_t *>(t->data)+which*size_t(part.ne[1])*(part.ne[0]/128)*34;
+        return part;
+    }
     int repack(ggml_tensor * t,const void * data,size_t bytes) override {
+        if(mode()!=PAIR) return pack(t,data,bytes,mode());
+        for(int i=0;i<2;++i) {
+            auto part=half(t,i);
+            GGML_ASSERT(pack(&part,static_cast<const uint8_t *>(data)+i*bytes/2,
+                             bytes/2,i==pq_half(t)?PQ:VNNI)==0);
+        }
+        return 0;
+    }
+    int pack(ggml_tensor * t,const void * data,size_t bytes,Mode kind) {
         const int rows=t->ne[1], groups=t->ne[0]/128;
         GGML_ASSERT(bytes==size_t(rows)*groups*28 && rows%16==0);
         const auto * src=static_cast<const uint8_t *>(data);
         auto * dest=static_cast<Tile *>(t->data);
-        const Mode kind=mode();
         std::vector<block_pq2_0> pq;
         if(kind==PQ) pq.resize(size_t(rows)*groups);
         int64_t nonzero=0, active=0;
@@ -202,9 +226,41 @@ struct Trait final : ggml::cpu::repack::tensor_traits_base {
         return 0;
     }
     bool compute_forward(ggml_compute_params * params,ggml_tensor * op) override {
+        if(mode()!=PAIR) return apply(params,op,mode());
+        auto x=op->src[1], w=op->src[0];
+        GGML_ASSERT(params->nth==1 && x->ne[3]==1 && x->ne[2]==1 && op->nb[0]==4);
+        static thread_local int sequence=0;
+        const int call=sequence++;
+        for(int j=0;j<x->ne[1];++j) {
+            auto in=*x;
+            in.ne[1]=1;
+            in.nb[2]=in.nb[3]=in.nb[1];
+            in.data=static_cast<char *>(x->data)+j*x->nb[1];
+            long long ns[2]={};
+            for(int k=0;k<2;++k) {
+                int variant=(call+j+k)%2;
+                int which=variant^pq_half(w);
+                auto part=half(w,which);
+                auto dst=*op;
+                dst.src[0]=&part; dst.src[1]=&in;
+                dst.ne[0]/=2;
+                dst.ne[1]=1;
+                dst.nb[1]=dst.nb[2]=dst.nb[3]=dst.ne[0]*4;
+                dst.data=static_cast<char *>(op->data)+j*op->nb[1]+which*dst.nb[1];
+                auto start=std::chrono::steady_clock::now();
+                GGML_ASSERT(apply(params,&dst,variant==0?PQ:VNNI));
+                ns[variant]=std::chrono::duration_cast<std::chrono::nanoseconds>(
+                    std::chrono::steady_clock::now()-start).count();
+            }
+            if(x->ne[1]==1) fprintf(stderr,"TCPAIR,%d,%s,%d,%lld,%lld\n",
+                                    call,w->name,pq_half(w),ns[0],ns[1]);
+        }
+        return true;
+    }
+    bool apply(ggml_compute_params * params,ggml_tensor * op,Mode kind) {
         auto w=op->src[0],x=op->src[1];
         GGML_ASSERT(op->op==GGML_OP_MUL_MAT && x->type==GGML_TYPE_F32);
-        if(mode()==PQ) {
+        if(kind==PQ) {
             auto tmp=shadow(w);
             auto copy=*op;
             copy.src[0]=&tmp;
@@ -225,7 +281,7 @@ struct Trait final : ggml::cpu::repack::tensor_traits_base {
             std::fill(y+16*first,y+16*end,0.0f);
             for(int g=0;g<groups;++g) {
                 auto p=a+g*nt;
-                if(mode()==VNNI) planes(p,q.data()+4*g,y,first,end);
+                if(kind==VNNI) planes(p,q.data()+4*g,y,first,end);
                 else if(wide(rows)) graph<true>(p,q.data()+4*g,y,first,end);
                 else graph<false>(p,q.data()+4*g,y,first,end);
             }

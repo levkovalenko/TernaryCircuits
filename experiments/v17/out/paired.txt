@@ -1,0 +1,11 @@
+MLP n=2304 VNNI_wins=2260 PQ_ms=4409.12 VNNI_ms=1726.39 ratio=2.5540
+attention n=768 VNNI_wins=748 PQ_ms=451.12 VNNI_ms=165.87 ratio=2.7197
+head n=12 VNNI_wins=12 PQ_ms=278.88 VNNI_ms=158.17 ratio=1.7632
+linear n=1728 VNNI_wins=1696 PQ_ms=1475.26 VNNI_ms=531.47 ratio=2.7758
+pq_first n=2406 VNNI_wins=2356 PQ_ms=3288.33 VNNI_ms=1272.04 ratio=2.5851
+pq_half_0 n=2508 VNNI_wins=2461 PQ_ms=3213.55 VNNI_ms=1223.47 ratio=2.6266
+pq_half_1 n=2304 VNNI_wins=2255 PQ_ms=3400.84 VNNI_ms=1358.43 ratio=2.5035
+total n=4812 VNNI_wins=4716 PQ_ms=6614.39 VNNI_ms=2581.89 ratio=2.5618
+vnni_first n=2406 VNNI_wins=2360 PQ_ms=3326.06 VNNI_ms=1309.85 ratio=2.5393
+per_step 2.3452 2.3984 2.6484 2.6558 2.4670 2.7887 2.6512 2.6318 2.5900 2.6194 2.5509 2.4350
+median=2.6047

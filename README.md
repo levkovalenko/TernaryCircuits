@@ -4,6 +4,8 @@
 
 ## Что удалось установить
 
+**Полная сеть на CPU.** В [v17](experiments/v17/README.md) запустили Ternary Bonsai 2.5 27B целиком. Компиляция 401 тернарной проекции во всех 64 блоках и выходе на словарь уменьшила число сложений внутри групп с 17,01 до 4,06 млрд на токен. По времени табличный граф проиграл штатному PTQ1_0. На полной модели VNNI и PQ2 поменялись местами при повторной загрузке. В парном тесте на равных половинах проекций VNNI выиграло 4 716 из 4 812 сравнений и затратило суммарно в 2,56 раза меньше времени. [Парный тест](experiments/v17/out/paired.txt) · [Первый замер и контроль с обратным порядком](experiments/v17/out/summary.txt) · [Методика](experiments/v17/METHOD.md)
+
 **Отправная точка.** На один токен в MLP блока 0 приходится 267 386 880 позиций весов. Если пропустить нули и независимо сложить ненулевые слагаемые в каждой группе из 128 входов, получим **177 647 013** сложений и вычитаний. Совместное вычисление уменьшило этот счётчик в 4,99 раза при глубине 7 и в 5,08 раза при глубине 8. [Сравнение в одних единицах](experiments/v16/README.md)
 
 **Лучший найденный граф для блока 0 при минимальной глубине 7** содержит **35 633 989** бинарных сложений и вычитаний. В [v15](experiments/v15/README.md) получили произведения разреженных тернарных матриц и улучшили все 528 групп трёх MLP относительно v12. Глобальный минимум числа операций остаётся открытым. [Сводка](experiments/v15/out/summary.txt) · [Пример глубины 7](experiments/v15/out/down-h7.npz)
@@ -25,7 +27,6 @@
 | [v10 · Избыточный словарь](experiments/v10/README.md) | 35 679 084 | 211 235 |
 | [v12 · Альтернативные планы и перенумерация входов](experiments/v12/README.md) | 35 678 955 | 129 |
 | [v15 · Разреженные множители, глубина 7](experiments/v15/README.md) | 35 633 989 | 44 966 |
-| [v16 · Нижние границы и сжатие графа](experiments/v16/README.md) | Оценили достижимость 20–25 млн операций и проверили три способа записи программы. | [8ee5458](https://github.com/levkovalenko/TernaryCircuits/commit/8ee5458d6d64358ce6bd451ca802a155614cae68) · [e48e31a](https://github.com/levkovalenko/TernaryCircuits/commit/e48e31ac501ac00ce4f92e53dd8ddbbc47cd3991) |
 
 **Граница применимости смены базиса.** В [v9](experiments/v9/README.md) показано, что внутри каждой из 648 проверенных групп gate, up и down обратимая замена входного базиса с сохранением тернарности допускает только перестановки и смены знаков. Здесь gate и up проверяются по отдельности. Результат оставляет открытым поиск избыточных словарей и схем с нетернарными промежуточными коэффициентами. [Проверка по группам](experiments/v9/out/summary.txt)
 
@@ -60,6 +61,8 @@
 | [v13 · Множество базисов](experiments/v13/README.md) | Сравнили базисы со свободным словарём, проверили локальные покрытия и собрали целые строки в общие базисы. | [a1e5132](https://github.com/levkovalenko/TernaryCircuits/commit/a1e513297bee547156a81ec6a90295132c542dcf) |
 | [v14 · Деревья базисов](experiments/v14/README.md) | Сравнили деревья и общие графы точным перебором, проверили независимый выбор ветвей и глубину локальных словарей на 528 группах. | [aaa254d](https://github.com/levkovalenko/TernaryCircuits/commit/aaa254db94f23de40ba1ea66fc9e5a9f23b04bb3) |
 | [v15 · Многоступенчатая факторизация](experiments/v15/README.md) | Проверили 1 056 произведений, сравнили арифметику и число обращений к операндам при двух ограничениях глубины. | [18363b0](https://github.com/levkovalenko/TernaryCircuits/commit/18363b06c02d8dc0bf24897ee393bfbf81bfba43) |
+| [v16 · Нижние границы и сжатие графа](experiments/v16/README.md) | Оценили достижимость 20–25 млн операций и проверили три способа записи программы. | [8ee5458](https://github.com/levkovalenko/TernaryCircuits/commit/8ee5458d6d64358ce6bd451ca802a155614cae68) · [e48e31a](https://github.com/levkovalenko/TernaryCircuits/commit/e48e31ac501ac00ce4f92e53dd8ddbbc47cd3991) |
+| [v17 · Вся сеть на CPU](experiments/v17/README.md) | Сравнили два пути Prism, табличный граф и VNNI на 401 проекции, выполнили парный контроль. | [ac62cca](https://github.com/levkovalenko/TernaryCircuits/commit/ac62cca1b51438410e01135a422daaf7bfd0571d) · [f9cb867](https://github.com/levkovalenko/TernaryCircuits/commit/f9cb867ed9c1f43d8fe8da12bef4ea1cf5e00e01) · [f619dde](https://github.com/levkovalenko/TernaryCircuits/commit/f619dde77d0f5242a14a9577b0e78a60d573642a) · [7c1cd09](https://github.com/levkovalenko/TernaryCircuits/commit/7c1cd095fcf3ce6948efe702cbddb8bcf89922c4) |
 
 Отдельно зафиксированы [библиотека v3](https://github.com/levkovalenko/TernaryCircuits/commit/3313065c3d7204589e2f5d1417c5fe0949eb5c4b), [данные для тестов](https://github.com/levkovalenko/TernaryCircuits/commit/e9815bd75ffb96e5dd1be8bb88ab92f0af5062ee) и [восстановление с проверками](https://github.com/levkovalenko/TernaryCircuits/commit/6d859721f4c5e3e1f245992340ce997fdd554a56). Для запуска берите текущую ветку `master`. Исходные README описывают раскладку файлов внутри архивов.
 
@@ -68,6 +71,9 @@
 Для сводок по сохранённым CSV достаточно Python 3.11+ и стандартной библиотеки. Команды выполняются из корня репозитория.
 
 ```bash
+python3 experiments/v17/report.py
+python3 experiments/v17/partition.py
+python3 experiments/v17/paired.py
 python3 experiments/v16/summary.py
 python3 experiments/v15/audit_tables.py
 python3 experiments/v15/tradeoff.py
@@ -119,6 +125,7 @@ bash tools/check.sh
 | Сравнить деревья и гибридные схемы v14 | `HOLDOUT=1 JOBS=3 bash experiments/v14/run.sh` |
 | Построить и проверить разреженные множители v15 | `HOLDOUT=1 JOBS=3 bash experiments/v15/run.sh` |
 | Пересчитать границы и сжатие v16 после v15 | `HOLDOUT=1 JOBS=3 bash experiments/v16/run.sh` с [зависимостями v16](experiments/v16/README.md) |
+| Скомпилировать полную сеть и сравнить CPU-ядра v17 | [Сборка, загрузка GGUF и запуск](experiments/v17/README.md#воспроизведение) |
 | Заново проверить блоки 31 и 63 в v6 | `HOLDOUT=1 JOBS=2 bash experiments/v6/run.sh` скачает шесть дополнительных диапазонов GGUF. [Результаты уже доступны](experiments/v6/out/holdout.csv). |
 
 ## Что считается операцией

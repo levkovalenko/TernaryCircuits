@@ -1,0 +1,11 @@
+648 groups, 12231 minors, all gcds 1
+0 gate 40 min margin 17559293943 min pair 21691 rows 17408 ratio 1.246036
+0 up 40 min margin 17568414248 min pair 21664 rows 17408 ratio 1.244485
+0 down 136 min margin 5163768738 min pair 6264 rows 5120 ratio 1.223437
+31 gate 40 min margin 17568206551 min pair 21922 rows 17408 ratio 1.259306
+31 up 40 min margin 17575056494 min pair 22132 rows 17408 ratio 1.271369
+31 down 136 min margin 5159404459 min pair 6290 rows 5120 ratio 1.228516
+63 gate 40 min margin 17544347097 min pair 20220 rows 17408 ratio 1.161535
+63 up 40 min margin 17505681224 min pair 20230 rows 17408 ratio 1.162109
+63 down 136 min margin 5159241070 min pair 6287 rows 5120 ratio 1.22793
+Independently checked 18 minors and 9 Gram matrices

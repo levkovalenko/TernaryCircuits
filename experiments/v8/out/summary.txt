@@ -1,0 +1,24 @@
+Block 0 (176 groups)
+v7   36,063,429 saved 0 (0.0000%) improved 0 peak pairs 23,115 with dictionary and inputs 75,595
+swap 35,910,100 saved 153,329 (0.4252%) improved 176 peak pairs 25,489 with dictionary and inputs 77,969
+rare 35,973,605 saved 89,824 (0.2491%) improved 176 peak pairs 24,948 with dictionary and inputs 77,424
+both 35,896,832 saved 166,597 (0.4620%) improved 176 peak pairs 26,082 with dictionary and inputs 78,558
+best 35,890,319 saved 173,110 (0.4800%) improved 176 peak pairs 26,082 with dictionary and inputs 78,558
+best by group {'both': 42, 'swap': 134}
+extra bytes in six-index format 2077320
+Block 31 (176 groups)
+v7   36,078,202 saved 0 (0.0000%) improved 0 peak pairs 22,973 with dictionary and inputs 75,452
+swap 35,927,327 saved 150,875 (0.4182%) improved 176 peak pairs 25,373 with dictionary and inputs 77,852
+rare 35,989,369 saved 88,833 (0.2462%) improved 176 peak pairs 24,926 with dictionary and inputs 77,406
+both 35,913,688 saved 164,514 (0.4560%) improved 176 peak pairs 26,033 with dictionary and inputs 78,513
+best 35,906,836 saved 171,366 (0.4750%) improved 176 peak pairs 26,033 with dictionary and inputs 78,513
+best by group {'both': 45, 'swap': 131}
+extra bytes in six-index format 2056392
+Block 63 (176 groups)
+v7   36,055,031 saved 0 (0.0000%) improved 0 peak pairs 23,274 with dictionary and inputs 75,752
+swap 35,902,230 saved 152,801 (0.4238%) improved 176 peak pairs 25,571 with dictionary and inputs 78,049
+rare 35,965,304 saved 89,727 (0.2489%) improved 176 peak pairs 24,987 with dictionary and inputs 77,465
+both 35,888,538 saved 166,493 (0.4618%) improved 176 peak pairs 26,064 with dictionary and inputs 78,542
+best 35,882,090 saved 172,941 (0.4797%) improved 176 peak pairs 26,064 with dictionary and inputs 78,542
+best by group {'both': 40, 'swap': 136}
+extra bytes in six-index format 2075292

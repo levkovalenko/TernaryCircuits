@@ -1,0 +1,8 @@
+block prefill_CPU decode_CPU prefill_wall decode_wall faults
+5 3.4483 1.8868 2.6273 1.2206 0
+8 4.3956 2.0 3.1589 1.5056 0
+8 busy vs 5 paired 25.806 % wins 3 /3
+8 wall vs 5 paired 23.009 % wins 3 /3
+16 5.2117 1.8868 3.9627 1.4364 0
+16 busy vs 5 paired 48.86 % wins 3 /3
+16 wall vs 5 paired 54.31 % wins 3 /3

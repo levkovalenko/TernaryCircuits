@@ -1,0 +1,12 @@
+kernel prefix prefill_CPU decode_CPU prefill_wall decode_wall prefill_major decode_major
+hybrid39 8 2.2989 1.2658 1.7620 0.8768 0 0
+hybrid39 16 3.2520 1.2346 2.3512 0.8280 0 0
+hybrid39 32 3.2454 1.2346 2.4906 0.9280 0 0
+hybrid39 64 3.3126 1.1905 2.5276 0.9419 0 0
+hybrid39 128 3.5536 1.1628 2.6325 0.8626 1 1
+block 8 3.2787 2.3810 2.5411 1.8971 0 0
+block 16 3.4261 2.5000 2.6789 1.8248 0 0
+block 32 3.4043 2.3256 2.7735 1.8267 0 0
+block 64 3.4651 2.4390 2.6516 1.7604 0 0
+block 128 3.4464 2.2222 2.6782 1.7029 0 0
+60 full logit vectors agree by prefix and position

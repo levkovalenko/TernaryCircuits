@@ -1,0 +1,6 @@
+variant additions saved_pct wins_vs_direct
+direct 421525 0.000 0
+4 251720 40.283 321
+16 222127 47.304 321
+64 189394 55.069 321
+oracle 189394 55.069 321

@@ -1,0 +1,2 @@
+down 0/0 depth=7 ops=102411 nnz=166933 direct_refs=136013 rows=5120 basis=128 int8=32 exact=True
+down 0/0 depth=8 ops=100493 nnz=232469 direct_refs=139437 rows=5120 basis=128 int8=32 exact=True

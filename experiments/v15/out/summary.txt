@@ -1,0 +1,36 @@
+block=0 H=7 v12=35678955 v12_clean=35674097 first=35643072 second=35639018 final=35633989 saved=44966 relative=0.12603% improved=176/176
+  reductions two=2611 three=33369 added=112776 reuse=8381 four=3957 merged=0 dead=5029
+  nnz=56900549 peak_width=117092 over7=0/2088960 (0.000%)
+  direct refs v12 46205084 v15 46267865
+  pair ops 21706139 saved 23547 stage range 5 7
+  down ops 13927850 saved 21419 stage range 5 6
+block=0 H=8 v12=35678955 v12_clean=35674097 first=35146267 second=34990820 final=34982905 saved=696050 relative=1.95087% improved=176/176
+  reductions two=91759 three=455095 added=1990122 reuse=123805 four=141281 merged=0 dead=7915
+  nnz=74419442 peak_width=142895 over7=936498/2088960 (44.831%)
+  direct refs v12 46205084 v15 47491241
+  pair ops 21315206 saved 414480 stage range 7 8
+  down ops 13667699 saved 281570 stage range 7 7
+block=31 H=7 v12=35694102 v12_clean=35689138 first=35658021 second=35654021 final=35648873 saved=45229 relative=0.12671% improved=176/176
+  reductions two=2719 three=33455 added=113084 reuse=8347 four=3907 merged=1 dead=5147
+  nnz=56858856 peak_width=116888 over7=0/2088960 (0.000%)
+  direct refs v12 46201417 v15 46264124
+  pair ops 21711787 saved 23840 stage range 5 7
+  down ops 13937086 saved 21389 stage range 5 6
+block=31 H=8 v12=35694102 v12_clean=35689138 first=35154625 second=34997860 final=34989889 saved=704213 relative=1.97291% improved=176/176
+  reductions two=93018 three=461167 added=2013124 reuse=124641 four=142057 merged=1 dead=7970
+  nnz=74425230 peak_width=142760 over7=946107/2088960 (45.291%)
+  direct refs v12 46201417 v15 47502357
+  pair ops 21318557 saved 417070 stage range 7 8
+  down ops 13671332 saved 287143 stage range 7 7
+block=63 H=7 v12=35670671 v12_clean=35665839 first=35634900 second=35630870 final=35625850 saved=44821 relative=0.12565% improved=176/176
+  reductions two=2557 three=33297 added=112301 reuse=8492 four=3947 merged=2 dead=5018
+  nnz=56908917 peak_width=117384 over7=0/2088960 (0.000%)
+  direct refs v12 46205823 v15 46268283
+  pair ops 21696418 saved 23513 stage range 5 7
+  down ops 13929432 saved 21308 stage range 5 6
+block=63 H=8 v12=35670671 v12_clean=35665839 first=35138361 second=34982811 final=34974772 saved=695899 relative=1.95090% improved=176/176
+  reductions two=92324 three=454277 added=1988113 reuse=124402 four=141259 merged=2 dead=8037
+  nnz=74428615 peak_width=142875 over7=937677/2088960 (44.887%)
+  direct refs v12 46205823 v15 47489998
+  pair ops 21306254 saved 413677 stage range 7 8
+  down ops 13668518 saved 282222 stage range 7 8

@@ -4,6 +4,12 @@
 
 ## Что удалось установить
 
+**Что изменилось в v41–v44.** На полной модели и входе из 16 токенов выгоднее раскрывать веса сразу на 16 токенов. При переходе от блока 5 к 16 у [v39 в тесте v41](experiments/v41/README.md) получили 3,45 → 5,21 токена/с по занятому CPU, у [v42](experiments/v42/README.md) — 3,67 → 5,57. Медианы парного прироста составили +48,9% и +52,8%. У каждой реализации три победы из трёх в своей сборке. На других длинах такой размер блока пока не проверен.
+
+Семибитные индексы v42 занимают 6,00 ГБ с масштабами против 6,80 ГБ у v25 для 401 матрицы. В [контроле без mmap](experiments/v42/out/resident.txt) на одном потоке EPYC 9V74 при пяти входных токенах и шести шагах генерации скорость по занятому CPU выросла с 3,14 до 3,79 токена/с на prefill и с 2,31 до 2,52 на decode. По часам весь сценарий занял 5,60 с вместо 5,83 с. На генерации по часам прирост всего 1,4%, диапазоны трёх повторов у двух реализаций перекрываются. Загрузка и прогрев исключены.
+
+[В v43](experiments/v43/README.md) только 0,0114% проверенных фрагментов позволили обойтись без расширения int8. [В v44](experiments/v44/README.md) разложение Штрассена сократило число скалярных умножений на 9,87% при пяти входных токенах, но снизило скорость prefill на 11,4% относительно прямого расчёта той же разрядности. Все 313 сохранённых векторов логитов прошли проверку для соответствующих входов и позиций.
+
 **Что изменилось в v38–v40.** На полной Ternary Bonsai 2.5 27B с 401 упакованной матрицей проверили [совместный синтез для троек](experiments/v38/README.md), [раскрытие компактных кодов перед VNNI](experiments/v39/README.md) и [выбор ядра по форме матрицы](experiments/v40/README.md). На одном потоке EPYC 9V74 сравнили пять входных токенов и шесть фиксированных шагов генерации. Медианы трёх проходов для каждого режима, токенов/с по занятому CPU. Последняя колонка — медиана времени всего сценария по часам, без загрузки и прогрева.
 
 | Режим | ГБ весов | Prefill CPU | Decode CPU | Время по часам, с |
@@ -122,6 +128,10 @@
 | [v30 · XOR и AND](experiments/v30/README.md) | Повторили синтез со свободным выбором между XOR и AND. | [7691a36](https://github.com/levkovalenko/TernaryCircuits/commit/7691a362f1164cff808bf6b1475ebdf00e322ce2) |
 | [v31 · Точный минимум LUT3](experiments/v31/README.md) | Доказали минимум для счётчиков полного словаря, проверили машинный код и скорость полной модели. | [ea47a8a](https://github.com/levkovalenko/TernaryCircuits/commit/ea47a8aaae75a372c5febdde6dddf71c3befcbe8) |
 | [v32 · Время жизни узлов](experiments/v32/README.md) | Проверили освобождение ячеек после последнего чтения и обход с пересчётом. | [dc8e672](https://github.com/levkovalenko/TernaryCircuits/commit/dc8e6720de5a88a4a7c84032e673bd6f62dc4a31) |
+| [v44 · Билинейное разложение](experiments/v44/README.md) | Сравнили формулу Штрассена и прямой расчёт на парах токенов. Проверили 64 коэффициента. | [1a2d50e](https://github.com/levkovalenko/TernaryCircuits/commit/1a2d50ea1ef93472a459ba52e0dfcbbb42b54863) |
+| [v43 · Совместное преобразование](experiments/v43/README.md) | Измерили, как часто преобразованные активации помещаются в int8 и сколько стоит проверка диапазона. | [782c11e](https://github.com/levkovalenko/TernaryCircuits/commit/782c11e7f64f0a9023872d8c2b60b6735aa1dd45) |
+| [v42 · Семибитные адреса](experiments/v42/README.md) | Проверили упаковку восьми четвёрок в 56 бит и раскрытие через VBMI перед VNNI. | [8aef8ea](https://github.com/levkovalenko/TernaryCircuits/commit/8aef8ea5063107ba5d084a54d18f8acd333b7f5b) |
+| [v41 · Размер блока и длина входа](experiments/v41/README.md) | Проверили префиксы 8–128 токенов, шесть размеров блока на FFN и три на полной сети. | [029a0fd](https://github.com/levkovalenko/TernaryCircuits/commit/029a0fd0f57a55581dbe2b44959171aa76164825) |
 | [v40 · План под бюджет памяти](experiments/v40/README.md) | Калибровка пяти ядер на восьми формах, независимая проверка планов и прогоны полной сети при трёх бюджетах. | [ecea9b3](https://github.com/levkovalenko/TernaryCircuits/commit/ecea9b3d688425426c4e3550b4708f7c15f7d3e2) |
 | [v39 · Компактные веса и VNNI](experiments/v39/README.md) | Раскрыли 13-битные восьмёрки в регистры VNNI. На prefill одна распаковка обслуживает пять токенов. | [3de0ee6](https://github.com/levkovalenko/TernaryCircuits/commit/3de0ee64718afec0d623baebd210f31d1de8bb8e) |
 | [v38 · Совместный синтез для троек](experiments/v38/README.md) | Получили 14 трёхвходовых функций для построения таблиц v35. Устойчивого ускорения в трёх парах нет. | [c838004](https://github.com/levkovalenko/TernaryCircuits/commit/c83800413371ac2d32858df47955437da8c95fae) |
@@ -138,6 +148,15 @@
 Для сводок по сохранённым CSV достаточно Python 3.11+ и стандартной библиотеки. Команды выполняются из корня репозитория.
 
 ```bash
+python3 experiments/v44/algebra.py
+python3 experiments/v44/report.py
+python3 experiments/v43/identity.py
+python3 experiments/v42/report.py
+python3 experiments/v42/report.py --plain
+python3 experiments/v41/tuned.py --seven
+python3 experiments/v41/report.py
+python3 experiments/v41/sweep.py
+python3 experiments/v41/tuned.py
 python3 experiments/v40/solve.py
 python3 experiments/v40/stability.py
 python3 experiments/v40/report.py

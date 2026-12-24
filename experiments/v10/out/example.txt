@@ -1,0 +1,5 @@
+Block 0 pair group 0
+W 34816x128, A 34816x115128, B 115128x128
+B additions 115000, A additions 428332, total 543332
+B max absolute coefficient 2, file bytes 1853149
+All 128 basis directions and 32 signed INT8 inputs verified

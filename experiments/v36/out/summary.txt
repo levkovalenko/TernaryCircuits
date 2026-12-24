@@ -1,0 +1,16 @@
+signed octets 3199795200 uniform entropy 12.679700005769249
+global minimum support 6561
+entropy_bits 12.677557 bits/octet, weights with scales (GB) 5.470672
+huffman_bits 12.741757 bits/octet, weights with scales (GB) 5.496351
+hot64_pairs 63.67104 %
+top4096 64.23902 %
+per matrix minimum support 6561
+entropy_bits 12.676846 bits/octet, weights with scales (GB) 5.470388
+huffman_bits 12.736108 bits/octet, weights with scales (GB) 5.494092
+hot64_pairs 63.75936 %
+top4096 64.63273 %
+trits 8 fixed bits 13 including scales (GB) 5.599642
+trits 16 fixed bits 26 including scales (GB) 5.599642
+trits 32 fixed bits 51 including scales (GB) 5.499648
+trits 64 fixed bits 102 including scales (GB) 5.499648
+trits 128 fixed bits 203 including scales (GB) 5.47465

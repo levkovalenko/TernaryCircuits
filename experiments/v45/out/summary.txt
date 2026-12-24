@@ -1,0 +1,58 @@
+v42 core 2 weight bytes 5999616000 peak KiB 6636500 calls 72
+v42 median [min, max]
+prefill active_tps 5.6187 [5.5417, 5.6879]
+prefill wall_tps 4.3531 [4.3473, 4.4800]
+prefill busy 182.2500 [180.0300, 184.7800]
+prefill wall 235.2362 [228.5689, 235.5490]
+prefill steal 50.6100 [48.5900, 53.4200]
+prefill major faults 0
+decode active_tps 2.5118 [2.4922, 2.5237]
+decode wall_tps 2.0236 [1.9626, 2.0840]
+decode busy 6.3700 [6.3400, 6.4200]
+decode wall 7.9067 [7.6776, 8.1526]
+decode steal 1.5200 [1.3100, 1.8400]
+decode major faults 3
+scenario busy 188.6200
+scenario wall 243.2266
+decode excluding first step, median CPU/wall tps 2.5253 2.0497 major faults 0
+chunk median tps busy [5.768, 5.539, 5.709, 5.725, 5.534, 5.524, 5.556, 5.568]
+chunk median tps wall [4.482, 4.192, 4.616, 4.683, 4.141, 4.247, 4.257, 4.432]
+v39 core 2 weight bytes 5599641600 peak KiB 6245732 calls 72
+v39 median [min, max]
+prefill active_tps 5.2184 [5.1080, 5.2813]
+prefill wall_tps 4.0459 [3.8057, 4.2943]
+prefill busy 196.2300 [193.8900, 200.4700]
+prefill wall 253.0942 [238.4530, 269.0727]
+prefill steal 57.0200 [44.7600, 68.7300]
+prefill major faults 1
+decode active_tps 1.0914 [1.0892, 1.1244]
+decode wall_tps 0.8689 [0.8428, 0.9181]
+decode busy 14.6600 [14.2300, 14.6900]
+decode wall 18.4136 [17.4280, 18.9838]
+decode steal 3.7600 [3.2000, 4.3300]
+decode major faults 1
+scenario busy 210.4600
+scenario wall 270.5223
+decode excluding first step, median CPU/wall tps 1.0917 0.87 major faults 0
+chunk median tps busy [5.153, 5.294, 5.186, 5.265, 5.298, 5.289, 5.184, 5.138]
+chunk median tps wall [3.918, 4.197, 4.035, 3.993, 4.229, 4.345, 4.078, 4.087]
+v25 core 2 weight bytes 6799564800 peak KiB 7417952 calls 72
+v25 median [min, max]
+prefill active_tps 3.7441 [3.7314, 3.7741]
+prefill wall_tps 2.9309 [2.8905, 2.9983]
+prefill busy 273.5000 [271.3200, 274.4300]
+prefill wall 349.3770 [341.5266, 354.2648]
+prefill steal 78.1600 [68.2900, 80.0100]
+prefill major faults 6
+decode active_tps 2.2923 [2.2346, 2.3495]
+decode wall_tps 1.8624 [1.7532, 2.0085]
+decode busy 6.9800 [6.8100, 7.1600]
+decode wall 8.5909 [7.9662, 9.1261]
+decode steal 1.6200 [1.1900, 1.9700]
+decode major faults 8
+scenario busy 280.4800
+scenario wall 357.3432
+decode excluding first step, median CPU/wall tps 2.2971 1.8715 major faults 0
+chunk median tps busy [3.685, 3.73, 3.698, 3.804, 3.722, 3.734, 3.711, 3.733]
+chunk median tps wall [2.775, 2.754, 2.842, 3.034, 2.941, 2.971, 2.97, 3.053]
+full logit vectors 216 distinct positions 24

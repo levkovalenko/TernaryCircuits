@@ -1,0 +1,3 @@
+block=0 weights_per_plan=267386880 groups_per_plan=2088960 q8_dots_per_plan=8355840 both_exact=True bitserial_exact=True
+block=31 weights_per_plan=267386880 groups_per_plan=2088960 q8_dots_per_plan=8355840 both_exact=True bitserial_exact=True
+block=63 weights_per_plan=267386880 groups_per_plan=2088960 q8_dots_per_plan=8355840 both_exact=True bitserial_exact=True

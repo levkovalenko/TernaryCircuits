@@ -8,6 +8,10 @@
 
 ## Что удалось установить
 
+**[v58 · Сравнение со штатным Prism ML](experiments/v58/README.md)**. На одном потоке EPYC 9V74 с 1000 входных токенов у штатной сборки получили 0,583 токена/с на prefill и 0,564 на генерации по часам. У v46 с ядром генерации v42 получили 5,285 и 2,074 токена/с. Выигрыш составил 9,06× и 3,67×. Один prefill на сборку, пять повторов по 16 шагов генерации из одного контекста. Совпали все 16 выборов токена, сами логиты отличаются. Формат v57 занял на 400 МБ меньше v46, но устойчивого ускорения относительно v49 при том же объёме весов не показал. [Данные по повторам](experiments/v58/out/phases.csv).
+
+В [v53](experiments/v53/README.md)–[v56](experiments/v56/README.md) на 321 фрагменте по 64 × 32 лучше всего сработал [жадный поиск общих пар](experiments/v54/README.md). Потребовалось 189 394 сложения вместо 421 525 в прямой схеме. Эти графы не входят в замеры скорости v58.
+
 **[v49 · Быстрее при том же объёме весов](experiments/v49/README.md)**. После контекста в 1024 токена сравнили три ядра в одной сборке на одном потоке EPYC 9V74. Четыре повтора по 16 шагов генерации из одинакового состояния, отдельная загрузка на раскладку. Медианы по занятому CPU — 1,48 токена/с у v39 и 2,21 у v49 при 5,60 ГБ весов у обеих. У v42 — 2,60 токена/с при 6,00 ГБ. [Результаты по часам и разброс](experiments/v49/out/replay.txt). В отдельной серии v49 прошла три полных сценария 1024 + 16 с пиком RSS 6,40 ГБ.
 
 [Профиль v48](experiments/v48/README.md) показал, что на матричные вызовы приходится 79,31% времени генерации по часам. [Поиск общих сумм v50](experiments/v50/README.md) дал экономию 30,45% в прямой схеме сложений для 80 пар, но замедлил SIMD-расчёт. [На 63 переходах v51](experiments/v51/README.md) не повторилась целиком ни одна группа Q8. [Границы v52](experiments/v52/README.md) показывают, что запас по объёму от v49 до плотного предела универсального фиксированного кода составляет 2,29% при неизменных масштабах.
@@ -151,6 +155,12 @@
 | [v30 · XOR и AND](experiments/v30/README.md) | Повторили синтез со свободным выбором между XOR и AND. | [7691a36](https://github.com/levkovalenko/TernaryCircuits/commit/7691a362f1164cff808bf6b1475ebdf00e322ce2) |
 | [v31 · Точный минимум LUT3](experiments/v31/README.md) | Доказали минимум для счётчиков полного словаря, проверили машинный код и скорость полной модели. | [ea47a8a](https://github.com/levkovalenko/TernaryCircuits/commit/ea47a8aaae75a372c5febdde6dddf71c3befcbe8) |
 | [v32 · Время жизни узлов](experiments/v32/README.md) | Проверили освобождение ячеек после последнего чтения и обход с пересчётом. | [dc8e672](https://github.com/levkovalenko/TernaryCircuits/commit/dc8e6720de5a88a4a7c84032e673bd6f62dc4a31) |
+| [v58 · Внешний контроль](experiments/v58/README.md) | Штатный Prism ML и три оптимизации, 1000 токенов на входе и пять серий генерации. | [8a3fee0](https://github.com/levkovalenko/TernaryCircuits/commit/8a3fee0b1bf71307143d5ed46a9403ae523c130c) |
+| [v57 · Декодирование](experiments/v57/README.md) | Основание 87 убирает векторный сдвиг при том же объёме представления. | [ecaaba3](https://github.com/levkovalenko/TernaryCircuits/commit/ecaaba33d0b60d09cc8a9d20a78b69c1af91e4fd) |
+| [v56 · Словари](experiments/v56/README.md) | Окно 4 дало минимум среди восьми вариантов на 321 фрагменте. | [859c288](https://github.com/levkovalenko/TernaryCircuits/commit/859c288712e9a13f2998b8151c3367650be47ee6) |
+| [v55 · Диаграммы решений](experiments/v55/README.md) | Компиляция в точные суммы с учётом адресов входов. | [e62950f](https://github.com/levkovalenko/TernaryCircuits/commit/e62950f93576c26a5056969ea9e32d98422f59d5) |
+| [v54 · Гиперграф](experiments/v54/README.md) | Совместный поиск знаковых пар на 64 строках сократил число сложений на 55,07% относительно прямой суммы. | [fb26fdf](https://github.com/levkovalenko/TernaryCircuits/commit/fb26fdfcf774ac2d7abf1498f5d830b0050cb59b) |
+| [v53 · Группы выходов](experiments/v53/README.md) | Сравнение классов столбцов на выборке из всех 401 матрицы. | [f1fdc27](https://github.com/levkovalenko/TernaryCircuits/commit/f1fdc27e10533737f5111ae537d54a2a9861cb6e) |
 | [v52 · Границы](experiments/v52/README.md) | Ёмкость кодов и ограниченная модель общих сумм. | [ee82582](https://github.com/levkovalenko/TernaryCircuits/commit/ee82582c05f280f00c238d1dd854e06c45197c0d) |
 | [v51 · Разности](experiments/v51/README.md) | 64 шага генерации, сравнение эффективных значений Q8 на всех входах. | [c5728de](https://github.com/levkovalenko/TernaryCircuits/commit/c5728de50d9dcd64e81a0ebb85db2f68ee7face2) |
 | [v50 · Общие суммы](experiments/v50/README.md) | 80 пар проекций, подсчёт сложений и проверка SIMD-ядра. | [4f374b2](https://github.com/levkovalenko/TernaryCircuits/commit/4f374b22701362c442b2d87529997ec73c05c77b) |
@@ -176,9 +186,11 @@
 
 ## Как проверять результаты
 
-Для сводок по сохранённым CSV достаточно Python 3.11+ и стандартной библиотеки. Команды выполняются из корня репозитория.
+Для сводок по сохранённым CSV используйте Python 3.11+. Для v53–v56 и v58 нужен также NumPy. Команды выполняются из корня репозитория.
 
 ```bash
+bash experiments/v58/verify.sh
+for v in 53 54 55 56; do bash "experiments/v$v/verify.sh"; done
 bash experiments/v52/verify.sh
 bash experiments/v47/verify.sh
 python3 experiments/v45/report.py

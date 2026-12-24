@@ -1,0 +1,16 @@
+trits 25598361600 FP16 scales 199987200
+block 4 bits 7 bits/trit 1.75 bytes 5999616000
+block 8 bits 13 bits/trit 1.625 bytes 5599641600
+block 16 bits 26 bits/trit 1.625 bytes 5599641600
+block 32 bits 51 bits/trit 1.59375 bytes 5499648000
+block 64 bits 102 bits/trit 1.59375 bytes 5499648000
+block 128 bits 203 bits/trit 1.5859375 bytes 5474649600
+block 2048 bits 3247 bits/trit 1.58544921875 bytes 5473087200
+v42 bytes 5999616000 vs v42 % 0.0 scan proxy ms 230.0
+v49 bytes 5599641600 vs v42 % -6.66667 scan proxy ms 214.6667
+ideal_generic bytes 5471529801.988 vs v42 % -8.802 scan proxy ms 209.7554
+possible byte saving vs v49 % 2.28786
+128-trit fixed whole-byte minimum 28
+scan-only ideal speed ratio from v42 1.096515
+scan-only ideal speed ratio from v49 1.023414
+restricted pair bound checked for all class sizes 0..32

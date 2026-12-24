@@ -1,0 +1,9 @@
+shapes {(248320, 40): 1, (10240, 40): 48, (6144, 40): 48, (5120, 48): 64, (17408, 40): 128, (5120, 136): 64, (12288, 40): 16, (1024, 40): 32} major faults 0
+F4 busy,wall seconds 0.33075 0.40078
+F8 busy,wall seconds 0.28657 0.37529
+S12 busy,wall seconds 0.27628 0.35271
+fused busy,wall seconds 0.28629 0.34564
+stream busy,wall seconds 0.30594 0.38258
+streamF busy,wall seconds 0.27271 0.37019
+transpose busy,wall seconds 0.31916 0.37218
+v42 busy,wall seconds 0.37164 0.46747

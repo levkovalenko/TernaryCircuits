@@ -1,0 +1,5 @@
+peak RSS KiB 6636888
+24 logit vectors equal v45
+prefill busy=164.9400 wall=197.2464 active_tps=6.2083 wall_tps=5.1915 steal=32.3700 faults 0
+decode busy=5.8800 wall=6.4469 active_tps=2.7211 wall_tps=2.4818 steal=0.5700 faults 0
+total busy,wall 170.82 203.6933

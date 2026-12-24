@@ -1,0 +1,64 @@
+472 logit vectors equal v45
+prefill median [min,max] in tokens/s, median seconds, total major faults
+base 3 runs 0 faults
+busy 5.7974 [5.7412,5.8284] 176.6300s
+wall 4.8598 [4.6685,4.9026] 210.7083s
+b32F 3 runs 2 faults
+busy 6.1091 [5.9290,6.2113] 167.6200s
+paired % 6.407 wins 3 / 3
+wall 4.8031 [4.3390,5.2780] 213.1957s
+paired % 2.884 wins 2 / 3
+b32 3 runs 0 faults
+busy 5.7351 [5.6540,5.7987] 178.5500s
+paired % -0.51 wins 0 / 3
+wall 4.7764 [4.4468,4.9251] 214.3875s
+paired % 1.344 wins 2 / 3
+decode median [min,max] in tokens/s, median seconds, total major faults
+base 5 runs 0 faults
+busy 2.6667 [2.5316,2.7444] 6.0000s
+wall 1.9767 [1.7621,2.3514] 8.0941s
+streamF 5 runs 0 faults
+busy 2.6016 [2.4427,2.6359] 6.1500s
+paired % -2.853 wins 0 / 5
+wall 2.1267 [1.6228,2.3270] 7.5234s
+paired % -4.867 wins 1 / 5
+fused 5 runs 0 faults
+busy 2.6667 [2.4096,2.6891] 6.0000s
+paired % -0.648 wins 1 / 5
+wall 2.2205 [1.6708,2.3293] 7.2057s
+paired % -4.416 wins 1 / 5
+S12 5 runs 0 faults
+busy 2.1505 [2.0356,2.1888] 7.4400s
+paired % -19.593 wins 0 / 5
+wall 1.7430 [1.2511,1.8943] 9.1798s
+paired % -19.439 wins 0 / 5
+F8 5 runs 0 faults
+busy 2.5197 [2.4316,2.5848] 6.3500s
+paired % -5.255 wins 0 / 5
+wall 1.9767 [1.7499,2.3004] 8.0943s
+paired % -0.976 wins 1 / 5
+decode steps 2..16
+decode median [min,max] in tokens/s, median seconds, total major faults
+base 5 runs 0 faults
+busy 2.6643 [2.5338,2.7372] 5.6300s
+wall 1.9730 [1.7576,2.3488] 7.6027s
+streamF 5 runs 0 faults
+busy 2.5952 [2.4390,2.6270] 5.7800s
+paired % -3.287 wins 0 / 5
+wall 2.1669 [1.6134,2.3276] 6.9222s
+paired % -5.274 wins 1 / 5
+fused 5 runs 0 faults
+busy 2.6738 [2.4000,2.6882] 5.6100s
+paired % -0.69 wins 1 / 5
+wall 2.2281 [1.6655,2.3306] 6.7321s
+paired % -4.334 wins 1 / 5
+S12 5 runs 0 faults
+busy 2.1490 [2.0464,2.1866] 6.9800s
+paired % -19.236 wins 0 / 5
+wall 1.7407 [1.2806,1.8887] 8.6172s
+paired % -19.589 wins 0 / 5
+F8 5 runs 0 faults
+busy 2.5253 [2.4272,2.5818] 5.9400s
+paired % -4.95 wins 0 / 5
+wall 1.9623 [1.7361,2.2829] 7.6442s
+paired % -1.982 wins 0 / 5

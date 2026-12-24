@@ -23,7 +23,10 @@ def read(name):
 
 
 def phases(mode,series,reps):
-    rows=read(f"{mode}-{series}.csv")
+    yield from measured_phases(read(f"{mode}-{series}.csv"),mode,series,reps)
+
+
+def measured_phases(rows,mode,series,reps):
     assert len({r["core"] for r in rows})==1
     assert [(int(r["run"]),int(r["pos"])) for r in rows]==[
         (i,j) for i in range(-1,reps) for j in range(2 if i<0 else 7)]
@@ -72,8 +75,8 @@ def summarize(rows):
                   int(sum(values("majflt"))))
 
 
-def export(rows):
-    with (OUT/"phases.csv").open("w") as f:
+def export(rows,out=OUT):
+    with (out/"phases.csv").open("w") as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
         w.writeheader()
         for row in rows:

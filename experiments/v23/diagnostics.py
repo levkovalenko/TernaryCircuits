@@ -3,9 +3,9 @@ from report import MODES, records
 from statistics import median
 
 
-def diagnostic(rows):
+def diagnostic(rows,modes=MODES):
     print("mode phase pass fault_counts busy_median_s steal_median_s idle_median_s vcpu_queue_sum_s")
-    for mode in MODES:
+    for mode in modes:
         for stage in ("prefill","decode"):
             for run in (0,1):
                 group=[r for r in rows if (r["mode"],r["stage"],r["run"])==(mode,stage,run)]
@@ -18,7 +18,7 @@ def diagnostic(rows):
     print("Max absolute per-phase clock accounting discrepancy (seconds)",
           f"{max(abs(r['wall']-sum(r[k] for k in ('busy','steal','idle','irq'))) for r in rows):.5f}")
     print("Read probe GB / thread CPU s (min, median, max)")
-    for mode in MODES:
+    for mode in modes:
         samples=[r["probe_GBs"] for r in rows if r["stage"]=="decode" and r["mode"]==mode]
         print(mode,*(f"{fn(samples):.2f}" for fn in (min,median,max)))
 

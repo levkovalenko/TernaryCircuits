@@ -2,9 +2,9 @@
 from report import records, MODES
 
 
-def extremes(rows):
+def extremes(rows,modes=MODES):
     print("mode phase fast->slow wall_tps_pair active_tps_pair delta_wall_s delta_steal_s delta_busy_s residual_s")
-    for mode in MODES:
+    for mode in modes:
         for stage in ("prefill","decode"):
             ordered=sorted((r for r in rows if r["mode"]==mode and r["stage"]==stage),
                            key=lambda r:r["wall"])

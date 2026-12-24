@@ -6,12 +6,14 @@ import re
 from report import HERE,OUT,plan,read
 
 
-def collect():
+def collect(profiles=None,here=HERE,out=OUT):
     records=[]
     reference={}
-    for mode,series,reps in plan():
+    if profiles is None:
+        profiles=plan()
+    for mode,series,reps in profiles:
         label=f"{mode}-{series}"
-        log=(HERE/"cache"/f"{label}.log").read_text()
+        log=(here/"cache"/f"{label}.log").read_text()
         load=re.findall(r"LOAD,([0-9.]+)",log)
         probes=re.findall(r"READ,(-?\d+),(\d+),([0-9.]+),(\d+)",log)
         assert len(load)==1 and len(probes)==reps+1
@@ -27,7 +29,7 @@ def collect():
             assert int(idx)==run and int(size)==384*2**20 and int(checksum)==48*2**20
             digest=hashlib.sha256()
             for pos in range(7):
-                path=HERE/"cache"/f"{label}-{run}-{pos}.bin"
+                path=here/"cache"/f"{label}-{run}-{pos}.bin"
                 data=path.read_bytes()
                 assert len(data)==248320*4
                 family="stock" if mode=="stock" else "vnni"
@@ -37,7 +39,7 @@ def collect():
                     raise RuntimeError(f"Different logits: {path.name}")
                 digest.update(data)
             records.append([mode,series,run,load[0],size,duration,digest.hexdigest()])
-    with (OUT/"checks.csv").open("w") as f:
+    with (out/"checks.csv").open("w") as f:
         writer=csv.writer(f,lineterminator="\n")
         writer.writerow("mode series run load_s read_bytes read_cpu_s logits_sha256".split())
         writer.writerows(records)

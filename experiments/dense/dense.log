@@ -1,0 +1,27 @@
+[{'user_api': 'blas', 'internal_api': 'openblas', 'num_threads': 1, 'prefix': 'libscipy_openblas', 'filepath': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so', 'version': '0.3.30', 'threading_layer': 'pthreads', 'architecture': 'SkylakeX'}]
+1 FP32 2.5959956e-08
+1 FP16 2.4748642e-08
+1 BF16 0.0016105269
+1 INT8 0.0
+1 Q2 0.0
+1 Compact 0.0
+1 FP32 [45.312773 49.852117 65.424051]
+1 FP16 [16.261833 17.907231 21.43616 ]
+1 BF16 [13.750931 15.959889 18.708758]
+1 INT8 [ 7.112023  8.330778 10.368316]
+1 Q2 [2.709718 3.221592 6.297615]
+1 Compact [3.301232 4.031152 6.364136]
+32 FP32 2.6119974e-08
+32 FP16 1.8945144e-07
+32 BF16 0.0016105415
+32 INT8 0.0
+32 Q2 0.0
+32 Compact 0.0
+32 Fast 0.0
+32 FP32 [309.393367 333.158261 362.177584]
+32 FP16 [133.128522 142.728496 154.750829]
+32 BF16 [69.002333 75.680553 83.654175]
+32 INT8 [53.571125 69.916365 93.144297]
+32 Q2 [38.441524 41.576999 45.5482  ]
+32 Compact [29.82506  33.664972 41.103948]
+32 Fast [31.094233 33.879656 39.570106]

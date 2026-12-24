@@ -8,6 +8,10 @@
 
 ## Что удалось установить
 
+**[v46 · Prefill](experiments/v46/README.md) и [v47 · Генерация](experiments/v47/README.md)**. На 1024 токенах b32F из v46 с общей маской для двух токенов выиграл у v42 во всех трёх сравнениях по занятому CPU. Медианы скорости 6,11 против 5,80 токена/с. Медиана парного прироста +6,41%. По часам выигрыш неустойчив, медианы времени 213,20 и 210,71 с соответственно. Простое увеличение блока до 32 без изменения вычислений не помогло.
+
+Для генерации оставляем v42. Ни один из четырёх вариантов v47 не ускорил её устойчиво за пять раундов. [Проверка связки](experiments/v47/out/combined.txt) в новом процессе с b32F на входе и v42 на генерации дала 203,69 с по часам за один проход 1024 + 16, пик RSS 6,80 ГБ. Все 496 проверенных векторов логитов совпали с эталоном v45. [Сравнения по раундам](experiments/v47/out/summary.txt).
+
 **[v45 · Контекст 1024 токена](experiments/v45/README.md)**. На одном потоке EPYC 9V74 быстрее всего оказалась v42. На обработку входа и 16 шагов генерации у неё ушло 243 с по часам, у v39 — 271 с, у v25 — 357 с. Вход подавался восемью порциями по 128 токенов без сброса состояния. Медианы трёх проходов, скорости в токенах/с.
 
 | Ядро | Веса, ГБ | Prefill CPU | Decode CPU | Prefill по часам | Decode по часам |
@@ -142,6 +146,8 @@
 | [v30 · XOR и AND](experiments/v30/README.md) | Повторили синтез со свободным выбором между XOR и AND. | [7691a36](https://github.com/levkovalenko/TernaryCircuits/commit/7691a362f1164cff808bf6b1475ebdf00e322ce2) |
 | [v31 · Точный минимум LUT3](experiments/v31/README.md) | Доказали минимум для счётчиков полного словаря, проверили машинный код и скорость полной модели. | [ea47a8a](https://github.com/levkovalenko/TernaryCircuits/commit/ea47a8aaae75a372c5febdde6dddf71c3befcbe8) |
 | [v32 · Время жизни узлов](experiments/v32/README.md) | Проверили освобождение ячеек после последнего чтения и обход с пересчётом. | [dc8e672](https://github.com/levkovalenko/TernaryCircuits/commit/dc8e6720de5a88a4a7c84032e673bd6f62dc4a31) |
+| [v47 · Однотокенные ядра](experiments/v47/README.md) | Сравнение на общем состоянии, контроль объёма чтения и проверка связки v46 с v42. | [bcddbfb](https://github.com/levkovalenko/TernaryCircuits/commit/bcddbfbc7bf15016acc767176b7ceb8612b55626) |
+| [v46 · Блоки от 8 до 128](experiments/v46/README.md) | Повторное использование масок и загрузка активаций в VPDPBUSD на 1024 токенах. | [c919a46](https://github.com/levkovalenko/TernaryCircuits/commit/c919a46102349c180cec16805943671661999a6b) |
 | [v45 · Контекст 1024](experiments/v45/README.md) | Полная модель, реальный текст, 16 шагов жадной генерации, три прохода на каждую из трёх версий. | [5717d3b](https://github.com/levkovalenko/TernaryCircuits/commit/5717d3b69372d26c992b3605b575f73258eeb58d) |
 | [v44 · Билинейное разложение](experiments/v44/README.md) | Сравнили формулу Штрассена и прямой расчёт на парах токенов. Проверили 64 коэффициента. | [1a2d50e](https://github.com/levkovalenko/TernaryCircuits/commit/1a2d50ea1ef93472a459ba52e0dfcbbb42b54863) |
 | [v43 · Совместное преобразование](experiments/v43/README.md) | Измерили, как часто преобразованные активации помещаются в int8 и сколько стоит проверка диапазона. | [782c11e](https://github.com/levkovalenko/TernaryCircuits/commit/782c11e7f64f0a9023872d8c2b60b6735aa1dd45) |
@@ -163,6 +169,7 @@
 Для сводок по сохранённым CSV достаточно Python 3.11+ и стандартной библиотеки. Команды выполняются из корня репозитория.
 
 ```bash
+bash experiments/v47/verify.sh
 python3 experiments/v45/report.py
 python3 experiments/v44/algebra.py
 python3 experiments/v44/report.py

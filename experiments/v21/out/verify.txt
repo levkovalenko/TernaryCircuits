@@ -1,0 +1,4 @@
+table11_roundtrip=True extrema=-1024,1023
+block=0 dots=8355840 mixed_exact=True
+block=31 dots=8355840 mixed_exact=True
+block=63 dots=8355840 mixed_exact=True

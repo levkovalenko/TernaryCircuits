@@ -1,0 +1,31 @@
+14.2.0
+decode_v39
+      1 kmovq
+      3 movabs
+      1 ret
+      1 vinserti64x4
+     13 vmovdqa64
+      1 vmovdqu
+      6 vmovdqu64
+      8 vmovdqu8
+      2 vpandq
+      2 vpbroadcastq
+     16 vpermb
+      8 vpmaddubsw
+      8 vporq
+      6 vpsllw
+     15 vpsrlw
+      2 vpternlogq
+      1 vzeroupper
+decode_v42
+      7 movabs
+      1 ret
+     17 vmovdqa64
+      7 vmovdqu64
+      1 vpandq
+      7 vpbroadcastq
+      1 vpermi2b
+      7 vpermt2b
+      7 vpsrlw
+      6 vpternlogq
+      1 vzeroupper

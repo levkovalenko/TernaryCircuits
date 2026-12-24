@@ -1,0 +1,8 @@
+rows=1024 tensors=32 split=5+5+5+5+6+6 measured_program_ops=36188160 predicted_program_ops=36188160
+rows=5120 tensors=128 split=6+6+6+7+7 measured_program_ops=1442324480 predicted_program_ops=1298468864
+rows=6144 tensors=48 split=6+6+6+7+7 measured_program_ops=277463040 predicted_program_ops=249062400
+rows=10240 tensors=48 split=8+8+8+8 measured_program_ops=395427840 predicted_program_ops=395427840
+rows=12288 tensors=16 split=8+8+8+8 measured_program_ops=151470080 predicted_program_ops=151470080
+rows=17408 tensors=128 split=8+8+8+8 measured_program_ops=1604976640 predicted_program_ops=1604976640
+rows=248320 tensors=1 split=8+8+8+8 measured_program_ops=151086080 predicted_program_ops=151086080
+implemented=4058936320 predicted=3886680064 available=172256256

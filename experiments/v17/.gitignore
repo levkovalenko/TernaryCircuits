@@ -1,3 +1,5 @@
 cache/
 /bench
 /out/*.tmp
+*.gguf
+*.gguf.part

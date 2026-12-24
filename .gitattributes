@@ -1,0 +1,5 @@
+# Preserve original CSV line endings and every other snapshot byte.
+experiments/** -text
+**/part-* binary
+*.npz binary
+*.zip binary

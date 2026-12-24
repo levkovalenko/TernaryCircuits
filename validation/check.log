@@ -1,0 +1,69 @@
+gate.bin bebb8f2fbc155f5d84afa3d5167b5a575d7fb4853d390556a4eb9f576096fc42
+up.bin 55a259b83bf474c84718865930ab57f43b6c678b808dd12eb42812583bb9f7af
+v1: 58 verified
+v2: 85 verified
+v3: 36 verified
+dense: 6 verified
+v4: 51 verified
+v5: 109 verified
+v6: 394 verified
+Verified 739 files in 7 snapshots
+test_all_trees (test_search.SearchTest.test_all_trees) ... ok
+test_budget (test_search.SearchTest.test_budget) ... ok
+test_exact_example (test_search.SearchTest.test_exact_example) ... ok
+test_exact_records (test_search.SearchTest.test_exact_records) ... ok
+test_exhaustive_two_by_three (test_search.SearchTest.test_exhaustive_two_by_three) ... ok
+test_pack (test_search.SearchTest.test_pack) ... ok
+test_pairs (test_search.SearchTest.test_pairs) ... ok
+test_rank_compression (test_search.SearchTest.test_rank_compression) ... ok
+test_zero_and_opposites (test_search.SearchTest.test_zero_and_opposites) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.668s
+
+OK
+test_all_trees (test_search.SearchTest.test_all_trees) ... ok
+test_budget (test_search.SearchTest.test_budget) ... ok
+test_exact_example (test_search.SearchTest.test_exact_example) ... ok
+test_exact_records (test_search.SearchTest.test_exact_records) ... ok
+test_exhaustive_two_by_three (test_search.SearchTest.test_exhaustive_two_by_three) ... ok
+test_pack (test_search.SearchTest.test_pack) ... ok
+test_pairs (test_search.SearchTest.test_pairs) ... ok
+test_rank_compression (test_search.SearchTest.test_rank_compression) ... ok
+test_zero_and_opposites (test_search.SearchTest.test_zero_and_opposites) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.585s
+
+OK
+All 89,128,960 coefficients and scales verified. SHA256: bebb8f2fbc155f5d84afa3d5167b5a575d7fb4853d390556a4eb9f576096fc42
+test_conflicts (test_graph.TestGraph.test_conflicts) ... ok
+test_separate_scales (test_graph.TestGraph.test_separate_scales) ... ok
+test_splits (test_graph.TestGraph.test_splits) ... ok
+test_zero_and_sign (test_graph.TestGraph.test_zero_and_sign) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.002s
+
+OK
+test_conflicts (test_algebra.TestAlgebra.test_conflicts) ... ok
+test_detection (test_algebra.TestAlgebra.test_detection) ... ok
+test_one_flip (test_algebra.TestAlgebra.test_one_flip) ... ok
+test_real (test_algebra.TestAlgebra.test_real) ... ok
+test_saving (test_algebra.TestAlgebra.test_saving) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.053s
+
+OK
+test_base_three_index (test_v3.FactorTest.test_base_three_index) ... ok
+test_library (test_v3.FactorTest.test_library) ... ok
+test_roundtrip (test_v3.FactorTest.test_roundtrip) ... ok
+test_types (test_v3.FactorTest.test_types) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.949s
+
+OK
+gate.bin bebb8f2fbc155f5d84afa3d5167b5a575d7fb4853d390556a4eb9f576096fc42
+up.bin 55a259b83bf474c84718865930ab57f43b6c678b808dd12eb42812583bb9f7af

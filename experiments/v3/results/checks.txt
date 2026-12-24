@@ -1,0 +1,11 @@
+test_base_three_index (test_v3.FactorTest.test_base_three_index) ... ok
+test_library (test_v3.FactorTest.test_library) ... ok
+test_roundtrip (test_v3.FactorTest.test_roundtrip) ... ok
+test_types (test_v3.FactorTest.test_types) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.804s
+
+OK
+gate.bin bebb8f2fbc155f5d84afa3d5167b5a575d7fb4853d390556a4eb9f576096fc42
+up.bin 55a259b83bf474c84718865930ab57f43b6c678b808dd12eb42812583bb9f7af

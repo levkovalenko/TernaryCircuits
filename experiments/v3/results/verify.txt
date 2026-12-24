@@ -1,0 +1,6 @@
+3 {'nonzeros': 57776257, 'build': 16880, 'additions': 56400497, 'fixed': 58507760}
+4 {'nonzeros': 44098831, 'build': 46080, 'additions': 42752271, 'fixed': 43217920}
+5 {'nonzeros': 36050800, 'build': 116400, 'additions': 34774560, 'fixed': 34932400}
+6 {'nonzeros': 30463139, 'build': 300800, 'additions': 29371299, 'fixed': 29546240}
+8 {'nonzeros': 22280422, 'build': 2094080, 'additions': 22981862, 'fixed': 22983680}
+Both matrices verified bebb8f2fbc155f5d84afa3d5167b5a575d7fb4853d390556a4eb9f576096fc42 55a259b83bf474c84718865930ab57f43b6c678b808dd12eb42812583bb9f7af

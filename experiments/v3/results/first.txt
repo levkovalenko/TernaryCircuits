@@ -1,0 +1,5 @@
+vnni first call (us) 3065.25
+compact1 first call (us) 11244.2
+compact32 first call (us) 43671.5
+vnni8 first call (us) 39021.8
+fast32 first call (us) 313530

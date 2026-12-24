@@ -1,0 +1,7 @@
+batch 1 outputs 34816 rounds 63 reference vnni
+compact1      3.640    4.080    5.379  0.781x    11/63
+vnni          2.671    3.187    4.554  1.000x    0/63
+batch 32 outputs 34816 rounds 63 reference vnni8
+compact32    31.816   36.992   45.989  1.150x    51/63
+fast32       30.444   35.650   45.078  1.194x    56/63
+vnni8        38.111   42.550   52.487  1.000x    0/63

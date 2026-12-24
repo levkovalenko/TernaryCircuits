@@ -1,0 +1,31 @@
+libbonsai_gate_up.so  :
+section                  size       addr
+.note.gnu.build-id         36        624
+.gnu.hash                  52        664
+.dynsym                   768        720
+.dynstr                   772       1488
+.gnu.version               64       2260
+.gnu.version_r            224       2328
+.rela.dyn                 336       2552
+.rela.plt                 432       2888
+.init                      23       4096
+.plt                      304       4128
+.plt.got                    8       4432
+.text                   15240       4448
+.fini                       9      19688
+.rodata              38994112      20480
+.eh_frame_hdr             116   39014592
+.eh_frame                 516   39014712
+.gcc_except_table         116   39015228
+.tbss                     128   39021976
+.init_array                 8   39021976
+.fini_array                 8   39021984
+.dynamic                  496   39021992
+.got                       80   39022488
+.got.plt                  168   39022568
+.data                      24   39022736
+.bss                      104   39022784
+.comment                   31          0
+Total                39014175
+
+

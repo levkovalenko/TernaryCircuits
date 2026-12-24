@@ -1,0 +1,34 @@
+v45 matched 216 vectors, capture steps 64
+base median [min, max]
+decode active_tps 2.4923 [2.3222, 2.6101]
+decode wall_tps 2.0201 [1.8394, 2.2356]
+decode busy 6.4200 [6.1300, 6.8900]
+decode wall 7.9278 [7.1569, 8.6985]
+decode steal 1.5500 [1.0300, 1.9500]
+decode major faults 3
+scenario busy 6.4200
+scenario wall 7.9278
+fused median [min, max]
+decode active_tps 2.4596 [2.3774, 2.5806]
+decode wall_tps 1.9904 [1.8745, 2.3142]
+decode busy 6.5050 [6.2000, 6.7300]
+decode wall 8.0422 [6.9138, 8.5356]
+decode steal 1.4600 [0.7200, 2.0500]
+decode major faults 0
+scenario busy 6.5050
+scenario wall 8.0422
+busy paired speed % -1.402 wins 2 /6
+wall paired speed % 0.74 wins 3 /6
+family, count, base wall ms/step, fused wall ms/step, paired speed % (robust), wins
+median timed matrix share % 79.31
+attn_gate 48 22.314 23.754 -0.26 3
+attn_k 16 1.211 1.329 0.43 3
+attn_output 16 6.988 7.461 -0.9 2
+attn_q 16 14.625 14.713 -0.91 2
+attn_qkv 48 42.365 40.532 -0.05 3
+attn_v 16 1.297 1.328 1.08 5
+ffn_down 64 81.017 81.784 -0.1 3
+ffn_gate 64 88.329 89.001 -0.17 3
+ffn_up 64 89.159 88.657 -0.24 3
+output 1 26.521 26.874 2.74 4
+ssm_out 48 22.689 22.616 -1.17 2

@@ -1,0 +1,32 @@
+mode phase pass fault_counts busy_median_s steal_median_s idle_median_s vcpu_queue_sum_s
+v20 prefill 0 0,0,0 10.150 3.840 0.000 0.11591
+v20 prefill 1 0,0,0 9.880 4.300 0.000 0.03775
+v20 decode 0 1,1,0 12.460 5.000 0.010 0.03913
+v20 decode 1 0,0,0 12.430 5.150 0.000 0.01471
+v20c prefill 0 0,0,2 10.420 3.700 0.000 0.07719
+v20c prefill 1 0,0,0 10.230 3.280 0.000 0.07241
+v20c decode 0 0,0,1 13.010 4.270 0.000 0.03186
+v20c decode 1 0,0,0 12.710 4.900 0.000 0.00929
+v21 prefill 0 0,0,1 12.300 5.490 0.000 0.04605
+v21 prefill 1 0,0,0 11.890 5.360 0.000 0.08537
+v21 decode 0 0,0,0 15.800 6.780 0.000 0.06273
+v21 decode 1 0,0,0 15.550 5.800 0.000 0.15933
+v21c prefill 0 0,0,0 12.260 4.200 0.000 0.07304
+v21c prefill 1 0,0,0 12.050 4.460 0.000 0.02874
+v21c decode 0 0,0,2 15.700 7.840 0.000 0.05606
+v21c decode 1 0,0,0 15.250 5.010 0.000 0.01901
+Global totals (seconds)
+wall 850.16082
+busy 604.91000
+idle 0.06000
+irq 0.00000
+steal 246.00000
+cpu 849.17521
+process 849.17570
+queue 0.92857
+Max absolute per-phase clock accounting discrepancy (seconds) 0.07105
+Read probe GB / thread CPU s (min, median, max)
+v20 11.07 17.13 23.35
+v20c 12.06 19.39 25.23
+v21 13.49 18.93 21.96
+v21c 16.40 17.99 24.57

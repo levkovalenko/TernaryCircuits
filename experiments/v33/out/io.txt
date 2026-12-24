@@ -1,0 +1,11 @@
+257 families, 16936 generated tables per decode
+useful int16 entries 756942483 distinct lines summed 27791976 min 1641 max 1641
+packed weights and scales 5599641600 bytes
+V31 indexed int32 loads 3199795200
+  8 KiB compulsory reloaded bytes: ideal word=1375145254 64-byte line=1639946752
+ 16 KiB compulsory reloaded bytes: ideal word=1236405542 64-byte line=1501207040
+ 32 KiB compulsory reloaded bytes: ideal word=958926118 64-byte line=1223727616
+ 48 KiB compulsory reloaded bytes: ideal word=681446694 64-byte line=946248192
+ 64 KiB compulsory reloaded bytes: ideal word=403967270 64-byte line=668768768
+ 96 KiB compulsory reloaded bytes: ideal word=32015978 64-byte line=113809920
+128 KiB compulsory reloaded bytes: ideal word=0 64-byte line=0

@@ -1,0 +1,6 @@
+ffn exact groups/digits/all 655360 655360 655360 identical/digit/full vectors 4096 4096 4096
+direct per step 7315213347 ideal saved 2227734738 realizable per step 2227734738.0 ideal % 30.4534 realizable % 30.453449
+kv exact groups/digits/all 163840 163840 163840 identical/digit/full vectors 1024 1024 1024
+direct per step 107608843 ideal saved 32712862 realizable per step 32712862.0 ideal % 30.3998 realizable % 30.39979
+all exact groups/digits/all 819200 819200 819200 identical/digit/full vectors 5120 5120 5120
+direct per step 7422822190 ideal saved 2260447600 realizable per step 2260447600.0 ideal % 30.4527 realizable % 30.452671

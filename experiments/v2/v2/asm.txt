@@ -1,0 +1,5 @@
+add_sub=312353, neg=1, scratch_i32=51483
+   text	   data	    bss	    dec	    hex	filename
+3020586	      0	      0	3020586	 2e172a	gate0.o
+   text	   data	    bss	    dec	    hex	filename
+4445628	      0	      0	4445628	 43d5bc	gate32.o

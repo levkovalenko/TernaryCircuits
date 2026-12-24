@@ -1,0 +1,15 @@
+mix37 5997404160 bytes 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7
+prefill active_tps 1.7986 [1.7857, 2.0492]
+prefill wall_tps 1.3306 [1.2929, 1.7264]
+decode active_tps 1.6620 [1.6304, 1.6760]
+decode wall_tps 1.2280 [1.1647, 1.2785]
+vnni 6799564800 bytes 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7
+prefill active_tps 2.4390 [2.4155, 2.6042]
+prefill wall_tps 1.5061 [1.3417, 1.7437]
+decode active_tps 1.2987 [1.2931, 1.3245]
+decode wall_tps 0.6051 [0.5684, 0.6225]
+fast35 5599641600 bytes 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7
+prefill active_tps 1.7065 [1.6077, 1.7123]
+prefill wall_tps 1.3218 [1.3135, 1.3650]
+decode active_tps 1.4458 [1.3761, 1.4670]
+decode wall_tps 1.1049 [1.0945, 1.1775]

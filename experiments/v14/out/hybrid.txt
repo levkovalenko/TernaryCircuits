@@ -1,0 +1,3 @@
+k=6 adds=358 sorted_split_core=46 hybrid_core=26 scratch=1 depth=3 exact
+k=7 adds=1086 sorted_split_core=102 hybrid_core=58 scratch=1 depth=3 exact
+k=8 adds=3272 sorted_split_core=216 hybrid_core=88 scratch=1 depth=3 exact

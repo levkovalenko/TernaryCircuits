@@ -1,0 +1,8 @@
+pair star edges 23 ops 2926017 exact
+pair tree edges 128 ops 2856346 exact
+pair stream rows 34816 basis=128 int8=32 built 52352 reduction 522203 ops 574555 stack 7 exact
+pair hybrid ops 574555 slots 89 exact
+down star edges 18 ops 430319 exact
+down tree edges 128 ops 419193 exact
+down stream rows 5120 basis=128 int8=32 built 16994 reduction 92120 ops 109114 stack 6 exact
+down hybrid ops 109114 slots 59 exact

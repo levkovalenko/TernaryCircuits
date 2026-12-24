@@ -4,11 +4,15 @@
 
 ## Что удалось установить
 
+**Гибрид VNNI и общих входов.** В [v25](experiments/v25/README.md) на пяти токенах prefill получили +16,96% к v17 по занятому CPU, а в [повторной серии v27](experiments/v27/README.md) +2,42% и 5 побед из 8. Это медианы парных изменений. В повторной серии у гибрида 2,994 токена/с против 2,933 у v17. Вклад группировки при обработке пяти токенов вместе составил +0,90% при четырёх победах из восьми. Для генерации в v25 изменение −0,06%. Устойчивое ускорение пока не подтверждено. Формат весов сохранился, 6,80 ГБ на 401 матрицу.
+
+**Булева ветка.** В [v26](experiments/v26/README.md) заменили взвешивание счётчиков единиц на VNNI. На одном потоке EPYC 9V74 парная медиана скорости по занятому CPU снизилась относительно v19 на 13,8% в prefill и на 11,1% в генерации. Во всех 30 проходах v25 и v26 хеши семи полных векторов логитов совпали с контролем v23.
+
 **Повторы для v20 и v21.** В [v24](experiments/v24/README.md) проверили четыре табличных варианта на полной модели. Из 24 проходов лучшие медианы по занятому CPU у большой v20 — 0,503 токена/с на prefill и 0,482 при генерации. По часам обе v20 дали около 0,344 токена/с генерации. Упаковка в 11 бит в большой v21 уменьшила готовые таблицы на 31%, но снизила скорость генерации по занятому CPU на 20,6%. Все 24 прохода воспроизвели логиты VNNI v17 на семи позициях. [Общая таблица для v23 и v24](experiments/v24/out/comparison.txt)
 
 **Повторные измерения на одном потоке.** В [v23](experiments/v23/README.md) VNNI v17 лидирует по медиане шести проходов. Фактически это 1,911 токена/с на prefill и 1,559 на генерации. По занятому времени виртуального процессора получаем 2,440 и 2,045 соответственно. У v19 фактическая генерация составила 1,391 токена/с, у исходной модели 0,495. В разнице между быстрым и медленным проходами генерации VNNI на долю ожидания гипервизора приходится около 58%. [Сводка и диапазоны](experiments/v23/out/summary.txt) · [Счётчики](experiments/v23/out/phases.csv)
 
-Для новых замеров скорости используем [протокол v23](experiments/v23/METHOD.md). Меняем порядок режимов, повторяем загрузки, разделяем prefill и decode, показываем медиану и размах по прошедшему времени и по занятому времени CPU. Прогрев и загрузку весов учитываем отдельно от обработки токенов.
+В [v23](experiments/v23/METHOD.md) и v24 повторяем загрузки, в v25–v27 чередуем совместимые режимы внутри одной загрузки на серию. Раздельно показываем скорость по часам и за занятое время CPU. Прогрев и загрузка весов исключены из времени обработки токенов. В v27 измеряем только prefill.
 
 **Замеры v19–v21 на полной сети.** В [v22](experiments/v22/README.md) самый быстрый новый вариант v19 дал 0,533 и 1,213 токена/с. VNNI v17 на тех же входах показала 0,478 и 1,743, исходная модель — 0,485 и 0,508. После повторной загрузки лидер сменился. В [парном тесте](experiments/v22/out/paired.txt) на половинах матриц VNNI выиграла у v19 в 4 012 из 4 812 пар. Суммарное время проекций у v19 в 1,39 раза больше. Среди табличных схем быстрее остальных в этой серии была v20 с int16, 0,364 токена/с. Все новые варианты воспроизвели логиты VNNI побитово на семи проверенных позициях. [Сырые данные и сводка](experiments/v22/out) · [Методика](experiments/v22/METHOD.md)
 
@@ -82,6 +86,9 @@
 | [v22 · Скорость полной сети](experiments/v22/README.md) | Измерили v19–v21, повторили контрольные режимы v17 и сравнили VNNI с битовыми плоскостями внутри одних проходов. | [4b1ad29](https://github.com/levkovalenko/TernaryCircuits/commit/4b1ad29f7e58ac4b05e98d17feb7bc24c06b1418) · [906f7f7](https://github.com/levkovalenko/TernaryCircuits/commit/906f7f760fff88827d8ca55ad1d8ea343f5c6834) · [c33be53](https://github.com/levkovalenko/TernaryCircuits/commit/c33be531eb2a4a66daea9ef682c03a51aef2a6d6) · [a551f99](https://github.com/levkovalenko/TernaryCircuits/commit/a551f991840d2828658ad38a5c294d4aab2d7e11) |
 | [v23 · Повторные замеры](experiments/v23/README.md) | Три загрузки на вариант, по два прохода. Разделили prefill, генерацию и ожидание vCPU. | [31166bb](https://github.com/levkovalenko/TernaryCircuits/commit/31166bb92e2547f80fec16eff353ecc00417776d) · [268c4df](https://github.com/levkovalenko/TernaryCircuits/commit/268c4dfea6c0b1a157787f572d806dce87666420) · [3274803](https://github.com/levkovalenko/TernaryCircuits/commit/3274803fefc069e24f3412148ecdf7a581c9e585) |
 | [v24 · Табличные варианты](experiments/v24/README.md) | Сравнили v20 и v21 с большими и компактными таблицами по протоколу v23. | [9ce8d71](https://github.com/levkovalenko/TernaryCircuits/commit/9ce8d7145ae1af8326ef67d01288429b0b4079b9) · [b8e7958](https://github.com/levkovalenko/TernaryCircuits/commit/b8e7958777cedfe3d1da98ab827f59080039db16) · [3ffccfb](https://github.com/levkovalenko/TernaryCircuits/commit/3ffccfbb32535c73a1a3bb342bd1cc1ae787b115) |
+| [v25 · Гибрид VNNI](experiments/v25/README.md) | Сравнили общий вход проекций и чтение весов для пяти токенов. Проверили prefill и генерацию. | [7fcfcef](https://github.com/levkovalenko/TernaryCircuits/commit/7fcfcef225c281301217343ab6d131d008f4c232) |
+| [v26 · Булева редукция](experiments/v26/README.md) | Проверили взвешивание результатов popcount через VNNI против сдвигов v19. | [08879c3](https://github.com/levkovalenko/TernaryCircuits/commit/08879c389b9a32fed5c5ca017294cf10166ffc42) |
+| [v27 · Разделение эффектов](experiments/v27/README.md) | Сравнили четыре комбинации двух оптимизаций prefill при новой загрузке модели. | [89807b2](https://github.com/levkovalenko/TernaryCircuits/commit/89807b2e8b1889bff86891b95a8833dbc903e62a) |
 
 Отдельно зафиксированы [библиотека v3](https://github.com/levkovalenko/TernaryCircuits/commit/3313065c3d7204589e2f5d1417c5fe0949eb5c4b), [данные для тестов](https://github.com/levkovalenko/TernaryCircuits/commit/e9815bd75ffb96e5dd1be8bb88ab92f0af5062ee) и [восстановление с проверками](https://github.com/levkovalenko/TernaryCircuits/commit/6d859721f4c5e3e1f245992340ce997fdd554a56). Для запуска берите текущую ветку `master`. Исходные README описывают раскладку файлов внутри архивов.
 
@@ -90,6 +97,9 @@
 Для сводок по сохранённым CSV достаточно Python 3.11+ и стандартной библиотеки. Команды выполняются из корня репозитория.
 
 ```bash
+python3 experiments/v27/report.py
+python3 experiments/v26/report.py
+python3 experiments/v25/report.py
 python3 experiments/v24/analyze.py
 python3 experiments/v23/report.py
 python3 experiments/v23/extremes.py

@@ -1,0 +1,29 @@
+prefill tokens/s, median [min, max], ratio to stock
+stock active_tps 0.7062 [0.7062, 0.7062] 1.0000x
+stock wall_tps 0.5833 [0.5833, 0.5833] 1.0000x
+median seconds busy=1416.110 wall=1714.331 steal=298.840 total major faults 61
+v46 active_tps 6.1387 [6.1387, 6.1387] 8.6931x
+v46 wall_tps 5.2850 [5.2850, 5.2850] 9.0602x
+median seconds busy=162.900 wall=189.215 steal=26.370 total major faults 0
+v49 active_tps 5.9538 [5.9538, 5.9538] 8.4312x
+v49 wall_tps 5.0290 [5.0290, 5.0290] 8.6213x
+median seconds busy=167.960 wall=198.848 steal=30.940 total major faults 0
+v57 active_tps 5.9004 [5.9004, 5.9004] 8.3556x
+v57 wall_tps 4.7699 [4.7699, 4.7699] 8.1772x
+median seconds busy=169.480 wall=209.647 steal=40.170 total major faults 2
+decode tokens/s, median [min, max], ratio to stock
+stock active_tps 0.6454 [0.6185, 0.6462] 1.0000x
+stock wall_tps 0.5644 [0.4751, 0.5781] 1.0000x
+median seconds busy=24.790 wall=28.349 steal=3.600 total major faults 1
+v46 active_tps 2.4316 [2.2760, 2.5848] 3.7675x
+v46 wall_tps 2.0736 [1.9495, 2.1731] 3.6740x
+median seconds busy=6.580 wall=7.716 steal=1.180 total major faults 1
+v49 active_tps 2.0151 [1.8692, 2.0539] 3.1222x
+v49 wall_tps 1.5633 [1.4422, 1.6983] 2.7698x
+median seconds busy=7.940 wall=10.235 steal=2.350 total major faults 2
+v57 active_tps 2.0177 [1.9608, 2.1277] 3.1261x
+v57 wall_tps 1.6318 [1.5360, 1.7439] 2.8911x
+median seconds busy=7.930 wall=9.805 steal=2.160 total major faults 0
+v46 vs stock top1 24 /24, continuation 16 /16 min cosine 0.99695178 max abs 1.993269
+v49 vs stock top1 24 /24, continuation 16 /16 min cosine 0.99695178 max abs 1.993269
+v57 vs stock top1 24 /24, continuation 16 /16 min cosine 0.99695178 max abs 1.993269

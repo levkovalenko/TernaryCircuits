@@ -1,0 +1,9 @@
+{'dots': 25067520, 'fixed16': 24321847, 'tiles': 1566720, 'all16': 966915, 'shared': 1259943, 'unique_support': 25066683, 'unique_negative': 25065646, 'palette_sum': 9228, 'single': 0, 'slices': 2592, 'dir32': 25067512, 'dir16': 50117231, 'dir8': 29419171}
+fixed_16=97.025342% shared=80.419156% mean_palette=3.56019
+dynamic popcounts=225607680 saved=0.000000% correction_bytes=0
+flag16 popcounts=210137040 saved=6.857320% correction_bytes=195840
+shared popcounts=205448592 saved=8.935462% correction_bytes=1175040
+stored popcounts=200540160 saved=11.111111% correction_bytes=18800640
+width=32 repeated=8/25067520 fraction=0.000032%
+width=16 repeated=17809/50135040 fraction=0.035522%
+width=8 repeated=70850909/100270080 fraction=70.660070%

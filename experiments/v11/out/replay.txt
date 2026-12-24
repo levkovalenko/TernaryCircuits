@@ -1,0 +1,1 @@
+block=0 pair=0 rows=34816 basis=128 int8=32 peak=58000 extra=3705 ops=547037 exact=True

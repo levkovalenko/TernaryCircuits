@@ -1,0 +1,32 @@
+Block 0
+±1 35,890,319 -> 35,679,443 saved 210,876 (0.5876%) improved 176
+  rewrites 421598 words 210701 paid residuals 21
+  peak pairs and residuals 26082 -> 31776
+  with inputs and dictionary 78558 -> 84252
+extra from ±2 359 groups improved 74
+±2 35,890,319 -> 35,679,084 saved 211,235 (0.5886%) improved 176
+  rewrites 423017 words 211408 paid residuals 374
+  peak pairs and residuals 26082 -> 31794
+  with inputs and dictionary 78558 -> 84270
+Block 31
+±1 35,906,836 -> 35,694,728 saved 212,108 (0.5907%) improved 176
+  rewrites 424059 words 211933 paid residuals 18
+  peak pairs and residuals 26033 -> 31711
+  with inputs and dictionary 78513 -> 84191
+extra from ±2 388 groups improved 70
+±2 35,906,836 -> 35,694,340 saved 212,496 (0.5918%) improved 176
+  rewrites 425576 words 212685 paid residuals 395
+  peak pairs and residuals 26033 -> 31745
+  with inputs and dictionary 78513 -> 84225
+Block 63
+±1 35,882,090 -> 35,671,456 saved 210,634 (0.5870%) improved 176
+  rewrites 421077 words 210430 paid residuals 13
+  peak pairs and residuals 26064 -> 31700
+  with inputs and dictionary 78542 -> 84177
+extra from ±2 355 groups improved 69
+±2 35,882,090 -> 35,671,101 saved 210,989 (0.5880%) improved 176
+  rewrites 422478 words 211127 paid residuals 362
+  peak pairs and residuals 26064 -> 31769
+  with inputs and dictionary 78542 -> 84246
+±3 isolated-coordinate relaxation (block 0) upper bounds free residual 1320 paid residual 11
+±4 isolated-coordinate relaxation (block 0) upper bounds free residual 144 paid residual 0

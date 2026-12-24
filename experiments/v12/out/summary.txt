@@ -1,0 +1,66 @@
+block=all kind=all n=36 naive=45992267 real=8985254 ratio=5.11864
+columns mean_delta=+70.00 pct=+0.00078 wins=18 ties=0 median_pct=-0.00028 median_abs_pct=0.01595 seed_delta=[85, 471, -346]
+  mean differences naive=+0.00 dictionary=+0.00 pre_savings=+20.67 triples=-213.33 before_residual=+210.33 residual_savings=+140.33 ops=+70.00
+rows mean_delta=+2875.33 pct=+0.03200 wins=29 ties=0 median_pct=+0.02497 median_abs_pct=0.03675 seed_delta=[2667, 2775, 3184]
+  mean differences naive=+0.00 dictionary=+104.00 pre_savings=-1708.67 triples=-1620.00 before_residual=+3441.67 residual_savings=+566.33 ops=+2875.33
+signs mean_delta=+2770.00 pct=+0.03083 wins=27 ties=0 median_pct=+0.02200 median_abs_pct=0.02727 seed_delta=[2880, 2819, 2611]
+  mean differences naive=+0.00 dictionary=+58.00 pre_savings=-1570.00 triples=-1578.67 before_residual=+3206.67 residual_savings=+436.67 ops=+2770.00
+best relabel: ops=8983700 saved=1554 pct=0.01730 improved=25
+block=all kind=pair n=12 naive=35539992 real=6518411 ratio=5.45225
+columns mean_delta=-3.33 pct=-0.00005 wins=6 ties=0 median_pct=-0.00028 median_abs_pct=0.01113 seed_delta=[117, 184, -311]
+rows mean_delta=+2392.00 pct=+0.03670 wins=12 ties=0 median_pct=+0.03329 median_abs_pct=0.03329 seed_delta=[2098, 2398, 2680]
+signs mean_delta=+2362.33 pct=+0.03624 wins=12 ties=0 median_pct=+0.02727 median_abs_pct=0.02727 seed_delta=[2394, 2453, 2240]
+best relabel: ops=6517616 saved=795 pct=0.01220 improved=8
+block=all kind=down n=24 naive=10452275 real=2466843 ratio=4.23711
+columns mean_delta=+73.33 pct=+0.00297 wins=12 ties=0 median_pct=+0.00081 median_abs_pct=0.01784 seed_delta=[-32, 287, -35]
+rows mean_delta=+483.33 pct=+0.01959 wins=17 ties=0 median_pct=+0.01719 median_abs_pct=0.03843 seed_delta=[569, 377, 504]
+signs mean_delta=+407.67 pct=+0.01653 wins=15 ties=0 median_pct=+0.01346 median_abs_pct=0.02611 seed_delta=[486, 366, 371]
+best relabel: ops=2466084 saved=759 pct=0.03077 improved=17
+block=0 kind=all n=12 naive=15326457 real=2995061 ratio=5.11724
+columns mean_delta=+157.00 pct=+0.00524 wins=6 ties=0 median_pct=-0.00121 median_abs_pct=0.01703 seed_delta=[98, 175, 198]
+rows mean_delta=+766.67 pct=+0.02560 wins=9 ties=0 median_pct=+0.02994 median_abs_pct=0.03431 seed_delta=[680, 553, 1067]
+signs mean_delta=+688.67 pct=+0.02299 wins=10 ties=0 median_pct=+0.02405 median_abs_pct=0.02817 seed_delta=[663, 792, 611]
+best relabel: ops=2994703 saved=358 pct=0.01195 improved=7
+block=0 kind=pair n=4 naive=11843395 real=2172943 ratio=5.45039
+columns mean_delta=+90.33 pct=+0.00416 wins=3 ties=0 median_pct=+0.00746 median_abs_pct=0.01451 seed_delta=[82, 11, 178]
+rows mean_delta=+520.00 pct=+0.02393 wins=4 ties=0 median_pct=+0.02184 median_abs_pct=0.02184 seed_delta=[338, 443, 779]
+signs mean_delta=+524.67 pct=+0.02415 wins=4 ties=0 median_pct=+0.02405 median_abs_pct=0.02405 seed_delta=[501, 587, 486]
+best relabel: ops=2172816 saved=127 pct=0.00584 improved=2
+block=0 kind=down n=8 naive=3483062 real=822118 ratio=4.23669
+columns mean_delta=+66.67 pct=+0.00811 wins=3 ties=0 median_pct=-0.00956 median_abs_pct=0.02287 seed_delta=[16, 164, 20]
+rows mean_delta=+246.67 pct=+0.03000 wins=5 ties=0 median_pct=+0.03146 median_abs_pct=0.03583 seed_delta=[342, 110, 288]
+signs mean_delta=+164.00 pct=+0.01995 wins=6 ties=0 median_pct=+0.02611 median_abs_pct=0.03291 seed_delta=[162, 205, 125]
+best relabel: ops=821887 saved=231 pct=0.02810 improved=5
+block=31 kind=all n=12 naive=15339049 real=2995944 ratio=5.11994
+columns mean_delta=+102.67 pct=+0.00343 wins=7 ties=0 median_pct=+0.00821 median_abs_pct=0.01508 seed_delta=[84, 307, -83]
+rows mean_delta=+597.67 pct=+0.01995 wins=11 ties=0 median_pct=+0.02061 median_abs_pct=0.02427 seed_delta=[700, 541, 552]
+signs mean_delta=+550.67 pct=+0.01838 wins=9 ties=0 median_pct=+0.01555 median_abs_pct=0.01593 seed_delta=[554, 656, 442]
+best relabel: ops=2995493 saved=451 pct=0.01505 improved=7
+block=31 kind=pair n=4 naive=11852905 real=2173449 ratio=5.45350
+columns mean_delta=+64.33 pct=+0.00296 wins=2 ties=0 median_pct=+0.00279 median_abs_pct=0.01113 seed_delta=[96, 249, -152]
+rows mean_delta=+430.33 pct=+0.01980 wins=4 ties=0 median_pct=+0.02061 median_abs_pct=0.02061 seed_delta=[504, 352, 435]
+signs mean_delta=+353.67 pct=+0.01627 wins=4 ties=0 median_pct=+0.01555 median_abs_pct=0.01555 seed_delta=[320, 444, 297]
+best relabel: ops=2173211 saved=238 pct=0.01095 improved=2
+block=31 kind=down n=8 naive=3486144 real=822495 ratio=4.23850
+columns mean_delta=+38.33 pct=+0.00466 wins=5 ties=0 median_pct=+0.00892 median_abs_pct=0.01783 seed_delta=[-12, 58, 69]
+rows mean_delta=+167.33 pct=+0.02034 wins=7 ties=0 median_pct=+0.01751 median_abs_pct=0.03389 seed_delta=[196, 189, 117]
+signs mean_delta=+197.00 pct=+0.02395 wins=5 ties=0 median_pct=+0.02935 median_abs_pct=0.03242 seed_delta=[234, 212, 145]
+best relabel: ops=822282 saved=213 pct=0.02590 improved=5
+block=63 kind=all n=12 naive=15326761 real=2994249 ratio=5.11873
+columns mean_delta=-189.67 pct=-0.00633 wins=5 ties=0 median_pct=-0.00359 median_abs_pct=0.01103 seed_delta=[-97, -11, -461]
+rows mean_delta=+1511.00 pct=+0.05046 wins=9 ties=0 median_pct=+0.04054 median_abs_pct=0.04387 seed_delta=[1287, 1681, 1565]
+signs mean_delta=+1530.67 pct=+0.05112 wins=8 ties=0 median_pct=+0.02984 median_abs_pct=0.04410 seed_delta=[1663, 1371, 1558]
+best relabel: ops=2993504 saved=745 pct=0.02488 improved=11
+block=63 kind=pair n=4 naive=11843692 real=2172019 ratio=5.45285
+columns mean_delta=-158.00 pct=-0.00727 wins=1 ties=0 median_pct=-0.00359 median_abs_pct=0.00488 seed_delta=[-61, -76, -337]
+rows mean_delta=+1441.67 pct=+0.06637 wins=4 ties=0 median_pct=+0.06590 median_abs_pct=0.06590 seed_delta=[1256, 1603, 1466]
+signs mean_delta=+1484.00 pct=+0.06832 wins=4 ties=0 median_pct=+0.06470 median_abs_pct=0.06470 seed_delta=[1573, 1422, 1457]
+best relabel: ops=2171589 saved=430 pct=0.01980 improved=4
+block=63 kind=down n=8 naive=3483069 real=822230 ratio=4.23612
+columns mean_delta=-31.67 pct=-0.00385 wins=4 ties=0 median_pct=-0.00162 median_abs_pct=0.01524 seed_delta=[-36, 65, -124]
+rows mean_delta=+69.33 pct=+0.00843 wins=5 ties=0 median_pct=+0.00551 median_abs_pct=0.03957 seed_delta=[31, 78, 99]
+signs mean_delta=+46.67 pct=+0.00568 wins=4 ties=0 median_pct=+0.00049 median_abs_pct=0.01654 seed_delta=[90, -51, 101]
+best relabel: ops=821915 saved=315 pct=0.03831 improved=7
+block=0 v10=35679084 new=35678955 saved=129 improved=2/12 tested, 164 untouched
+block=31 v10=35694340 new=35694102 saved=238 improved=2/12 tested, 164 untouched
+block=63 v10=35671101 new=35670671 saved=430 improved=4/12 tested, 164 untouched

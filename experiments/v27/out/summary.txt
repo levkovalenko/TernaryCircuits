@@ -1,0 +1,23 @@
+32 prefill outputs matched v23 vnni-2-0-0 fcc75378da8a7cc74cdac1abc17e8f5a3fdadfd12ad36d5c99530b576a67c119
+busy median [min, max] tokens/s
+vnni   2.9326 [2.7624, 3.1250]
+share  2.8736 [2.4510, 2.9940]
+solo   2.9674 [2.9240, 3.0864]
+block  2.9941 [2.5773, 3.1250]
+Paired changes, median and wins
+share vs vnni  -2.87% 2/8
+solo  vs vnni  +1.78% 5/8
+block vs vnni  +2.42% 5/8
+block vs share +3.31% 5/8
+block vs solo  +0.90% 4/8
+wall median [min, max] tokens/s
+vnni   2.1686 [2.0299, 2.5196]
+share  2.1846 [1.4816, 2.5395]
+solo   2.2325 [2.0487, 2.6392]
+block  2.4103 [1.8361, 2.6788]
+Paired changes, median and wins
+share vs vnni  -5.93% 3/8
+solo  vs vnni  +3.18% 5/8
+block vs vnni  +4.30% 6/8
+block vs share +14.03% 6/8
+block vs solo  +6.22% 5/8

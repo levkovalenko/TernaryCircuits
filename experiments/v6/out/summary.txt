@@ -1,0 +1,12 @@
+gate+up: 22,849,018 -> 22,006,442; saved 842,576 (3.6876%)
+down: 14,823,063 -> 14,077,538; saved 745,525 (5.0295%)
+v5 -> v6: 37,672,081 -> 36,083,980; saved 1,588,101 (4.2156%)
+rebuilt dictionary + direct pairs: 37,672,081 -> 37,430,399; saved 241,682 (0.6415%)
+triples, no cancellation: 37,430,399 -> 37,049,121; saved 381,278 (1.0186%)
+allow cancellation: 37,049,121 -> 36,083,980; saved 965,141 (2.6050%)
+improved groups vs v5 176
+triples 1346419 with cancellation 1208301 neutralized coordinates 2496203
+greedy pairs -> v6, block 31: 37,437,882 -> 36,098,369; saved 1,339,513 (3.5780%)
+improved groups 176
+greedy pairs -> v6, block 63: 37,425,112 -> 36,075,566; saved 1,349,546 (3.6060%)
+improved groups 176

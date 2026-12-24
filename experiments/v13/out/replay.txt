@@ -1,0 +1,1 @@
+basis count 4063 rows 34816 terms 463148 basis inputs 128, int8 inputs 32, exact 915809b62578b743cfc9e013d446f41784a52dd191e9692fab605ec6fd0881de

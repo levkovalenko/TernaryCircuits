@@ -1,0 +1,25 @@
+MLP positions=17112760320 baseline=10972187509 dictionary=309125120 reduction=1960837120 combine=401080320 circuit=2269962240 symbols=2495610880 packed=3743416320 working=4545576960
+  integer_ratio=4.83364 including_scale_adds=11373267829/2671042560 ratio=4.25799
+linear positions=5536481280 baseline=3549959935 dictionary=211906560 reduction=613416960 combine=129761280 circuit=825323520 symbols=786432000 packed=1211105280 working=1470627840
+  integer_ratio=4.30130 including_scale_adds=3679721215/955084800 ratio=3.85277
+attention positions=1677721600 baseline=1076233168 dictionary=43171840 reduction=199229440 combine=39321600 circuit=242401280 symbols=251658240 packed=367001600 working=445644800
+  integer_ratio=4.43988 including_scale_adds=1115554768/281722880 ratio=3.95976
+head positions=1271398400 baseline=814790189 dictionary=2094080 reduction=119193600 combine=29798400 circuit=121287680 symbols=158924800 packed=278118400 working=337715200
+  integer_ratio=6.71783 including_scale_adds=844588589/151086080 ratio=5.59012
+total positions=25598361600 baseline=16413170801 dictionary=566297600 reduction=2892677120 combine=599961600 circuit=3458974720 symbols=3692625920 packed=5599641600 working=6799564800
+  integer_ratio=4.74510 including_scale_adds=17013132401/4058936320 ratio=4.19152
+MLP including scale adds, block 0: 41735040, ratio range over 64 blocks 4.25628..4.26255
+stock        prompt_s=9.70251 pp_tps=0.5153 decode_ms=2073.189 tg_tps=0.48235 range=0.44668..0.49630 relative_to_stock=1.0000
+pq           prompt_s=6.07312 pp_tps=0.8233 decode_ms=2609.142 tg_tps=0.38327 range=0.35650..0.41259 relative_to_stock=0.7946
+circuit      prompt_s=14.75002 pp_tps=0.3390 decode_ms=3821.327 tg_tps=0.26169 range=0.20081..0.26672 relative_to_stock=0.5425
+vnni         prompt_s=2.10908 pp_tps=2.3707 decode_ms=518.751 tg_tps=1.92771 range=1.77566..2.03713 relative_to_stock=3.9965
+reverse-vnni prompt_s=3.55770 pp_tps=1.4054 decode_ms=1493.631 tg_tps=0.66951 range=0.58275..0.67241 relative_to_stock=1.3880
+reverse-pq   prompt_s=4.22082 pp_tps=1.1846 decode_ms=1327.014 tg_tps=0.75357 range=0.58505..0.75665 relative_to_stock=1.5623
+vnni vs pq = 5.0297
+reverse-vnni vs pq = 0.8884
+Load seconds (includes conversion and circuit verification where applicable): {'stock': '1.197947', 'pq': '27.776528', 'circuit': '47.076095', 'vnni': '24.300663'}
+stock vs pq: top1=7/7 worst_cos=0.9819903 max_abs=2.9404801
+stock vs vnni: top1=7/7 worst_cos=0.9997841 max_abs=0.3478939
+stock vs circuit: top1=7/7 worst_cos=0.9997841 max_abs=0.3478939
+pq vs vnni: top1=7/7 worst_cos=0.9849566 max_abs=2.7794055
+vnni vs circuit: top1=7/7 worst_cos=1.0000000 max_abs=0.0000000

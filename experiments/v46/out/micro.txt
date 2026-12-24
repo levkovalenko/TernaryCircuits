@@ -1,0 +1,14 @@
+shapes {(10240, 40): 48, (6144, 40): 48, (5120, 48): 64, (17408, 40): 126, (5120, 136): 63, (12288, 40): 16, (1024, 40): 32} major faults 0
+(8, 1) busy,wall seconds 21.52 23.15411
+(16, 1) busy,wall seconds 19.47 21.38004
+(16, 4) busy,wall seconds 20.19667 21.67956
+(24, 1) busy,wall seconds 18.29667 19.47585
+(32, 1) busy,wall seconds 17.72 20.63537
+(32, 2) busy,wall seconds 18.05 20.30929
+(32, 4) busy,wall seconds 18.29667 20.20272
+(32, 8) busy,wall seconds 18.77667 20.19534
+(48, 1) busy,wall seconds 20.09 20.78001
+(64, 1) busy,wall seconds 20.34667 23.19974
+(64, 4) busy,wall seconds 18.78667 19.77082
+(64, 8) busy,wall seconds 19.08667 20.7877
+(128, 1) busy,wall seconds 52.01667 55.77252

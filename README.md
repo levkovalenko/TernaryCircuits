@@ -4,6 +4,18 @@
 
 ## Что удалось установить
 
+**Память и скорость полной сети.** В [v37](experiments/v37/README.md) сравнили три формата 401 матрицы на одном потоке EPYC 9V74. В сериях без страничных ошибок с вводом-выводом получили следующие медианы токенов/с за три прохода. Каждая строка относится к отдельной загрузке. Измеряли пять токенов prefill и шесть фиксированных шагов decode.
+
+| Вариант | Веса с масштабами, ГБ | Prefill CPU | Decode CPU | Prefill по часам | Decode по часам |
+|---|---:|---:|---:|---:|---:|
+| v17 VNNI, повтор | 6,800 | 2,618 | 2,120 | 2,046 | 1,661 |
+| v37, FFN в формате v35 | 5,997 | 1,799 | 1,662 | 1,331 | 1,228 |
+| v35, три коротких таблицы | 5,600 | 1,706 | 1,446 | 1,322 | 1,105 |
+
+В первом запуске v17 на шесть шагов приходилось по 656 страничных ошибок с вводом-выводом. Скорость decode составила 1,299 токена/с по занятому CPU и 0,605 по часам. [Сохранены обе серии](experiments/v37/out/diagnostics.txt). CPU учитывает user + nice + system закреплённого vCPU. Задержки доступа к памяти могут оставаться. Расход памяти в таблице не включает контекст и рабочие буферы.
+
+**Коды восьмёрок.** Из [22 разбиений](experiments/v34/README.md) выбрали 3+2+3 для [v35](experiments/v35/README.md). Одно умножение и сдвиги позволяют получить два адреса из байта. Третий занимает пять бит. По [частотам во всех матрицах](experiments/v36/README.md) идеальная длина при независимом кодировании восьмёрок даёт 5,470 ГБ с масштабами до учёта индексов. Из потенциальной экономии в 129 МБ лишь около 1,14 МБ объясняется неравномерностью частот.
+
 **Локальность вычислений.** В [v32](experiments/v32/README.md) удалось уменьшить буфер графа до 162 ячеек без пересчёта узлов. В [v33](experiments/v33/README.md) код восьмёрки разделили на два адреса по четыре трита, сохранив 5,60 ГБ весов. На одном потоке EPYC 9V74 в трёх раундах полная модель ускорилась в 1,99 раза на prefill и в 2,11 раза на генерации по занятому CPU относительно арифметических таблиц восьмёрок. Медиана v33 по занятому CPU составила 1,020 токена/с в каждой фазе. Прямое VNNI v17 по прежним замерам быстрее и использует 6,80 ГБ весов.
 
 **Минимальный граф для словаря восьмёрок.** По [полному проходу v28](experiments/v28/README.md) 69,11% восьмёрок повторяются в своей позиции с точностью до общего знака. Для четырёхбитных счётчиков полного словаря [v31](experiments/v31/README.md) достигла доказанного минимума в 6 639 одновыходных узлов LUT3. На полной Bonsai по занятому CPU схема проиграла арифметическому построению тех же таблиц 7,75% на prefill и 7,95% на генерации по медиане трёх пар. Граница относится только к выбранному кодированию выходных функций.
@@ -98,6 +110,10 @@
 | [v30 · XOR и AND](experiments/v30/README.md) | Повторили синтез со свободным выбором между XOR и AND. | [7691a36](https://github.com/levkovalenko/TernaryCircuits/commit/7691a362f1164cff808bf6b1475ebdf00e322ce2) |
 | [v31 · Точный минимум LUT3](experiments/v31/README.md) | Доказали минимум для счётчиков полного словаря, проверили машинный код и скорость полной модели. | [ea47a8a](https://github.com/levkovalenko/TernaryCircuits/commit/ea47a8aaae75a372c5febdde6dddf71c3befcbe8) |
 | [v32 · Время жизни узлов](experiments/v32/README.md) | Проверили освобождение ячеек после последнего чтения и обход с пересчётом. | [dc8e672](https://github.com/levkovalenko/TernaryCircuits/commit/dc8e6720de5a88a4a7c84032e673bd6f62dc4a31) |
+| [v37 · VNNI и компактные FFN](experiments/v37/README.md) | В 5,997 ГБ объединили 209 матриц VNNI и 192 fast35. Проверили полную сеть и повторили контроль VNNI. | [e1e3aaa](https://github.com/levkovalenko/TernaryCircuits/commit/e1e3aaa59d6cdabf96b2b07e3ff79c39fdbcdf02) |
+| [v36 · Частоты восьмёрок](experiments/v36/README.md) | Пересчитали 3,20 млрд восьмёрок. Оценили длину кодов и охват частых комбинаций. | [aeae43f](https://github.com/levkovalenko/TernaryCircuits/commit/aeae43fbd6155c460f47f4f297f851fa427338b3) |
+| [v35 · Адреса 3+2+3](experiments/v35/README.md) | Заменили большой словарь тремя короткими при 13 битах на восьмёрку. Проверили полную сеть и отдельный FFN. | [655f426](https://github.com/levkovalenko/TernaryCircuits/commit/655f426eb36df8fc7455285084428f7952c09fbe) |
+| [v34 · Разбиения восьмёрки](experiments/v34/README.md) | Перебрали 22 разбиения. Сопоставили 3+3+2 и 4+4 при одинаковом хранении весов. | [16958ad](https://github.com/levkovalenko/TernaryCircuits/commit/16958ade93ffb45abe152326b7538adf1a3cc41a) |
 | [v33 · Словари из четырёх тритов](experiments/v33/README.md) | Сохранили формат весов и заменили gather на векторные перестановки. Проверили полную сеть. | [359ecc2](https://github.com/levkovalenko/TernaryCircuits/commit/359ecc250b9a3fb59d69c3ad8d8aa2f7cc679bab) |
 
 Отдельно зафиксированы [библиотека v3](https://github.com/levkovalenko/TernaryCircuits/commit/3313065c3d7204589e2f5d1417c5fe0949eb5c4b), [данные для тестов](https://github.com/levkovalenko/TernaryCircuits/commit/e9815bd75ffb96e5dd1be8bb88ab92f0af5062ee) и [восстановление с проверками](https://github.com/levkovalenko/TernaryCircuits/commit/6d859721f4c5e3e1f245992340ce997fdd554a56). Для запуска берите текущую ветку `master`. Исходные README описывают раскладку файлов внутри архивов.
@@ -107,6 +123,15 @@
 Для сводок по сохранённым CSV достаточно Python 3.11+ и стандартной библиотеки. Команды выполняются из корня репозитория.
 
 ```bash
+python3 experiments/v37/report.py
+python3 experiments/v37/report.py repeat
+python3 experiments/v37/diagnostics.py
+python3 experiments/v36/report.py
+python3 experiments/v35/report.py fields
+python3 experiments/v35/report.py radix
+python3 experiments/v35/summary.py
+python3 experiments/v35/summary.py long
+python3 experiments/v34/partition.py
 python3 experiments/v33/report.py
 python3 experiments/v33/io.py
 python3 experiments/v32/summary.py

@@ -1,0 +1,15 @@
+prefill median [min, max], paired median change vs first, wins
+vnni    active_tps 2.5317 [2.3697, 2.7778] +0.00% 0/6
+share   active_tps 2.3530 [2.2124, 3.2468] -5.19% 1/6
+block   active_tps 2.9412 [2.8736, 3.0488] +16.96% 6/6
+vnni    wall_tps   2.0199 [1.6315, 2.1145] +0.00% 0/6
+share   wall_tps   1.7244 [1.4346, 2.8378] -14.63% 2/6
+block   wall_tps   2.0761 [2.0188, 2.6951] +6.47% 5/6
+decode median [min, max], paired median change vs first, wins
+vnni    active_tps 2.0520 [1.9355, 2.2556] +0.00% 0/6
+share   active_tps 2.1295 [1.6173, 2.4490] +2.77% 5/6
+block   active_tps 2.1281 [1.6575, 2.2814] -0.06% 3/6
+vnni    wall_tps   1.4875 [1.3101, 1.6950] +0.00% 0/6
+share   wall_tps   1.4846 [1.1707, 1.7909] +1.38% 3/6
+block   wall_tps   1.5750 [1.1502, 1.6787] +2.87% 3/6
+18 passes match v23 VNNI 89b98dcf8eaec7b5db520b7af8892b1c48465289ddf2b82b2286321d4e194ab7

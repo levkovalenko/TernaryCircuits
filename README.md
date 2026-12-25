@@ -8,6 +8,10 @@
 
 ## Что удалось установить
 
+**[v70 · Неполные блоки](experiments/v70/README.md)**. Для 31 токена совместная обработка остатка с дополнением до чётной длины ускорила prefill по занятому CPU на 30,1% относительно v46. Вариант rev4 с дополнением до четырёх дал 33,4%. За шесть раундов каждый вариант выиграл у v46 все шесть пар, друг у друга по три. На 32 токенах устойчивого выигрыша нет. Это проверка конкретных длин, переносить эти проценты на весь запрос из 1000 токенов нельзя.
+
+**[v68](experiments/v68/README.md) и [v69](experiments/v69/README.md) на 1000 токенах**. Совместили кодирование битовых плоскостей, один обход весов на порцию и подбор расписания VNNI. С весами v42 объёмом 6,00 ГБ получили +0,73% к скорости prefill по занятому CPU за два прохода против v46, по одной победе у каждой схемы. С компактными весами v57 объёмом 5,60 ГБ получили +3,61% против v57 за один проход. На последних 104 токенах прирост составил 4,44% и 9,45% соответственно. В каждом сравнении обе конфигурации используют одно и то же ядро генерации.
+
 **[v62 · Проверка общих сумм на всей сети](experiments/v62/README.md)**. На том же входе из 1000 токенов повторно измерили v46 + v42. На одном потоке EPYC 9V74 получили 6,20 токена/с на prefill и 2,74 при генерации по занятому CPU, 5,11 и 2,30 по часам. Новые таблицы дали 2,06 токена/с при генерации по занятому CPU с байтовыми индексами и 1,74 с семибитными. Выигрыш байтового варианта на [отдельных матрицах](experiments/v61/README.md) на полной сети не воспроизвёлся. [Контроль порядка обхода 32 слоёв](experiments/v63/README.md).
 
 [Исполнение гиперграфа v54](experiments/v59/README.md) подтвердило сокращение числа сложений на 55,09% на 321 блоке 64 × 128. При совместном вычислении 32 токенов вариант с порогом 4 затратил в 2,96 раза больше времени CPU, чем v46. [Таблица из 31 пары в регистрах](experiments/v60/README.md) также уступила v42 на одном токене.
@@ -159,6 +163,13 @@
 | [v30 · XOR и AND](experiments/v30/README.md) | Повторили синтез со свободным выбором между XOR и AND. | [7691a36](https://github.com/levkovalenko/TernaryCircuits/commit/7691a362f1164cff808bf6b1475ebdf00e322ce2) |
 | [v31 · Точный минимум LUT3](experiments/v31/README.md) | Доказали минимум для счётчиков полного словаря, проверили машинный код и скорость полной модели. | [ea47a8a](https://github.com/levkovalenko/TernaryCircuits/commit/ea47a8aaae75a372c5febdde6dddf71c3befcbe8) |
 | [v32 · Время жизни узлов](experiments/v32/README.md) | Проверили освобождение ячеек после последнего чтения и обход с пересчётом. | [dc8e672](https://github.com/levkovalenko/TernaryCircuits/commit/dc8e6720de5a88a4a7c84032e673bd6f62dc4a31) |
+| [v70 · Неполные блоки](experiments/v70/README.md) | Проверка длин от 1 до 128 на матрице, шесть раундов на 31 и 32 токенах на полной сети. | [5a858b3](https://github.com/levkovalenko/TernaryCircuits/commit/5a858b344e9d8c8dc0ee3c1078e745415faae63f) |
+| [v69 · Компактный вариант rev4](experiments/v69/README.md) | Упаковка v57 и расписание v67 на 1000 токенах. Те же 5,60 ГБ весов, 208 совпадений логитов. | [bf888cf](https://github.com/levkovalenko/TernaryCircuits/commit/bf888cfe0bf30e8e5743524d7ba0d8cb95ce0d3f) |
+| [v68 · Проверка rev4 на полной сети](experiments/v68/README.md) | Два прохода по 1000 токенов против v46 и шесть повторов генерации из сохранённого состояния. | [9acde0c](https://github.com/levkovalenko/TernaryCircuits/commit/9acde0cf32741906873e79fc0c7fa50ed6790896) |
+| [v67 · Выбор расписания VNNI](experiments/v67/README.md) | Генерация вариантов с разным временем жизни масок, проверка ассемблера и подбор по семи формам матриц. | [5374de4](https://github.com/levkovalenko/TernaryCircuits/commit/5374de435e53db617e6e7a9bcc2478c3c756ded7) |
+| [v66 · Произведения Кронекера](experiments/v66/README.md) | Полный ранг в 12 840 разбиениях, совместное применение одной матрицы ко многим токенам. | [342f81c](https://github.com/levkovalenko/TernaryCircuits/commit/342f81ca73a1bfcd79654ca8c264d32998010182) |
+| [v65 · Базисы и маски](experiments/v65/README.md) | 384 знаковые перестановки и отдельное семейство из 384 способов кодирования для VNNI. | [f32ad9b](https://github.com/levkovalenko/TernaryCircuits/commit/f32ad9b683a74c932cb1ada74c8ebcdba0ef0035) |
+| [v64 · Граница на перенос данных](experiments/v64/README.md) | Двухуровневая память и расчёт логических чтений весов на 401 матрице. | [d7ad3d6](https://github.com/levkovalenko/TernaryCircuits/commit/d7ad3d6c706995a4120906a8ee1361835e47b258) |
 | [v63 · Порядок обращений](experiments/v63/README.md) | Повтор одной матрицы и чередование 32 реальных FFN при одинаковых входах. | [ea9c08e](https://github.com/levkovalenko/TernaryCircuits/commit/ea9c08ef9cf01e67601a9ff6dd188e4e7843d401) |
 | [v62 · Полный прогон](experiments/v62/README.md) | Две раскладки для таблиц четвёрок уступили v46 + v42. Все 264 вектора логитов совпали с контролем v58. | [ab2ab3d](https://github.com/levkovalenko/TernaryCircuits/commit/ab2ab3d9a4ac444d1c5c31093f77ae2bad51388d) |
 | [v61 · Таблицы четвёрок](experiments/v61/README.md) | Выбор двух байтов 64 результатов за две перестановки VBMI. Изолированные тесты восьми форм матриц. | [e6c3b23](https://github.com/levkovalenko/TernaryCircuits/commit/e6c3b23c01ee07291def6c03359f97e29fd350de) |
@@ -195,10 +206,10 @@
 
 ## Как проверять результаты
 
-Для сводок по сохранённым CSV используйте Python 3.11+. Для v53–v56 и v58 нужен также NumPy. Команды выполняются из корня репозитория.
+Для сводок по сохранённым CSV используйте Python 3.11+. Для v53–v56, v58 и v65 нужен также NumPy. Команды выполняются из корня репозитория.
 
 ```bash
-for v in 59 60 61 62 63; do bash "experiments/v$v/verify.sh"; done
+for v in 59 60 61 62 63 64 65 66 67 68 69 70; do bash "experiments/v$v/verify.sh"; done
 bash experiments/v58/verify.sh
 for v in 53 54 55 56; do bash "experiments/v$v/verify.sh"; done
 bash experiments/v52/verify.sh

@@ -1,0 +1,7 @@
+version template zmm_instructions dpbusd stack_candidates
+v66 2,false,true 278 128 19
+v66 4,false,false 780 256 70
+v66 4,false,true 504 256 49
+v66 4,true,true 504 256 49
+v66 8,false,false 2383 512 1083
+v66 8,false,true 1831 512 979

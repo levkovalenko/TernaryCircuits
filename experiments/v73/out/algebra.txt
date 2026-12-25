@@ -1,0 +1,2 @@
+single 6-bit lookup + disjoint raw trits: admissible table sizes [3]
+81 codes, 162 carry cases, all signed bytes, 6561 carry reconstructions

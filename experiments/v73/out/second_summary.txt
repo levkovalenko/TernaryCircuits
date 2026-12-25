@@ -1,0 +1,11 @@
+288 logit vectors equal v58/v46
+active_tps median [range], paired ratio [range], wins vs control
+control 6 2.61012 [2.46533,2.69360] 1.00000 [1.00000,1.00000] 0
+shared 6 2.62963 [2.54777,2.69360] 1.00332 [0.97927,1.07807] 3
+direct 6 2.66033 [2.15054,2.75387] 0.99918 [0.82527,1.09076] 2
+wall_tps median [range], paired ratio [range], wins vs control
+control 6 2.21229 [2.05170,2.46212] 1.00000 [1.00000,1.00000] 0
+shared 6 2.20731 [1.99796,2.39403] 0.99351 [0.93676,1.05574] 3
+direct 6 2.29913 [1.68239,2.52077] 0.99579 [0.79998,1.15972] 3
+major faults 0
+state ad8d104e965a4b1bf8540c024ca112364fb40cfa07a3ac7f80e77ee37d8693a7

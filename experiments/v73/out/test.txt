@@ -1,0 +1,1 @@
+V17 exact: 8 tile counts, 3 scale groups, 1/16/32 tokens, int8 boundaries

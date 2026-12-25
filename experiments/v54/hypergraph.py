@@ -8,7 +8,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'v53'))
 from circuit import Circuit, run
 
 
-def solve(w,limit):
+def synthesize(w,limit):
     circuit = Circuit()
     outputs = []
     for first in range(0,len(w),limit):
@@ -54,6 +54,11 @@ def solve(w,limit):
                         update(r,x,wire,True)
         for row in rows:
             outputs.append(circuit.total(i*s for i,s in row.items()))
+    return circuit, outputs
+
+
+def solve(w,limit):
+    circuit, outputs = synthesize(w,limit)
     return circuit.check(w,outputs)
 
 

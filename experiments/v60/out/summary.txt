@@ -1,0 +1,9 @@
+pressure adds saved_pct slots utilization_pct payload_bytes
+0 1113956 33.934 42645 84.735 1454520
+4 1139928 32.394 41196 89.686 1408152
+32 1159412 31.238 41347 90.831 1412984
+case mode CPU_ms wall_ms paired_CPU_time_ratio paired_wall_time_ratio CPU_wins wall_wins major_faults
+1 v42 2.00000 2.08463 1.00000 1.00000 0 0 0
+1 freq 4.82759 5.46139 2.63793 2.51838 0 0 0
+1 tail4 4.28571 4.68444 2.18571 2.21738 0 0 0
+1 tail32 4.19355 4.38007 2.09677 2.07269 0 0 0

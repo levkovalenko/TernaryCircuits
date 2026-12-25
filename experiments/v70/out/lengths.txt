@@ -1,0 +1,1 @@
+1..128 tokens, 544 x 384, seed 70: pad2 and rev4 match b32F bitwise, guards intact

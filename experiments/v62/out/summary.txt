@@ -1,0 +1,21 @@
+prefill CPU and wall tokens/s, median [min,max], ratio to fresh v46
+v46 active_tps 6.20386 [6.20386,6.20386] 1.00000x
+v46 wall_tps 5.11400 [5.11400,5.11400] 1.00000x
+median seconds busy=161.190 wall=195.542 steal=34.360 total major faults 0
+lut8 active_tps 5.21322 [5.21322,5.21322] 0.84032x
+lut8 wall_tps 4.37293 [4.37293,4.37293] 0.85509x
+median seconds busy=191.820 wall=228.680 steal=36.920 total major faults 0
+lut7 active_tps 5.13637 [5.13637,5.13637] 0.82793x
+lut7 wall_tps 4.20363 [4.20363,4.20363] 0.82198x
+median seconds busy=194.690 wall=237.890 steal=43.270 total major faults 5
+decode CPU and wall tokens/s, median [min,max], ratio to fresh v46
+v46 active_tps 2.73504 [2.66667,2.79720] 1.00000x
+v46 wall_tps 2.29705 [2.05572,2.43735] 1.00000x
+median seconds busy=5.850 wall=6.965 steal=1.210 total major faults 0
+lut8 active_tps 2.05920 [2.01511,2.11921] 0.75290x
+lut8 wall_tps 1.76278 [1.72965,1.88192] 0.76741x
+median seconds busy=7.770 wall=9.077 steal=1.190 total major faults 1
+lut7 active_tps 1.73724 [1.71123,1.75824] 0.63518x
+lut7 wall_tps 1.44019 [1.28460,1.52409] 0.62697x
+median seconds busy=9.210 wall=11.110 steal=1.830 total major faults 2
+264 full logit vectors identical to V58 v46

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef TC_LOOKUP61_HPP
+#define TC_LOOKUP61_HPP
 struct alignas(64) Patterns {
     uint8_t ab[128][2]{},cd[128][2]{};
     uint8_t lo[64]{},hi[64]{};
@@ -81,3 +82,4 @@ template<bool Packed> static __attribute__((noinline)) void group61(const Block6
         for(int j=0;j<4;j++) finish22(y+i*64+j*16,acc[j],blocks[i].scale+j*16);
     }
 }
+#endif

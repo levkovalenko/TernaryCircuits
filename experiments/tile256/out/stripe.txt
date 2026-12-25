@@ -1,0 +1,32 @@
+middle
+Checked 264241152 outputs
+wide32 rev4 median min max wins -2.650 -50.016 +34.955 2
+wide16 rev4 median min max wins +5.941 -16.116 +181.760 5
+wide16 wide32 median min max wins +54.946 -17.311 +108.780 5
+Sensitivity analysis, sums of within-shape medians
+blk.31.attn_k.weight wide16 vs rev4 +5.023
+blk.30.ssm_out.weight wide16 vs rev4 +14.118
+blk.30.ffn_down.weight wide16 vs rev4 -0.728
+blk.30.attn_gate.weight wide16 vs rev4 -15.815
+blk.30.attn_qkv.weight wide16 vs rev4 +5.481
+blk.31.attn_q.weight wide16 vs rev4 -4.615
+blk.30.ffn_gate.weight wide16 vs rev4 +14.172
+wide32 rev4 +5.377
+wide16 rev4 +6.883
+wide16 wide32 +1.429
+confirm
+Checked 264241152 outputs
+wide32 rev4 median min max wins +2.889 -6.278 +24.507 4
+wide16 rev4 median min max wins +3.601 -5.660 +29.784 3
+wide16 wide32 median min max wins +1.089 -2.543 +5.364 4
+Sensitivity analysis, sums of within-shape medians
+blk.15.attn_k.weight wide16 vs rev4 +6.714
+blk.14.ssm_out.weight wide16 vs rev4 -6.633
+blk.14.ffn_down.weight wide16 vs rev4 +2.432
+blk.14.attn_gate.weight wide16 vs rev4 +9.624
+blk.14.attn_qkv.weight wide16 vs rev4 +11.344
+blk.15.attn_q.weight wide16 vs rev4 -5.729
+blk.14.ffn_gate.weight wide16 vs rev4 +0.751
+wide32 rev4 -1.277
+wide16 rev4 +1.728
+wide16 wide32 +3.044

@@ -1,0 +1,5 @@
+possible matrix rows 9 invertible maps 384
+two-bit affine choices 14
+disjoint affine bases (positive slopes) 384
+axes reversed False offset 1 range 0 170
+axes reversed True offset 2 range 85 255

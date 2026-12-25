@@ -1,0 +1,7 @@
+401 matrices allocated 5599641600 payload 5401113474
+load and peak {'load_s': '30.560314', 'peak_kib': '6273376'}
+v80 free 16 fixed 16 of 16 cosine 1.000000 KL 0.000000
+v80 prefill active_tps 6.06757 [6.03610, 6.09905] within-run ratio 1.00000 wins 0
+v80 prefill wall_tps 5.21010 [5.11642, 5.30378] within-run ratio 1.00000 wins 0
+v80 decode active_tps 1.18783 [1.17130, 1.20573] within-run ratio 1.00000 wins 0
+v80 decode wall_tps 1.04607 [0.98498, 1.06524] within-run ratio 1.00000 wins 0

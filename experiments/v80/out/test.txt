@@ -1,0 +1,1 @@
+1..128 tokens, 1024 x 5120, seed 80, 4096 scales: V42 bitwise, guards intact

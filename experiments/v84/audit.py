@@ -15,13 +15,14 @@ cache=driver/'cache'
 out=exp/'v84/out'
 short=['ru','en','code']
 long=['legacy','fresh']
-cases={'stock':short,'mixed':short,'long':long}
+cases={'stock':short,'mixed':short,'long':long,'original':['fresh']}
+external={'stock','original'}
 exact=['v71','v81','v82']
 names=exact+['v83','v84','eighth']
 
 def plan(label,number):
-    if label=='stock':
-        yield 'stock',0,0,[64]
+    if label in external:
+        yield 'stock',0,0,[64] if label=='stock' else [128]*7+[104]
         for r in range(2):
             yield 'stock',r,8,[1]*16
         return
@@ -60,7 +61,7 @@ def audit(label,collect):
         else: assert read(path(key))==[{k:str(v) for k,v in row.items()} for row in values],key
     if not collect:
         saved=read(path('checks'))
-        if label!='stock': quality=read(path('quality'))
+        if label not in external: quality=read(path('quality'))
     old=(exp/'v45/out/prompt.ids').read_text().split()
     legacy=(exp/'v58/out/prompt.ids').read_text().split()
     reference={int(r['pos']):r['sha256'] for r in read(exp/'v58/out/checks.csv')
@@ -72,7 +73,7 @@ def audit(label,collect):
         loc=out/(key+'.ids')
         if collect:
             source=(cache/(label+'-'+key+'.ids')).read_bytes()
-            if label=='mixed': assert source==loc.read_bytes()
+            if label in ('mixed','original'): assert source==loc.read_bytes()
             else: loc.write_bytes(source)
         prompt=loc.read_text().split()
         assert len(prompt)==(1000 if key in long else 64)
@@ -113,7 +114,7 @@ def audit(label,collect):
                 checks.append(dict(case=key,version=mode,run=run,pos=pos,top=pred,sha256=h))
             if run!=9:
                 phases.append(dict(case=key,**phase(mode,run,'decode' if start else 'prefill',part)))
-        if label!='stock':
+        if label not in external:
             for (mode,pos),h in hashes.items():
                 if mode in exact: assert h==hashes['v71',pos]
                 if mode.startswith('v84'): assert h==hashes[mode.replace('v84','v83'),pos]
@@ -133,6 +134,10 @@ def audit(label,collect):
                               free=top.get((mode,pos),''),forced=top[mode+'-fixed',pos],kl=kl))
     assert at==len(raw)
     assert len({r['sha256'] for r in inputs})==len(inputs)
+    if label in ('mixed','original'):
+        existing=read(out/('stock-inputs.csv' if label=='mixed' else 'long-inputs.csv'))
+        for info in inputs:
+            assert info['sha256']==next(e['sha256'] for e in existing if e['case']==info['case'])
     assert_saved('inputs',inputs)
     assert_saved('checks',checks)
     assert_saved('phases',phases)
@@ -143,7 +148,7 @@ def audit(label,collect):
         eos=re.search(r"EOS token\s*= (\d+)",log).group(1)
         if label=='stock': (out/'eos.txt').write_text(eos+'\n')
         else: assert eos==(out/'eos.txt').read_text().strip()
-        if label!='stock':
+        if label not in external:
             assert log.count('TC39 calls=401')==len(raw)
             layout=sorted(x.split('PACK39,')[-1].split(',') for x in log.splitlines() if 'PACK39,' in x)
             expected=sorted([r['name'],'5',str(30*int(r['rows'])*int(r['groups']))]
@@ -157,7 +162,7 @@ def audit(label,collect):
                     _,m,g,n,u,skip=line.split(',')
                     rows.append(dict(case=case,run=run,rows=m,groups=g,n=n,unique=u,saved_lanes=skip))
             write(path('reuse'),rows)
-    if label!='stock':
+    if label not in external:
         for r in read(path('reuse')):
             n,u=int(r['n']),int(r['unique'])
             assert 0<u<n and int(r['saved_lanes'])==4*((n+3)//4-(u+3)//4)

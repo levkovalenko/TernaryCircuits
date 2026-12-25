@@ -9,7 +9,7 @@ b=src.index('    auto forward=',a)
 c=src.index('    if(prompt.size()!=1000',b)
 d=src.index('    llama_free(ctx)',c)
 print(src[:a].replace('argc!=4','argc<4').replace('std::stoi(argv[3])','2')+src[b:c]+r'''
-    const bool stock=!strcmp(mode,"stock");
+    const bool stock=!strcmp(mode,"stock") || !strcmp(mode,"original");
     int epoch=0;
     for(int i=0;i<argc-3;i++){
         std::string key=argv[i+3];

@@ -1,0 +1,18 @@
+quotient 6565 remainder bound 4294333708 limit 4294967296
+quotient 6561 remainder bound 134199218 limit 134217728
+quotient 81 remainder bound 519840 limit 524288
+median wall milliseconds per call
+name control scalar tile scalar_over_tile tile_over_control
+output.weight 18.41049 575.66067 39.06394 14.73637 2.12183
+blk.0.attn_gate.weight 0.30484 13.65040 1.04364 13.07961 3.42355
+blk.0.attn_qkv.weight 0.58575 24.41981 1.82788 13.35963 3.12058
+blk.0.ffn_down.weight 1.57958 40.22727 2.93154 13.72222 1.85590
+blk.0.ffn_gate.weight 1.48999 42.74454 2.87603 14.86235 1.93023
+blk.0.ssm_out.weight 0.29891 14.73822 1.27730 11.53858 4.27324
+blk.3.attn_k.weight 0.05042 2.46331 0.18217 13.52212 3.61311
+blk.3.attn_q.weight 0.70178 28.16272 1.97304 14.27377 2.81146
+bench major faults 0
+401 projections in two passes, median seconds per step and ratio to control
+elements checked 99545088
+control cpu 0.3525 1.0 wall 0.396787 1.0 major faults 0
+tile cpu 0.8075 2.29078 wall 0.936804 2.36097 major faults 0

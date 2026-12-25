@@ -1,0 +1,66 @@
+initial
+8 inputs per matrix
+major faults 0
+busy_s median ms per matrix, paired time / v42, wins, paired time / repeat
+v42 repeat 1.2109 1.0000 0 1.0000
+v42 stream 1.1719 1.0000 0 1.0131
+lut7 repeat 1.2305 0.9848 3 1.0000
+lut7 stream 1.2500 1.0000 3 1.0938
+lut8 repeat 1.2109 1.0172 2 1.0000
+lut8 stream 1.4453 1.1571 1 1.2656
+wall_s median ms per matrix, paired time / v42, wins, paired time / repeat
+v42 repeat 1.5020 1.0000 0 1.0000
+v42 stream 1.3535 1.0000 0 0.8986
+lut7 repeat 1.5250 0.9519 3 1.0000
+lut7 stream 1.5445 1.0973 1 1.1353
+lut8 repeat 1.4521 1.0032 3 1.0000
+lut8 stream 1.7633 1.2454 0 1.2699
+64 inputs per matrix
+major faults 0
+busy_s median ms per matrix, paired time / v42, wins, paired time / repeat
+v42 repeat 0.9766 1.0000 0 1.0000
+v42 stream 1.1304 1.0000 0 1.2132
+lut7 repeat 1.0449 1.0971 1 1.0000
+lut7 stream 1.1963 1.0288 2 1.1356
+lut8 repeat 1.0181 1.0426 2 1.0000
+lut8 stream 1.1328 0.9869 4 1.1053
+wall_s median ms per matrix, paired time / v42, wins, paired time / repeat
+v42 repeat 1.0990 1.0000 0 1.0000
+v42 stream 1.2995 1.0000 0 1.2086
+lut7 repeat 1.1944 1.0870 1 1.0000
+lut7 stream 1.3554 1.0161 3 1.1423
+lut8 repeat 1.1548 1.0462 2 1.0000
+lut8 stream 1.3172 0.9908 4 1.1594
+repeat experiment
+8 inputs per matrix
+major faults 0
+busy_s median ms per matrix, paired time / v42, wins, paired time / repeat
+v42 repeat 1.0352 1.0000 0 1.0000
+v42 stream 1.0938 1.0000 0 1.0801
+lut7 repeat 1.0156 0.9430 4 1.0000
+lut7 stream 1.0938 1.0192 2 1.0940
+lut8 repeat 1.0156 1.0015 3 1.0000
+lut8 stream 1.1133 1.0351 1 1.0577
+wall_s median ms per matrix, paired time / v42, wins, paired time / repeat
+v42 repeat 1.2151 1.0000 0 1.0000
+v42 stream 1.1901 1.0000 0 1.0339
+lut7 repeat 1.1333 0.9257 5 1.0000
+lut7 stream 1.2274 1.0218 3 1.0982
+lut8 repeat 1.1245 0.9563 5 1.0000
+lut8 stream 1.2284 0.9955 3 1.0703
+64 inputs per matrix
+major faults 0
+busy_s median ms per matrix, paired time / v42, wins, paired time / repeat
+v42 repeat 0.9546 1.0000 0 1.0000
+v42 stream 1.0889 1.0000 0 1.1815
+lut7 repeat 0.9497 1.0211 1 1.0000
+lut7 stream 1.0962 0.9843 4 1.1571
+lut8 repeat 1.0400 1.0608 0 1.0000
+lut8 stream 1.0962 0.9804 4 1.0728
+wall_s median ms per matrix, paired time / v42, wins, paired time / repeat
+v42 repeat 1.0982 1.0000 0 1.0000
+v42 stream 1.2038 1.0000 0 1.1319
+lut7 repeat 1.0561 1.0309 2 1.0000
+lut7 stream 1.2610 1.0160 2 1.1666
+lut8 repeat 1.2477 1.0783 2 1.0000
+lut8 stream 1.2036 0.9795 4 1.0139

@@ -1,0 +1,12 @@
+cpu=AMD EPYC 9V74 80-Core Processor
+pinned_logical_cpu=2
+inference_threads=1
+compiler=14.2.0
+python=3.12.16
+numpy=2.3.5
+scipy=1.17.0
+user_hz=100
+TC17=auto40
+TC_KERNEL=adaptive
+prism_commit=d9963a723f05424ff5608f6484d07d3b9f70c1c1
+model_sha256=929560ec9d37cf3cadd4b00cc87b51c570082a628dd830b4692dc0b2ed18dbbe

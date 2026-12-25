@@ -40,6 +40,39 @@ def compare_speed(phases,clock):
             values.extend([fmt(stock),fmt(a),fmt(b),fmt(b/stock,2)+'×' if stock else '—',pct(b/a-1)])
         tr(*values)
 
+def drift(phases):
+    print("""
+## Повторяемость между сериями
+
+Медианы скорости того же лидера V71 + V42 на совпадающих входах V84. Здесь объединены все четыре запуска A и B каждого текста. Сравнение описательное, между сериями изменились порядок и окружение замеров. Число повторов исходного длинного prefill равно одному.""")
+    ref=[r for label in ('mixed','long') for r in read(root.parent/f'v84/out/{label}-phases.csv')
+         if r['version']=='v71']
+    header('Вход','Часы','Prefill V84','Сейчас','Дрейф','Generation V84','Сейчас','Дрейф')
+    for key in old:
+        for clock in ('active','wall'):
+            cols=[key,clock]
+            for label in ('prefill','decode'):
+                def rate(data):
+                    return median(float(r[clock+'_tps']) for r in data if r['case']==key and r['phase']==label)
+                prev,now=rate(ref),rate(phases)
+                cols.extend([fmt(prev),fmt(now),pct(now/prev-1)])
+            tr(*cols)
+    print("""
+## Системные счётчики
+
+Все вызовы A/A без прогрева и двойной работы. В каждой группе указан диапазон суммарной доли steal по отдельным проходам фазы и суммы событий по всем проходам. Busy — разность счётчиков user + nice + system закреплённого процессора. В этот показатель может попадать посторонняя работа на том же процессоре. Доля steal делится на wall. Ожидание в очереди отдельно из занятого времени не вычитается.""")
+    raw=read(out/'runs.csv')
+    header('Длина','Фаза','Проходов','Steal / wall','Малые ошибки страниц','Крупные','Добровольные переключения','Принудительные')
+    for n in ('64','1000'):
+        for label in ('prefill','decode'):
+            block=[r for r in phases if r['length']==n and r['suite']!='positive' and r['phase']==label]
+            ids={r['run'] for r in block}
+            calls=[r for r in raw if r['run'] in ids and (int(r['pos'])>=8)==(label=='decode')]
+            steal=[float(r['steal'])/float(r['wall']) for r in block]
+            tr(n,label,len(block),fmt(100*min(steal),1)+'–'+fmt(100*max(steal),1)+'%',
+               *(sum(int(r[k]) for r in calls) for k in ('minflt','majflt','voluntary','involuntary')))
+
+
 def report(collect):
     phases=read(out/'phases.csv')
     data=list(pairs(phases))
@@ -97,6 +130,7 @@ def report(collect):
     for clock,title in [('active','Занятый CPU'),('wall','Реальное время')]:
         print('\n### '+title)
         compare_speed(phases,clock)
+    drift(phases)
     start=read(out/'startup.csv')[0]
     print(f"""
 Одна загрузка модели заняла {fmt(float(start['load_wall_s']),2)} с по часам. Отдельный прогрев 16 + 1 занял {fmt(float(start['warm_wall_s']),2)} с. В основную серию они не включены. В основном A/A зарегистрировано {sum(int(r['majflt']) for r in phases if r['suite']!='positive')} крупных страничных ошибок, все такие вызовы сохранены.

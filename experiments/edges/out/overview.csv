@@ -1,0 +1,7 @@
+phase,family,pairs,rows,q8_bytes,same_node,same_fp32,same_q8
+decode,attention,256,256,1392640,256,256,256
+decode,ffn,512,512,2785280,512,512,512
+decode,linear,384,384,2088960,384,384,384
+prefill,attention,256,8192,44564480,256,256,256
+prefill,ffn,512,16136,87779840,512,512,512
+prefill,linear,384,12288,66846720,384,384,384

@@ -1,0 +1,136 @@
+START,ru_v42_prefill,0
+c5f6758ef658202f12d55631825e6cb5554bd852ca59c8ded9f43235935ff8c7  cache/test/state
+STEP,ru_v42_free,0
+STEP,ru_v79_free,0
+STEP,ru_v83_free,0
+STEP,ru_v79_fixed,0
+STEP,ru_v83_fixed,0
+STEP,ru_v42_fixed,0
+START,ru_v42_prefill,1
+c5f6758ef658202f12d55631825e6cb5554bd852ca59c8ded9f43235935ff8c7  cache/test/state
+STEP,ru_v42_fixed,1
+STEP,ru_v83_fixed,1
+STEP,ru_v79_fixed,1
+STEP,ru_v83_free,1
+STEP,ru_v79_free,1
+STEP,ru_v42_free,1
+PEAK,ru,6623644
+START,logic_v42_prefill,0
+63fa3b03b38cf0b81f8413652324dc97d290dcf575cacbf237effa599ca13cec  cache/test/state
+STEP,logic_v83_fixed,0
+STEP,logic_v42_fixed,0
+STEP,logic_v79_fixed,0
+STEP,logic_v79_free,0
+STEP,logic_v83_free,0
+STEP,logic_v42_free,0
+START,logic_v42_prefill,1
+63fa3b03b38cf0b81f8413652324dc97d290dcf575cacbf237effa599ca13cec  cache/test/state
+STEP,logic_v42_free,1
+STEP,logic_v83_free,1
+STEP,logic_v79_free,1
+STEP,logic_v79_fixed,1
+STEP,logic_v42_fixed,1
+STEP,logic_v83_fixed,1
+PEAK,logic,6623644
+START,slice_v42_prefill,0
+298840f710ef0a2aa7fb6c3e09f529a8ca65530ee2a476b4fedb30bd51a087c8  cache/test/state
+STEP,slice_v83_free,0
+STEP,slice_v42_free,0
+STEP,slice_v79_free,0
+STEP,slice_v42_fixed,0
+STEP,slice_v79_fixed,0
+STEP,slice_v83_fixed,0
+START,slice_v42_prefill,1
+298840f710ef0a2aa7fb6c3e09f529a8ca65530ee2a476b4fedb30bd51a087c8  cache/test/state
+STEP,slice_v83_fixed,1
+STEP,slice_v79_fixed,1
+STEP,slice_v42_fixed,1
+STEP,slice_v79_free,1
+STEP,slice_v42_free,1
+STEP,slice_v83_free,1
+PEAK,slice,6623644
+START,sum_v42_prefill,0
+835ab5f2b8f6149ef630305aba34c551e1296a2d42e37e3644fb82f7abe2ff79  cache/test/state
+STEP,sum_v79_fixed,0
+STEP,sum_v83_fixed,0
+STEP,sum_v42_fixed,0
+STEP,sum_v42_free,0
+STEP,sum_v79_free,0
+STEP,sum_v83_free,0
+START,sum_v42_prefill,1
+835ab5f2b8f6149ef630305aba34c551e1296a2d42e37e3644fb82f7abe2ff79  cache/test/state
+STEP,sum_v83_free,1
+STEP,sum_v79_free,1
+STEP,sum_v42_free,1
+STEP,sum_v42_fixed,1
+STEP,sum_v83_fixed,1
+STEP,sum_v79_fixed,1
+PEAK,sum,6623644
+START,en_v42_prefill,0
+5058019a8930ab50e14d4bb950b24683fff3df5ec2f52d49deefa089f20f8746  cache/test/state
+STEP,en_v79_free,0
+STEP,en_v83_free,0
+STEP,en_v42_free,0
+STEP,en_v83_fixed,0
+STEP,en_v42_fixed,0
+STEP,en_v79_fixed,0
+START,en_v42_prefill,1
+5058019a8930ab50e14d4bb950b24683fff3df5ec2f52d49deefa089f20f8746  cache/test/state
+STEP,en_v79_fixed,1
+STEP,en_v42_fixed,1
+STEP,en_v83_fixed,1
+STEP,en_v42_free,1
+STEP,en_v83_free,1
+STEP,en_v79_free,1
+PEAK,en,6623644
+START,box_v42_prefill,0
+841e5361395d1d17e9188573c389da9b58ac84fadf5c8bad897d84ec5d1db85c  cache/test/state
+STEP,box_v42_fixed,0
+STEP,box_v79_fixed,0
+STEP,box_v83_fixed,0
+STEP,box_v83_free,0
+STEP,box_v42_free,0
+STEP,box_v79_free,0
+START,box_v42_prefill,1
+841e5361395d1d17e9188573c389da9b58ac84fadf5c8bad897d84ec5d1db85c  cache/test/state
+STEP,box_v79_free,1
+STEP,box_v42_free,1
+STEP,box_v83_free,1
+STEP,box_v83_fixed,1
+STEP,box_v79_fixed,1
+STEP,box_v42_fixed,1
+PEAK,box,6623644
+START,loop_v42_prefill,0
+162b333246e00d71e90a44eb04e8a55c8c40226b1e84d972e4140c1837b3d8c5  cache/test/state
+STEP,loop_v42_free,0
+STEP,loop_v79_free,0
+STEP,loop_v83_free,0
+STEP,loop_v79_fixed,0
+STEP,loop_v83_fixed,0
+STEP,loop_v42_fixed,0
+START,loop_v42_prefill,1
+162b333246e00d71e90a44eb04e8a55c8c40226b1e84d972e4140c1837b3d8c5  cache/test/state
+STEP,loop_v42_fixed,1
+STEP,loop_v83_fixed,1
+STEP,loop_v79_fixed,1
+STEP,loop_v83_free,1
+STEP,loop_v79_free,1
+STEP,loop_v42_free,1
+PEAK,loop,6623644
+START,series_v42_prefill,0
+5b6478d8104738198e083ad0182b0c375463342c04a33859355a6faa7af657de  cache/test/state
+STEP,series_v83_fixed,0
+STEP,series_v42_fixed,0
+STEP,series_v79_fixed,0
+STEP,series_v79_free,0
+STEP,series_v83_free,0
+STEP,series_v42_free,0
+START,series_v42_prefill,1
+5b6478d8104738198e083ad0182b0c375463342c04a33859355a6faa7af657de  cache/test/state
+STEP,series_v42_free,1
+STEP,series_v83_free,1
+STEP,series_v79_free,1
+STEP,series_v79_fixed,1
+STEP,series_v42_fixed,1
+STEP,series_v83_fixed,1
+PEAK,series,6623644

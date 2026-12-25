@@ -1,0 +1,368 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="1146" viewBox="0 0 1032 1146">
+<title>Скорость на фиксированной истории и NLL восьми ответов</title>
+<rect width="100%" height="100%" fill="#f3f6fa"/><g font-family="DejaVu Sans, sans-serif">
+<text x="28.00" y="38.00" fill="#223451" font-size="24" text-anchor="start" font-weight="600">Скорость генерации и вероятность правильного ответа</text>
+<text x="28.00" y="67.00" fill="#223451" font-size="16" text-anchor="start" font-weight="400">Горизонталь — токены/с занятого CPU. Вертикаль — NLL, нат/токен. Правее и ниже лучше.</text>
+<text x="28.00" y="91.00" fill="#223451" font-size="15" text-anchor="start" font-weight="400">Масштаб NLL свой у каждой задачи. Полоса показывает минимум и максимум скорости.</text>
+<g transform="translate(34.00,122.00)" stroke="#64748b" stroke-width="2.2" fill="#64748b">
+<path d="M0 -7L7 0L0 7L-7 0Z"/>
+</g>
+<text x="50.00" y="127.00" fill="#64748b" font-size="15" text-anchor="start" font-weight="600">Prism</text>
+<g transform="translate(166.00,122.00)" stroke="#1d4ed8" stroke-width="2.2" fill="#1d4ed8">
+<circle r="5.6"/>
+</g>
+<text x="182.00" y="127.00" fill="#1d4ed8" font-size="15" text-anchor="start" font-weight="600">V42</text>
+<g transform="translate(298.00,122.00)" stroke="#b45309" stroke-width="2.2" fill="#b45309">
+<path d="M0 -7L7 5L-7 5Z"/>
+</g>
+<text x="314.00" y="127.00" fill="#b45309" font-size="15" text-anchor="start" font-weight="600">V79 eighth</text>
+<g transform="translate(430.00,122.00)" stroke="#00796b" stroke-width="2.2" fill="#00796b">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="446.00" y="127.00" fill="#00796b" font-size="15" text-anchor="start" font-weight="600">V83</text>
+<text x="548.00" y="127.00" fill="#223451" font-size="15" text-anchor="start" font-weight="400">Заливка — верный свободный ответ с EOG.</text>
+<rect x="20" y="146" width="490" height="233" rx="8" fill="white"/>
+<text x="38.00" y="173.00" fill="#223451" font-size="18" text-anchor="start" font-weight="600">ru</text>
+<text x="488.00" y="173.00" fill="#526580" font-size="13" text-anchor="end" font-weight="400">Шагов генерации — 3</text>
+<path d="M104 340h377" stroke="#d7e0eb"/>
+<text x="94.00" y="344.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,00</text>
+<path d="M104 269.0h377" stroke="#d7e0eb"/>
+<text x="94.00" y="273.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,10</text>
+<path d="M104 198.0h377" stroke="#d7e0eb"/>
+<text x="94.00" y="202.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,20</text>
+<path d="M104.00 340v-142" stroke="#e0e6ef"/>
+<text x="104.00" y="362.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<path d="M198.25 340v-142" stroke="#e0e6ef"/>
+<text x="198.25" y="362.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">1</text>
+<path d="M292.50 340v-142" stroke="#e0e6ef"/>
+<text x="292.50" y="362.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">2</text>
+<path d="M386.75 340v-142" stroke="#e0e6ef"/>
+<text x="386.75" y="362.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">3</text>
+<path d="M481.00 340v-142" stroke="#e0e6ef"/>
+<text x="481.00" y="362.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">4</text>
+<g><title>Prism · 0,547 ток/с · NLL 0,00191</title>
+<path d="M155.60 338.65H155.60" stroke="#64748b" stroke-width="2" opacity=".65"/>
+<g transform="translate(155.60,338.65)" stroke="#64748b" stroke-width="2.2" fill="#64748b">
+<path d="M0 -7L7 0L0 7L-7 0Z"/>
+</g>
+</g>
+<g><title>V42 · 2,554 ток/с · NLL 0,00188</title>
+<path d="M341.61 338.67H347.75" stroke="#1d4ed8" stroke-width="2" opacity=".65"/>
+<g transform="translate(344.68,338.67)" stroke="#1d4ed8" stroke-width="2.2" fill="#1d4ed8">
+<circle r="5.6"/>
+</g>
+</g>
+<g><title>V79 eighth · 2,435 ток/с · NLL 0,14459</title>
+<path d="M293.77 237.34H373.29" stroke="#b45309" stroke-width="2" opacity=".65"/>
+<g transform="translate(333.53,237.34)" stroke="#b45309" stroke-width="2.2" fill="#b45309">
+<path d="M0 -7L7 5L-7 5Z"/>
+</g>
+</g>
+<g><title>V83 · 2,587 ток/с · NLL 0,00191</title>
+<path d="M343.62 338.64H352.03" stroke="#00796b" stroke-width="2" opacity=".65"/>
+<g transform="translate(347.82,338.64)" stroke="#00796b" stroke-width="2.2" fill="#00796b">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+</g>
+<rect x="521" y="146" width="490" height="233" rx="8" fill="white"/>
+<text x="539.00" y="173.00" fill="#223451" font-size="18" text-anchor="start" font-weight="600">logic</text>
+<text x="989.00" y="173.00" fill="#526580" font-size="13" text-anchor="end" font-weight="400">Шагов генерации — 6</text>
+<path d="M605 340h377" stroke="#d7e0eb"/>
+<text x="595.00" y="344.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,000</text>
+<path d="M605 269.0h377" stroke="#d7e0eb"/>
+<text x="595.00" y="273.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,043</text>
+<path d="M605 198.0h377" stroke="#d7e0eb"/>
+<text x="595.00" y="202.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,085</text>
+<path d="M605.00 340v-142" stroke="#e0e6ef"/>
+<text x="605.00" y="362.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<path d="M699.25 340v-142" stroke="#e0e6ef"/>
+<text x="699.25" y="362.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">1</text>
+<path d="M793.50 340v-142" stroke="#e0e6ef"/>
+<text x="793.50" y="362.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">2</text>
+<path d="M887.75 340v-142" stroke="#e0e6ef"/>
+<text x="887.75" y="362.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">3</text>
+<path d="M982.00 340v-142" stroke="#e0e6ef"/>
+<text x="982.00" y="362.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">4</text>
+<g><title>Prism · 0,632 ток/с · NLL 0,03202</title>
+<path d="M664.59 286.50H664.59" stroke="#64748b" stroke-width="2" opacity=".65"/>
+<g transform="translate(664.59,286.50)" stroke="#64748b" stroke-width="2.2" fill="#64748b">
+<path d="M0 -7L7 0L0 7L-7 0Z"/>
+</g>
+</g>
+<g><title>V42 · 2,357 ток/с · NLL 0,03121</title>
+<path d="M813.67 287.86H840.62" stroke="#1d4ed8" stroke-width="2" opacity=".65"/>
+<g transform="translate(827.15,287.86)" stroke="#1d4ed8" stroke-width="2.2" fill="#1d4ed8">
+<circle r="5.6"/>
+</g>
+</g>
+<g><title>V79 eighth · 2,195 ток/с · NLL 0,06987</title>
+<path d="M802.04 223.27H821.67" stroke="#b45309" stroke-width="2" opacity=".65"/>
+<g transform="translate(811.85,223.27)" stroke="#b45309" stroke-width="2.2" fill="#b45309">
+<path d="M0 -7L7 5L-7 5Z"/>
+</g>
+</g>
+<g><title>V83 · 2,277 ток/с · NLL 0,04618</title>
+<path d="M798.66 262.86H840.62" stroke="#00796b" stroke-width="2" opacity=".65"/>
+<g transform="translate(819.64,262.86)" stroke="#00796b" stroke-width="2.2" fill="#00796b">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+</g>
+<rect x="20" y="392" width="490" height="233" rx="8" fill="white"/>
+<text x="38.00" y="419.00" fill="#223451" font-size="18" text-anchor="start" font-weight="600">slice</text>
+<text x="488.00" y="419.00" fill="#526580" font-size="13" text-anchor="end" font-weight="400">Шагов генерации — 2</text>
+<path d="M104 586h377" stroke="#d7e0eb"/>
+<text x="94.00" y="590.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,00</text>
+<path d="M104 515.0h377" stroke="#d7e0eb"/>
+<text x="94.00" y="519.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">2,25</text>
+<path d="M104 444.0h377" stroke="#d7e0eb"/>
+<text x="94.00" y="448.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">4,50</text>
+<path d="M104.00 586v-142" stroke="#e0e6ef"/>
+<text x="104.00" y="608.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<path d="M198.25 586v-142" stroke="#e0e6ef"/>
+<text x="198.25" y="608.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">1</text>
+<path d="M292.50 586v-142" stroke="#e0e6ef"/>
+<text x="292.50" y="608.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">2</text>
+<path d="M386.75 586v-142" stroke="#e0e6ef"/>
+<text x="386.75" y="608.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">3</text>
+<path d="M481.00 586v-142" stroke="#e0e6ef"/>
+<text x="481.00" y="608.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">4</text>
+<g><title>Prism · 0,649 ток/с · NLL 3,61382</title>
+<path d="M165.20 471.96H165.20" stroke="#64748b" stroke-width="2" opacity=".65"/>
+<g transform="translate(165.20,471.96)" stroke="#64748b" stroke-width="2.2" fill="white">
+<path d="M0 -7L7 0L0 7L-7 0Z"/>
+</g>
+</g>
+<g><title>V42 · 2,470 ток/с · NLL 3,64196</title>
+<path d="M333.88 471.08H339.62" stroke="#1d4ed8" stroke-width="2" opacity=".65"/>
+<g transform="translate(336.75,471.08)" stroke="#1d4ed8" stroke-width="2.2" fill="white">
+<circle r="5.6"/>
+</g>
+</g>
+<g><title>V79 eighth · 2,617 ток/с · NLL 3,12549</title>
+<path d="M342.61 487.37H358.73" stroke="#b45309" stroke-width="2" opacity=".65"/>
+<g transform="translate(350.67,487.37)" stroke="#b45309" stroke-width="2.2" fill="white">
+<path d="M0 -7L7 5L-7 5Z"/>
+</g>
+</g>
+<g><title>V83 · 2,053 ток/с · NLL 3,39931</title>
+<path d="M252.43 478.73H342.61" stroke="#00796b" stroke-width="2" opacity=".65"/>
+<g transform="translate(297.52,478.73)" stroke="#00796b" stroke-width="2.2" fill="white">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+</g>
+<rect x="521" y="392" width="490" height="233" rx="8" fill="white"/>
+<text x="539.00" y="419.00" fill="#223451" font-size="18" text-anchor="start" font-weight="600">sum</text>
+<text x="989.00" y="419.00" fill="#526580" font-size="13" text-anchor="end" font-weight="400">Шагов генерации — 3</text>
+<path d="M605 586h377" stroke="#d7e0eb"/>
+<text x="595.00" y="590.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,00</text>
+<path d="M605 515.0h377" stroke="#d7e0eb"/>
+<text x="595.00" y="519.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,06</text>
+<path d="M605 444.0h377" stroke="#d7e0eb"/>
+<text x="595.00" y="448.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,11</text>
+<path d="M605.00 586v-142" stroke="#e0e6ef"/>
+<text x="605.00" y="608.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<path d="M699.25 586v-142" stroke="#e0e6ef"/>
+<text x="699.25" y="608.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">1</text>
+<path d="M793.50 586v-142" stroke="#e0e6ef"/>
+<text x="793.50" y="608.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">2</text>
+<path d="M887.75 586v-142" stroke="#e0e6ef"/>
+<text x="887.75" y="608.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">3</text>
+<path d="M982.00 586v-142" stroke="#e0e6ef"/>
+<text x="982.00" y="608.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">4</text>
+<g><title>Prism · 0,641 ток/с · NLL 0,07762</title>
+<path d="M665.42 485.80H665.42" stroke="#64748b" stroke-width="2" opacity=".65"/>
+<g transform="translate(665.42,485.80)" stroke="#64748b" stroke-width="2.2" fill="#64748b">
+<path d="M0 -7L7 0L0 7L-7 0Z"/>
+</g>
+</g>
+<g><title>V42 · 2,382 ток/с · NLL 0,08091</title>
+<path d="M825.90 481.56H833.02" stroke="#1d4ed8" stroke-width="2" opacity=".65"/>
+<g transform="translate(829.46,481.56)" stroke="#1d4ed8" stroke-width="2.2" fill="#1d4ed8">
+<circle r="5.6"/>
+</g>
+</g>
+<g><title>V79 eighth · 2,061 ток/с · NLL 0,09289</title>
+<path d="M757.84 466.09H840.62" stroke="#b45309" stroke-width="2" opacity=".65"/>
+<g transform="translate(799.23,466.09)" stroke="#b45309" stroke-width="2.2" fill="#b45309">
+<path d="M0 -7L7 5L-7 5Z"/>
+</g>
+</g>
+<g><title>V83 · 2,329 ток/с · NLL 0,08039</title>
+<path d="M808.42 482.23H840.62" stroke="#00796b" stroke-width="2" opacity=".65"/>
+<g transform="translate(824.52,482.23)" stroke="#00796b" stroke-width="2.2" fill="#00796b">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+</g>
+<rect x="20" y="638" width="490" height="233" rx="8" fill="white"/>
+<text x="38.00" y="665.00" fill="#223451" font-size="18" text-anchor="start" font-weight="600">en</text>
+<text x="488.00" y="665.00" fill="#526580" font-size="13" text-anchor="end" font-weight="400">Шагов генерации — 2</text>
+<path d="M104 832h377" stroke="#d7e0eb"/>
+<text x="94.00" y="836.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,000</text>
+<path d="M104 761.0h377" stroke="#d7e0eb"/>
+<text x="94.00" y="765.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,010</text>
+<path d="M104 690.0h377" stroke="#d7e0eb"/>
+<text x="94.00" y="694.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,020</text>
+<path d="M104.00 832v-142" stroke="#e0e6ef"/>
+<text x="104.00" y="854.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<path d="M198.25 832v-142" stroke="#e0e6ef"/>
+<text x="198.25" y="854.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">1</text>
+<path d="M292.50 832v-142" stroke="#e0e6ef"/>
+<text x="292.50" y="854.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">2</text>
+<path d="M386.75 832v-142" stroke="#e0e6ef"/>
+<text x="386.75" y="854.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">3</text>
+<path d="M481.00 832v-142" stroke="#e0e6ef"/>
+<text x="481.00" y="854.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">4</text>
+<g><title>Prism · 0,593 ток/с · NLL 0,01298</title>
+<path d="M159.93 739.83H159.93" stroke="#64748b" stroke-width="2" opacity=".65"/>
+<g transform="translate(159.93,739.83)" stroke="#64748b" stroke-width="2.2" fill="#64748b">
+<path d="M0 -7L7 0L0 7L-7 0Z"/>
+</g>
+</g>
+<g><title>V42 · 2,095 ток/с · NLL 0,01264</title>
+<path d="M257.25 742.27H345.67" stroke="#1d4ed8" stroke-width="2" opacity=".65"/>
+<g transform="translate(301.46,742.27)" stroke="#1d4ed8" stroke-width="2.2" fill="#1d4ed8">
+<circle r="5.6"/>
+</g>
+</g>
+<g><title>V79 eighth · 2,575 ток/с · NLL 0,01307</title>
+<path d="M331.11 739.17H362.22" stroke="#b45309" stroke-width="2" opacity=".65"/>
+<g transform="translate(346.66,739.17)" stroke="#b45309" stroke-width="2.2" fill="#b45309">
+<path d="M0 -7L7 5L-7 5Z"/>
+</g>
+</g>
+<g><title>V83 · 2,485 ток/с · NLL 0,01264</title>
+<path d="M336.72 742.28H339.62" stroke="#00796b" stroke-width="2" opacity=".65"/>
+<g transform="translate(338.17,742.28)" stroke="#00796b" stroke-width="2.2" fill="#00796b">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+</g>
+<rect x="521" y="638" width="490" height="233" rx="8" fill="white"/>
+<text x="539.00" y="665.00" fill="#223451" font-size="18" text-anchor="start" font-weight="600">box</text>
+<text x="989.00" y="665.00" fill="#526580" font-size="13" text-anchor="end" font-weight="400">Шагов генерации — 2</text>
+<path d="M605 832h377" stroke="#d7e0eb"/>
+<text x="595.00" y="836.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,00</text>
+<path d="M605 761.0h377" stroke="#d7e0eb"/>
+<text x="595.00" y="765.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,33</text>
+<path d="M605 690.0h377" stroke="#d7e0eb"/>
+<text x="595.00" y="694.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,65</text>
+<path d="M605.00 832v-142" stroke="#e0e6ef"/>
+<text x="605.00" y="854.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<path d="M699.25 832v-142" stroke="#e0e6ef"/>
+<text x="699.25" y="854.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">1</text>
+<path d="M793.50 832v-142" stroke="#e0e6ef"/>
+<text x="793.50" y="854.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">2</text>
+<path d="M887.75 832v-142" stroke="#e0e6ef"/>
+<text x="887.75" y="854.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">3</text>
+<path d="M982.00 832v-142" stroke="#e0e6ef"/>
+<text x="982.00" y="854.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">4</text>
+<g><title>Prism · 0,625 ток/с · NLL 0,52933</title>
+<path d="M663.91 716.36H663.91" stroke="#64748b" stroke-width="2" opacity=".65"/>
+<g transform="translate(663.91,716.36)" stroke="#64748b" stroke-width="2.2" fill="#64748b">
+<path d="M0 -7L7 0L0 7L-7 0Z"/>
+</g>
+</g>
+<g><title>V42 · 2,620 ток/с · NLL 0,50887</title>
+<path d="M840.62 720.83H863.22" stroke="#1d4ed8" stroke-width="2" opacity=".65"/>
+<g transform="translate(851.92,720.83)" stroke="#1d4ed8" stroke-width="2.2" fill="#1d4ed8">
+<circle r="5.6"/>
+</g>
+</g>
+<g><title>V79 eighth · 2,797 ток/с · NLL 0,40449</title>
+<path d="M866.81 743.63H870.49" stroke="#b45309" stroke-width="2" opacity=".65"/>
+<g transform="translate(868.65,743.63)" stroke="#b45309" stroke-width="2.2" fill="#b45309">
+<path d="M0 -7L7 5L-7 5Z"/>
+</g>
+</g>
+<g><title>V83 · 2,039 ток/с · NLL 0,38684</title>
+<path d="M759.51 747.49H834.88" stroke="#00796b" stroke-width="2" opacity=".65"/>
+<g transform="translate(797.19,747.49)" stroke="#00796b" stroke-width="2.2" fill="#00796b">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+</g>
+<rect x="20" y="884" width="490" height="233" rx="8" fill="white"/>
+<text x="38.00" y="911.00" fill="#223451" font-size="18" text-anchor="start" font-weight="600">loop</text>
+<text x="488.00" y="911.00" fill="#526580" font-size="13" text-anchor="end" font-weight="400">Шагов генерации — 2</text>
+<path d="M104 1078h377" stroke="#d7e0eb"/>
+<text x="94.00" y="1082.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,00</text>
+<path d="M104 1007.0h377" stroke="#d7e0eb"/>
+<text x="94.00" y="1011.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">1,50</text>
+<path d="M104 936.0h377" stroke="#d7e0eb"/>
+<text x="94.00" y="940.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">3,00</text>
+<path d="M104.00 1078v-142" stroke="#e0e6ef"/>
+<text x="104.00" y="1100.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<path d="M198.25 1078v-142" stroke="#e0e6ef"/>
+<text x="198.25" y="1100.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">1</text>
+<path d="M292.50 1078v-142" stroke="#e0e6ef"/>
+<text x="292.50" y="1100.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">2</text>
+<path d="M386.75 1078v-142" stroke="#e0e6ef"/>
+<text x="386.75" y="1100.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">3</text>
+<path d="M481.00 1078v-142" stroke="#e0e6ef"/>
+<text x="481.00" y="1100.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">4</text>
+<g><title>Prism · 0,647 ток/с · NLL 2,37710</title>
+<path d="M165.00 965.48H165.00" stroke="#64748b" stroke-width="2" opacity=".65"/>
+<g transform="translate(165.00,965.48)" stroke="#64748b" stroke-width="2.2" fill="white">
+<path d="M0 -7L7 0L0 7L-7 0Z"/>
+</g>
+</g>
+<g><title>V42 · 2,146 ток/с · NLL 2,37293</title>
+<path d="M263.75 965.68H348.81" stroke="#1d4ed8" stroke-width="2" opacity=".65"/>
+<g transform="translate(306.28,965.68)" stroke="#1d4ed8" stroke-width="2.2" fill="white">
+<circle r="5.6"/>
+</g>
+</g>
+<g><title>V79 eighth · 2,334 ток/с · NLL 2,38939</title>
+<path d="M270.81 964.90H377.19" stroke="#b45309" stroke-width="2" opacity=".65"/>
+<g transform="translate(324.00,964.90)" stroke="#b45309" stroke-width="2.2" fill="white">
+<path d="M0 -7L7 5L-7 5Z"/>
+</g>
+</g>
+<g><title>V83 · 2,487 ток/с · NLL 2,31523</title>
+<path d="M331.11 968.41H345.67" stroke="#00796b" stroke-width="2" opacity=".65"/>
+<g transform="translate(338.39,968.41)" stroke="#00796b" stroke-width="2.2" fill="white">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+</g>
+<rect x="521" y="884" width="490" height="233" rx="8" fill="white"/>
+<text x="539.00" y="911.00" fill="#223451" font-size="18" text-anchor="start" font-weight="600">series</text>
+<text x="989.00" y="911.00" fill="#526580" font-size="13" text-anchor="end" font-weight="400">Шагов генерации — 43</text>
+<path d="M605 1078h377" stroke="#d7e0eb"/>
+<text x="595.00" y="1082.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,00000</text>
+<path d="M605 1007.0h377" stroke="#d7e0eb"/>
+<text x="595.00" y="1011.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,00040</text>
+<path d="M605 936.0h377" stroke="#d7e0eb"/>
+<text x="595.00" y="940.00" fill="#536881" font-size="12" text-anchor="end" font-weight="400">0,00080</text>
+<path d="M605.00 1078v-142" stroke="#e0e6ef"/>
+<text x="605.00" y="1100.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<path d="M699.25 1078v-142" stroke="#e0e6ef"/>
+<text x="699.25" y="1100.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">1</text>
+<path d="M793.50 1078v-142" stroke="#e0e6ef"/>
+<text x="793.50" y="1100.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">2</text>
+<path d="M887.75 1078v-142" stroke="#e0e6ef"/>
+<text x="887.75" y="1100.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">3</text>
+<path d="M982.00 1078v-142" stroke="#e0e6ef"/>
+<text x="982.00" y="1100.00" fill="#536881" font-size="12" text-anchor="middle" font-weight="400">4</text>
+<g><title>Prism · 0,616 ток/с · NLL 0,00024</title>
+<path d="M663.06 1034.71H663.06" stroke="#64748b" stroke-width="2" opacity=".65"/>
+<g transform="translate(663.06,1034.71)" stroke="#64748b" stroke-width="2.2" fill="#64748b">
+<path d="M0 -7L7 0L0 7L-7 0Z"/>
+</g>
+</g>
+<g><title>V42 · 2,490 ток/с · NLL 0,00024</title>
+<path d="M827.92 1034.61H851.52" stroke="#1d4ed8" stroke-width="2" opacity=".65"/>
+<g transform="translate(839.72,1034.61)" stroke="#1d4ed8" stroke-width="2.2" fill="#1d4ed8">
+<circle r="5.6"/>
+</g>
+</g>
+<g><title>V79 eighth · 2,531 ток/с · NLL 0,00069</title>
+<path d="M840.08 955.60H847.10" stroke="#b45309" stroke-width="2" opacity=".65"/>
+<g transform="translate(843.59,955.60)" stroke="#b45309" stroke-width="2.2" fill="#b45309">
+<path d="M0 -7L7 5L-7 5Z"/>
+</g>
+</g>
+<g><title>V83 · 2,367 ток/с · NLL 0,00024</title>
+<path d="M817.63 1034.83H838.59" stroke="#00796b" stroke-width="2" opacity=".65"/>
+<g transform="translate(828.11,1034.83)" stroke="#00796b" stroke-width="2.2" fill="#00796b">
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+</g>
+</g></svg>

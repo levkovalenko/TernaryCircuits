@@ -1,0 +1,31 @@
+START,ru_prism_prefill,0
+1ad3a6598a1b074703131df1597125ee36a8d9cc5751069897e75f2c42e225e9  cache/stock/state
+STEP,ru_prism_free,0
+STEP,ru_prism_fixed,0
+PEAK,ru,6233040
+START,logic_prism_prefill,0
+0679cda5d8b7bc653654d19c67cb60a6399f42e149cc20a22d8314f490954806  cache/stock/state
+STEP,logic_prism_fixed,0
+STEP,logic_prism_free,0
+PEAK,logic,6233040
+START,slice_prism_prefill,0
+73a7e7eb3852738c3424d7989c659b4d8bab9cff6a9d10713d4c3bd0f243f050  cache/stock/state
+STEP,slice_prism_free,0
+STEP,slice_prism_fixed,0
+PEAK,slice,6233040
+START,sum_prism_prefill,0
+8cfb54822afada94c381611653a11636dea41f34259317821891120dc42a0522  cache/stock/state
+STEP,sum_prism_fixed,0
+STEP,sum_prism_free,0
+PEAK,sum,6233040
+START,en_prism_prefill,0
+ac5db7ff6eac4d7152effb26c5ddfd496d527a8473fc22ce20f2132d280c46ce  cache/stock/state
+STEP,en_prism_free,0
+STEP,en_prism_fixed,0
+PEAK,en,6233040
+START,box_prism_prefill,0
+69ae8635c9a746a4072a076689833a892594a9929d05e1fc45cc2515c5b33c65  cache/stock/state
+STEP,box_prism_fixed,0
+STEP,box_prism_free,0
+PEAK,box,6233040
+START,loop_prism_prefill,0

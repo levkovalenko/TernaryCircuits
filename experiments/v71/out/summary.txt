@@ -1,0 +1,23 @@
+208 logit vectors equal v58/v46
+v46 prefill median [min,max] tokens/s
+active_tps 6.25665 [6.25665,6.25665]
+wall_tps 5.48447 [5.48447,5.48447]
+seconds busy/wall [(159.83, 182.333)] major faults 0
+v71 prefill median [min,max] tokens/s
+active_tps 6.31552 [6.31552,6.31552]
+wall_tps 5.61300 [5.61300,5.61300]
+seconds busy/wall [(158.34, 178.158)] major faults 0
+v46 decode median [min,max] tokens/s
+active_tps 2.62577 [2.46914,2.75862]
+wall_tps 2.29854 [2.14088,2.51403]
+seconds busy/wall [(6.33, 7.267), (6.48, 7.474), (6.3, 7.415), (5.87, 6.68), (5.8, 6.364), (5.9, 6.667)] major faults 0
+v71 decode median [min,max] tokens/s
+active_tps 2.67784 [2.51177,2.71186]
+wall_tps 2.36363 [2.09472,2.46257]
+seconds busy/wall [(5.96, 6.787), (6.37, 7.638), (5.9, 6.559), (6.2, 7.149), (5.99, 6.751), (5.9, 6.497)] major faults 0
+busy 128 pairs 7 wins 4 total_s 141.32 140.91 throughput_ratio 1.00291
+busy 104 pairs 1 wins 1 total_s 18.51 17.43 throughput_ratio 1.06196
+busy 1000 pairs 1 wins 1 total_s 159.83 158.34 throughput_ratio 1.00941
+wall 128 pairs 7 wins 4 total_s 159.7231 158.1237 throughput_ratio 1.01012
+wall 104 pairs 1 wins 1 total_s 22.6098 20.0342 throughput_ratio 1.12856
+wall 1000 pairs 1 wins 1 total_s 182.333 178.1579 throughput_ratio 1.02343

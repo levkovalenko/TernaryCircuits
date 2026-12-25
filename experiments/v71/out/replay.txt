@@ -1,0 +1,4 @@
+Counterfactual 7 control chunks + 1 adaptive tail. No new inference.
+clock control_s adaptive_s hybrid_s hybrid_over_control
+busy 159.83000 158.34000 158.75000 1.006803
+wall 182.33296 178.15787 179.75733 1.014328

@@ -1,0 +1,11 @@
+answers/1. Before inference, freeze 8 hand-authored held-out prompts, IDs, answers and rules.
+Calibration only from the V83 policy (V48, V45). No tuning on this set.
+Run vanilla Prism, V71 + V42, V71 + V79 eighth, V71 + V83 energy (16/1000).
+Free: greedy through first EOG or 16 emitted tokens including first, 80 for series.
+Success requires EOG and exact decoded UTF-8 excluding EOG, no whitespace normalization.
+Fixed: feed all gold text tokens, score each target including im_end on identical history.
+Primary quality: free success per unique task, mean across tasks of mean delta NLL vs V42.
+Secondary: KL from V42, top-1, first different top-1, exact logits, free first differences.
+Use Wilson 95% for task proportions and paired task bootstrap 95% (seed 42083, 20000).
+Time: one stock pass, two paired internal passes with reversed order, report by task.
+Keep V58 1000+16 as a separate regression using the archived Prism; no quality pooling.

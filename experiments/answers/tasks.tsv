@@ -1,0 +1,8 @@
+ru	Какой месяц идёт за ноябрём? Ответь одним словом в нижнем регистре.	декабрь
+logic	Mira arrived before Lea but after Daniel. List names in arrival order, comma-separated without spaces.	Daniel,Mira,Lea
+slice	What does Python print for print("marmalade"[1::2])? Output only.	amld
+sum	Вычисли 74 + 189 - 36. Только число в ответ.	227
+en	Return just the English plural of the noun "goose" in lowercase. Do not include punctuation.	geese
+box	Было 7×13, продали 9. Осталось? Только число.	82
+loop	Python print(sum(i*i for i in range(6) if i%2)). Output only.	35
+series	List the first sixteen positive even integers, comma-separated without spaces. Please give just the required list.	2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32

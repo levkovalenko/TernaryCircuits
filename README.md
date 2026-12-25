@@ -2,7 +2,23 @@
 
 Можно ли скомпилировать фиксированные веса тернарной нейросети в короткую программу из сложений и вычитаний? На матрицах **Ternary Bonsai 2.5 27B** мы проверяем, какие промежуточные суммы можно вычислить один раз для нескольких выходов, как сохранить точность и когда такая программа выигрывает у компактного ядра на CPU.
 
-## Сравнение на 1000 токенах
+## Проверка на независимых входах
+
+**[V81–V84 · Полный отчёт](experiments/v84/RESULTS.md)** · [Решение и методика](experiments/v84/README.md) · [Правило сравнения](AGENTS.md)
+
+На новой последовательности длиной 1000 токенов **V71 + V42** опережает штатную Prism в 8,69 раза на prefill и в 3,93 раза на generation по занятому CPU. Измерения всей Ternary Bonsai 2.5 27B на одном потоке EPYC 9V74, в токенах/с. Все варианты запускались на одних и тех же входах. Знак ≈ означает приближённую генерацию.
+
+| Вариант | Prefill CPU | Generation CPU | Prefill по часам | Generation по часам |
+|---|---:|---:|---:|---:|
+| Prism ML | 0,725 | 0,639 | 0,616 | 0,536 |
+| V71 + V42 | 6,297 | 2,510 | 5,554 | 2,215 |
+| V82 | 6,322 | 2,522 | 5,565 | 2,214 |
+| V83 ≈ | 6,297 | 2,556 | 5,554 | 2,275 |
+| V84 ≈ | 6,322 | 2,526 | 5,565 | 2,233 |
+
+Сохраняем V71 + V42. На новом длинном тексте V82 ускорила prefill на 0,39% за один проход. На трёх новых коротких текстах медиана снизилась на 2,23%. У V83 и V84 в сумме по четырём независимым входам совпали с точным контролем по 48 из 51 предсказания на фиксированной истории до EOS. Выигрыш приближённой генерации не подтвердился в парных измерениях.
+
+## Предыдущая серия на 1000 токенах V58
 
 **[Отчёт V77–V80](experiments/v80/RESULTS.md)** · [Правило сравнения](AGENTS.md)
 
@@ -192,6 +208,10 @@
 | [v30 · XOR и AND](experiments/v30/README.md) | Повторили синтез со свободным выбором между XOR и AND. | [7691a36](https://github.com/levkovalenko/TernaryCircuits/commit/7691a362f1164cff808bf6b1475ebdf00e322ce2) |
 | [v31 · Точный минимум LUT3](experiments/v31/README.md) | Доказали минимум для счётчиков полного словаря, проверили машинный код и скорость полной модели. | [ea47a8a](https://github.com/levkovalenko/TernaryCircuits/commit/ea47a8aaae75a372c5febdde6dddf71c3befcbe8) |
 | [v32 · Время жизни узлов](experiments/v32/README.md) | Проверили освобождение ячеек после последнего чтения и обход с пересчётом. | [dc8e672](https://github.com/levkovalenko/TernaryCircuits/commit/dc8e6720de5a88a4a7c84032e673bd6f62dc4a31) |
+| [v84 · Проверка переноса](experiments/v84/README.md) | Четыре новых входа и регрессионный контроль. Сравнение со штатным Prism и V71 + V42. | [1ab1bb8](https://github.com/levkovalenko/TernaryCircuits/commit/1ab1bb89c06b111adef7a2838d5268dbc9e6c212) |
+| [v83 · Отбор групп FFN](experiments/v83/README.md) | Ограничение суммарного балла пропускаемых групп по отдельной трассе V48. | [f543a36](https://github.com/levkovalenko/TernaryCircuits/commit/f543a36f65e30b6fcfb08bbbc45298f42e13cc53) |
+| [v82 · Повторное использование строк](experiments/v82/README.md) | Вычисление одинаковых Q8-строк внутри текущей проекции один раз. | [7a16098](https://github.com/levkovalenko/TernaryCircuits/commit/7a16098efd2fd65299c3284962981e6d5a8f00ed) |
+| [v81 · Четвёрки Q8](experiments/v81/README.md) | Совместная раскладка операндов четырёх токенов. | [f02f962](https://github.com/levkovalenko/TernaryCircuits/commit/f02f96232387cbf475d1ddca94748809c49a72fa) |
 | [v80 · Компактный формат на всей сети](experiments/v80/README.md) | Декодирование V74 и совместный prefill V67. Сравнение всей серии с Prism и V71 + V42. | [c587c92](https://github.com/levkovalenko/TernaryCircuits/commit/c587c9286829e2c6f6fe679292464a359e4def27) |
 | [v79 · Пропуск групп](experiments/v79/README.md) | Восемь раундов генерации, свободное продолжение и проверка на фиксированной истории. | [365ed09](https://github.com/levkovalenko/TernaryCircuits/commit/365ed096489d22f13672b9d556a1e440e56ab9ae) |
 | [v78 · Слабые направления](experiments/v78/README.md) | Спектр ограничений W на наблюдаемые подпространства и ошибка удаления восьми направлений. | [135468f](https://github.com/levkovalenko/TernaryCircuits/commit/135468f38ad316b5c4ba6d8f14d4c7f1cba3214f) |
@@ -248,7 +268,7 @@
 Для сводок по сохранённым CSV используйте Python 3.11+. Для v53–v56, v58, v65 и v74–v76 нужен также NumPy. Команды выполняются из корня репозитория.
 
 ```bash
-for v in 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80; do bash "experiments/v$v/verify.sh"; done
+for v in 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 83 84; do bash "experiments/v$v/verify.sh"; done
 bash experiments/v58/verify.sh
 for v in 53 54 55 56; do bash "experiments/v$v/verify.sh"; done
 bash experiments/v52/verify.sh

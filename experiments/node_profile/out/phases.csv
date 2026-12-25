@@ -1,0 +1,13 @@
+build,case,phase,tokens,busy_s,wall_s,steal_s,majflt,busy_tps,wall_tps
+leader,code,prefill,64,9.99,11.181472158,1.19,0,6.406406,5.723754
+leader,code,generation,16,6.08,6.708781352,0.64,0,2.631579,2.384934
+leader,legacy,prefill,1000,167.99,199.727105680,31.80,0,5.952735,5.006832
+leader,legacy,generation,16,6.94,9.556201548,2.62,0,2.305476,1.674305
+leader_trace,code,prefill,64,10.20,12.398645481,2.20,0,6.274510,5.161854
+leader_trace,code,generation,16,7.15,8.937454046,1.79,0,2.237762,1.790219
+leader_trace,legacy,prefill,1000,165.16,193.435591031,28.32,1,6.054735,5.169679
+leader_trace,legacy,generation,16,8.54,10.104000974,1.59,0,1.873536,1.583531
+stock,code,prefill,64,89.21,105.447951228,16.26,1,0.717408,0.606935
+stock,code,generation,16,25.99,34.089624812,8.13,0,0.615621,0.469351
+stock_trace,code,prefill,64,91.58,108.897922505,17.35,0,0.698843,0.587706
+stock_trace,code,generation,16,26.45,31.826132907,5.36,0,0.604915,0.502732

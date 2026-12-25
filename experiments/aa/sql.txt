@@ -1,0 +1,11 @@
+CREATE TABLE weather_log (
+    station_id INTEGER NOT NULL,
+    observed_at TIMESTAMP NOT NULL,
+    temperature_c REAL,
+    humidity_pct REAL,
+    PRIMARY KEY (station_id, observed_at)
+);
+-- For each station, return the earliest observation for every calendar day.
+-- Break ties by the station number and handle missing temperatures explicitly.
+SELECT station_id, observed_at, temperature_c
+FROM weather_log

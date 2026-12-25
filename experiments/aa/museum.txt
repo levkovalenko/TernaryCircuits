@@ -1,0 +1,1 @@
+Several museums in the valley share a single storage room for maps, ceramics and old handwritten documents. The archivists would like to record when an item leaves the building, who requested the loan, the agreed date of return and its condition. Suggest a short list of fields for a printable form that can be used without access to the digital catalogue.

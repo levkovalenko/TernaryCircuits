@@ -1,0 +1,16 @@
+401 matrices allocated 5999616000 payload 5999616000
+load and peak {'load_s': '37.834296', 'peak_kib': '6879900'}
+v71 free 16 fixed 16 of 16 cosine 1.000000 KL 0.000000
+one free 7 fixed 15 of 16 cosine 0.990740 KL 0.013412
+eighth free 1 fixed 13 of 16 cosine 0.929391 KL 0.509448
+history free 7 fixed 13 of 16 cosine 0.928923 KL 0.286002
+v71 prefill active_tps 6.16249 [6.13572, 6.18927] within-run ratio 1.00000 wins 0
+v71 prefill wall_tps 5.22787 [5.16733, 5.28841] within-run ratio 1.00000 wins 0
+v71 decode active_tps 2.64249 [2.58065, 2.70728] within-run ratio 1.00000 wins 0
+one decode active_tps 2.65151 [2.58065, 2.71186] within-run ratio 1.00497 wins 5
+eighth decode active_tps 2.85213 [2.76817, 2.93040] within-run ratio 1.08217 wins 8
+history decode active_tps 2.82195 [2.71186, 2.88288] within-run ratio 1.06264 wins 8
+v71 decode wall_tps 2.20536 [2.01729, 2.34802] within-run ratio 1.00000 wins 0
+one decode wall_tps 2.20481 [1.92036, 2.38561] within-run ratio 1.00467 wins 4
+eighth decode wall_tps 2.29136 [2.13601, 2.57852] within-run ratio 1.06555 wins 6
+history decode wall_tps 2.30273 [2.21046, 2.46722] within-run ratio 1.04750 wins 7

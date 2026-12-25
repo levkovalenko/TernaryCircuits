@@ -66,12 +66,15 @@ print(src[:a].replace('argc!=4','argc<4').replace('std::stoi(argv[3])','2')+src[
             // V71. Isolate the intermediate quartet schedule on short cases.
             const char *names[]={"v71","v81","v82","v83","v84","eighth"};
             const char *kernels[]={"adaptive","quartet","unique"};
-            std::vector<uint8_t> states[3];
+            std::string states[3];
             llama_token first[3]={};
             auto reset=[&](int k){
                 auto &state=states[k];
                 llama_memory_clear(llama_get_memory(ctx),true);
-                if(llama_state_set_data(ctx,state.data(),state.size())!=state.size()) abort();
+                std::vector<llama_token> restored(ids.size());
+                size_t used=0;
+                if(!llama_state_load_file(ctx,state.c_str(),restored.data(),restored.size(),&used)
+                   || used!=ids.size() || restored!=ids) abort();
             };
             const int count=large?2:3;
             for(int r=0;r<(large?1:2);r++) for(int j=0;j<count;j++){
@@ -83,10 +86,8 @@ print(src[:a].replace('argc!=4','argc<4').replace('std::stoi(argv[3])','2')+src[
                 if(!r){
                     first[k]=top;
                     auto &state=states[k];
-                    state.resize(llama_state_get_size(ctx));
-                    auto n=llama_state_get_data(ctx,state.data(),state.size());
-                    if(!n || n>state.size()) return 8;
-                    state.resize(n);
+                    state=tag+"-"+mode+".state";
+                    if(!llama_state_save_file(ctx,state.c_str(),ids.data(),ids.size())) return 8;
                 }else if(top!=first[k]) return 9;
             }
             if(first[0]!=first[2] || (!large && first[0]!=first[1])) return 10;
@@ -112,6 +113,7 @@ print(src[:a].replace('argc!=4','argc<4').replace('std::stoi(argv[3])','2')+src[
                 reset(k==4?2:0);
                 for(int pos=0;pos<16;pos++) forward(9,8+pos,&fixed[pos],1);
             }
+            for(auto &path:states) if(!path.empty() && std::remove(path.c_str())) return 12;
         }
     }
 '''+src[d:])

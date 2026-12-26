@@ -1,0 +1,7 @@
+0 test short 16 0 cold 4
+1 test short 16 1 warm 4
+2 test long 32 1 warm 40
+3 test odd 23 1 warm 11
+4 test long 32 2 warm 40
+5 test short 16 2 warm 4
+6 cal legacy 1000 1 warm 16

@@ -1,0 +1,1 @@
+verified 16 blocks x 2 shapes x 19 inputs, peak RSS 2492 KiB, major faults 3

@@ -1,0 +1,4 @@
+C A AB B
+A B C AB
+B AB A C
+AB C B A

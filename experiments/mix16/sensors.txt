@@ -1,0 +1,1 @@
+{"device":"barometer","series":[972,974,978,981],"units":"hPa","interval_minutes":15,"calibrated":true}

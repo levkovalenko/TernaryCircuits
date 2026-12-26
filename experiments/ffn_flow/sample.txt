@@ -1,0 +1,6 @@
+Датчик записывает температуру каждые пять минут. В полдень оператор обнаружил, что в последовательности нет двух отметок подряд. Как восстановить пропуски, если нельзя использовать измерения после текущего времени? Для каждой записи сохрани признак происхождения значения. Оценку ошибки построй на полных сутках. Сравни прогноз последнего измерения, медиану трёх последних измерений и сезонную медиану по предыдущим семи дням. Проверь отдельно переходы между дневной и ночной сменами.
+The following example stores a short sequence of events. Describe how to test the ordering guarantee when two events have the same timestamp.
+events = [(2, "start"), (2, "calibration"), (5, "reading"), (9, "shutdown")]
+def ordered(events):
+    return sorted(enumerate(events), key=lambda x: (x[1][0], x[0]))
+For each sorted event, compute the time since the preceding event, keeping the first interval empty. Explain which tests would detect a change of time units. Then remove the last event and determine whether any interval assigned to earlier events has changed. Check the result using ordinary integer arithmetic.
